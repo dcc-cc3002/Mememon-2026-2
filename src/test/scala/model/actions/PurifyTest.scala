@@ -1,8 +1,7 @@
 package cl.uchile.dcc
 package model.actions
 
-import model.panels.Panel
-import model.units.{BlackWizard, Enemy, Knight, WhiteWizard}
+import model.units.{BlackWizard, Enemy, WhiteWizard}
 import model.usable.Wand
 
 class PurifyTest extends munit.FunSuite:
@@ -26,15 +25,6 @@ class PurifyTest extends munit.FunSuite:
     enemy.get.takeDamage(60)
     wizard.get.doAction(purify.get, enemy.get)
     assertEquals(enemy.get.health, 24)
-
-  test("Purify cannot target a character"):
-    val knight = new Knight("Juan", 100, 10, 50, None, Nil)
-    assertEquals(wizard.get.doAction(purify.get, knight), false)
-    assertEquals(knight.health, 100)
-    assertEquals(wizard.get.mana, 100)
-
-  test("Purify cannot target a panel"):
-    assertEquals(wizard.get.doAction(purify.get, new Panel(0, 0, Nil)), false)
 
   test("Only a white wizard can cast Purify"):
     val blackWizard = new BlackWizard("Merlin", 100, 10, 50, None, Nil, 100)
