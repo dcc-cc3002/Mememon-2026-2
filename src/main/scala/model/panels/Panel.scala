@@ -53,10 +53,12 @@ class Panel(val x: Int, val y: Int, val initialUnits: List[UnitsCommon]) extends
       throw new InvalidActionException(s"The unit ${unit.name} is unable to move to panel ($x, $y) since that panel is not adjacent")
     }
 
-  // Target, Meteor damages every unit in the panel
+  // Target, Meteor damages every unit in the panel that is not defeated
   override def receivesMeteor(source: Source): Boolean = {
     for (unit <- units) {
-      unit.takeDamage(source.magicDamage)
+      if (unit.health > 0) {
+        unit.takeDamage(source.magicDamage)
+      }
     }
     true
   }

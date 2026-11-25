@@ -1,9 +1,10 @@
 package cl.uchile.dcc
 package model.units
 
-import model.actions.{Attack, Heal, Purify, Thunder}
+import model.actions.{Attack, Heal, Meteor, Purify, Thunder}
 import model.exceptions.InvalidActionException
 import model.usable.{Sword, Wand}
+import model.panels.Panel
 
 class DefeatedRestrictionTest extends munit.FunSuite:
   var knight: Option[Knight] = None
@@ -61,6 +62,16 @@ class DefeatedRestrictionTest extends munit.FunSuite:
     }
     assertEquals(exceptionThrown, true)
     assertEquals(wizard.mana, 100)
+
+  test("Meteor does not affect the defeated units of the panel"):
+    val wizard = new BlackWizard("Merlin", 100, 10, 50, Some(new Wand("Wand", 5, 2, None, 30)), Nil, 100)
+    val defeated = new Enemy("Rata", 100, 25, 10, 40)
+    defeated.takeDamage(100)
+    val panel = new Panel(0, 0, List(defeated, enemy.get))
+    assertEquals(wizard.doAction(new Meteor("Meteor"), panel), true)
+    assertEquals(defeated.health, 0)
+    assertEquals(enemy.get.health, 70)
+    assertEquals(wizard.mana, 50)
 
   // Edge case tests
   test("A unit with 1 health point can still receive actions"):
