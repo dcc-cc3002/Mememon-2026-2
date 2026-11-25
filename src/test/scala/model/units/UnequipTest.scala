@@ -45,3 +45,13 @@ class UnequipTest extends munit.FunSuite:
     assertEquals(exceptionThrown, true)
     assertEquals(enemy.health, 100)
 
+  // Edge case tests
+  test("A character without a weapon cannot unequip"):
+    val unarmed = new Knight("Pedro", 100, 10, 50, None, Nil)
+    var exceptionThrown = false
+    try {
+      unarmed.unequip()
+    } catch {
+      case e: InvalidActionException => exceptionThrown = true
+    }
+    assertEquals(exceptionThrown, true)
