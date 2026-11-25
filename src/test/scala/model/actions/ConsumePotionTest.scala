@@ -31,7 +31,7 @@ class ConsumePotionTest extends munit.FunSuite:
 
   test("A mana potion restores 30% of the maximum mana of a magic character"):
     val potion = new ManaPotion("Mana")
-    val wizard = new BlackWizard("Merlin", 100, 10, 50, None, List(potion), 100)
+    val wizard = new BlackWizard("Merlin", 100, 10, 50, Some(new Wand("Wand", 5, 2, None, 30)), List(potion), 100)
     wizard.doAction(meteor.get, new Panel(9, 9, Nil))
     assertEquals(wizard.mana, 50)
     assertEquals(wizard.doAction(new ConsumePotion("Pepsi", List(potion)), wizard), true)

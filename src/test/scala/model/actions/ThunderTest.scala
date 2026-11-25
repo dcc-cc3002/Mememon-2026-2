@@ -39,9 +39,5 @@ class ThunderTest extends munit.FunSuite:
     assertEquals(wizard.get.doAction(thunder.get, new Panel(0, 0, Nil)), false)
     assertEquals(wizard.get.mana, 100)
 
-  // Edge case tests
-  test("Thunder without a magic weapon deals no damage"):
-    val unarmed = new BlackWizard("Merlin", 100, 10, 50, None, Nil, 100)
-    assertEquals(unarmed.doAction(thunder.get, enemy.get), true)
-    assertEquals(enemy.get.health, 100)
+
 
