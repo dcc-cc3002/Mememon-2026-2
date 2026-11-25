@@ -119,10 +119,13 @@ abstract class AbstractUnit(val name: String, val maxHealth: Int, val initialDef
   override def receivesMeteor(source: Source): Boolean = false
   override def receivesEquipWeapon(source: Source, weapon: Weapon): Boolean = false
   override def receivesConsumePotion(source: Source, potion: Potion): Boolean = false
-  override def receivesHeal(source: Source): Boolean = false
 
   override def receivesPurify(source: Source): Boolean = {
     throw new InvalidActionException(s"Purify cannot be applied to $name. This effect is restricted to enemy targets.")
+  }
+
+  override def receivesHeal(source: Source): Boolean = {
+    throw new InvalidActionException(s"$name cannot be healed. This power only works on characters.")
   }
 
 }
