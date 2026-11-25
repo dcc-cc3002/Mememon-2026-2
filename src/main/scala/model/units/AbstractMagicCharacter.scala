@@ -35,6 +35,17 @@ abstract class AbstractMagicCharacter(name: String, initialHealth: Int, initialD
     }
   }
 
+  /** Checks that the character has a magic weapon equipped before casting a spell.
+   *
+   * @param spellName The name of the spell, used in the error message.
+   * @throws InvalidActionException if the character has no weapon, or its weapon is not magic.
+   */
+  protected def checkMagicWeapon(spellName: String): Unit = {
+    if (!weapon.exists(w => w.canCastSpells)) {
+      throw new InvalidActionException(s"Casting $spellName is impossible for $name without an equipped magic weapon.")
+    }
+  }
+
   /** Checks that the character has enough mana to cast a spell.
    *
    * @param cost The mana cost of the spell.

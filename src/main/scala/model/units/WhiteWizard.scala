@@ -22,6 +22,7 @@ Int, weapon: Option[Weapon], utilities: List[usableCommon], mana: Int) extends A
   private val purifyCost: Int = 25
 
   override def healTo(target: Target): Boolean = {
+    checkMagicWeapon("Heal")
     checkEnoughMana(healCost, "Heal")
     if (target.receivesHeal(this)) {
       spendMana(healCost)
@@ -33,6 +34,7 @@ Int, weapon: Option[Weapon], utilities: List[usableCommon], mana: Int) extends A
   }
 
   override def purifyTo(target: Target): Boolean = {
+    checkMagicWeapon("Purify")
     checkEnoughMana(purifyCost, "Purify")
     if (target.receivesPurify(this)) {
       spendMana(purifyCost)
@@ -50,6 +52,3 @@ Int, weapon: Option[Weapon], utilities: List[usableCommon], mana: Int) extends A
   override def actions: List[ActionContract] =
     super.actions ++ List(new Heal("Heal"), new Purify("Purify"))
 }
-
-
-
