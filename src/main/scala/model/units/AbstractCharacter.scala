@@ -2,8 +2,8 @@ package cl.uchile.dcc
 package model.units
 
 import model.actions.{ActionContract, ConsumePotion, EquipWeapon, Source, Target}
-
 import model.usable.{Potion, Weapon, usableCommon}
+import model.exceptions.InvalidActionException
 
 /** Base class for all characters.
  *
@@ -35,8 +35,12 @@ abstract class AbstractCharacter(name: String, initialHealth: Int, initialDefens
     super.actions ++ List(new EquipWeapon("Equip weapon", Nil), new ConsumePotion("Consume potion", Nil))
 
   // Source, a character without a weapon cannot attack
-  override def attackTo(target: Target): Boolean =
-    weapon.isDefined && super.attackTo(target)
+  override def attackTo(target: Target): Boolean = {
+    if (weapon.isEmpty) {
+      throw new InvalidActionException(s"An attack is impossible for $name without an equipped weapon.")
+    }
+    super.attackTo(target)
+  }
 
   // Source, equipping and consuming are only done on the character itself
   override def equipWeaponTo(target: Target, newWeapon: Weapon): Boolean =
