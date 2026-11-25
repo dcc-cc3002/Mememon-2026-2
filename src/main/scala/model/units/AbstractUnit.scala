@@ -2,7 +2,6 @@ package cl.uchile.dcc
 package model.units
 
 import model.actions.{ActionContract, Attack, Move, Source, Target}
-import model.usable.{Potion, Weapon}
 import model.exceptions.InvalidActionException
 
 /** Base class that stores the properties shared by all units.
@@ -93,8 +92,8 @@ abstract class AbstractUnit(val name: String, val maxHealth: Int, val initialDef
     target.receivesMove(this)
 
   // Source, actions that fail unless a subclass allows
-  override def equipWeaponTo(target: Target, weapon: Weapon): Boolean = false
-  override def consumePotionTo(target: Target, potion: Potion): Boolean = false
+  override def equipWeaponTo(target: Target): Boolean = false
+  override def consumePotionTo(target: Target): Boolean = false
   override def thunderTo(target: Target): Boolean = false
   override def meteorTo(target: Target): Boolean = false
   override def healTo(target: Target): Boolean = false
@@ -117,8 +116,8 @@ abstract class AbstractUnit(val name: String, val maxHealth: Int, val initialDef
   // Target, actions that fail unless a subclass allows
   override def receivesMove(unit: UnitsCommon): Boolean = false
   override def receivesMeteor(source: Source): Boolean = false
-  override def receivesEquipWeapon(source: Source, weapon: Weapon): Boolean = false
-  override def receivesConsumePotion(source: Source, potion: Potion): Boolean = false
+  override def receivesEquipWeapon(character: Character): Boolean = false
+  override def receivesConsumePotion(character: Character): Boolean = false
 
   override def receivesPurify(source: Source): Boolean = {
     throw new InvalidActionException(s"Purify cannot be applied to $name. This effect is restricted to enemy targets.")

@@ -1,8 +1,6 @@
 package cl.uchile.dcc
 package model.actions
 
-import model.usable.{Weapon, Potion}
-
 /** Contract for the entities that can perform actions (the units). */
 trait Source {
   /** Performs an action on a target.
@@ -25,10 +23,10 @@ trait Source {
   def attackTo(target: Target): Boolean
   /** Moves to the target panel. Returns true if the action succeeds. */
   def moveTo(target: Target): Boolean
-  /** Equips a weapon on the target. Returns true if the action succeeds. */
-  def equipWeaponTo(target: Target, weapon: Weapon): Boolean
-  /** Consumes a potion on the target. Returns true if the action succeeds. */
-  def consumePotionTo(target: Target, potion: Potion): Boolean
+  /** Equips the target weapon. Returns true if the action succeeds. */
+  def equipWeaponTo(target: Target): Boolean
+  /** Consumes the target potion. Returns true if the action succeeds. */
+  def consumePotionTo(target: Target): Boolean
   /** Casts Thunder on the target. Returns true if the action succeeds. */
   def thunderTo(target: Target): Boolean
   /** Casts Meteor on the target. Returns true if the action succeeds. */

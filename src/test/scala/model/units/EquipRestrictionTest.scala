@@ -25,7 +25,7 @@ class EquipRestrictionTest extends munit.FunSuite:
   def throwsWhenEquipping(character: Character, weapon: Weapon): Boolean = {
     var exceptionThrown = false
     try {
-      character.doAction(new EquipWeapon("Equip weapon", List(weapon)), character)
+      character.doAction(new EquipWeapon("Equip weapon", List(weapon)), weapon)
     } catch {
       case e: InvalidActionException => exceptionThrown = true
     }

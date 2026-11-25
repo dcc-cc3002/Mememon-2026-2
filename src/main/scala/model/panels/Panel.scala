@@ -2,8 +2,7 @@ package cl.uchile.dcc
 package model.panels
 
 import model.actions.Source
-import model.units.UnitsCommon
-import model.usable.{Potion, Weapon}
+import model.units.{Character, UnitsCommon}
 import model.exceptions.InvalidActionException
 
 /** Every panel created so far, used to find adjacent panels. */
@@ -64,8 +63,8 @@ class Panel(val x: Int, val y: Int, val initialUnits: List[UnitsCommon]) extends
 
   // Target, actions a panel cannot receive
   override def receivesAttack(source: Source): Boolean = false
-  override def receivesEquipWeapon(source: Source, weapon: Weapon): Boolean = false
-  override def receivesConsumePotion(source: Source, potion: Potion): Boolean = false
+  override def receivesEquipWeapon(character: Character): Boolean = false
+  override def receivesConsumePotion(character: Character): Boolean = false
   override def receivesThunder(source: Source): Boolean = false
 
   override def receivesPurify(source: Source): Boolean = {

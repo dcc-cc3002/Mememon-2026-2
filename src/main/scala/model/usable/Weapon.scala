@@ -1,10 +1,11 @@
 package cl.uchile.dcc
 package model.usable
 
+import model.actions.Target
 import model.units.Character
 
-/** Contract for weapons that characters can equip. */
-trait Weapon extends usableCommon {
+/** Contract for weapons that characters can equip. A weapon is the target of the EquipWeapon action. */
+trait Weapon extends usableCommon with Target {
   /** Returns the attack points of the weapon. */
   def attack: Int
   /** Returns the weight of the weapon. */
@@ -26,4 +27,3 @@ trait Weapon extends usableCommon {
   /** Returns true if a magic character can cast spells with this weapon (only magic weapons can). */
   def canCastSpells: Boolean
 }
-

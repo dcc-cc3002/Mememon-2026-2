@@ -2,14 +2,14 @@ package cl.uchile.dcc
 package model.units
 
 import model.actions.{ActionContract, ConsumePotion, EquipWeapon, Source, Target}
-import model.usable.{Potion, Weapon, usableCommon}
 import model.exceptions.InvalidActionException
+import model.usable.{Potion, Weapon, usableCommon}
 
 /** Base class for all characters.
  *
  * Its action bar maximum is its weight plus half the weight of its weapon.
- * A character can only attack if it has a weapon, and it can equip weapons
- * and consume potions from its inventory, only on itself.
+ * A character can only attack if it has a weapon, and it can equip the weapons
+ * and consume the potions of its inventory: the weapon or the potion is the target of the action.
  * By default it cannot equip any weapon type; each subclass allows its own.
  *
  * @param name The name of the unit.
@@ -37,24 +37,23 @@ abstract class AbstractCharacter(name: String, initialHealth: Int, initialDefens
   // Source, a character without a weapon cannot attack
   override def attackTo(target: Target): Boolean = {
     if (weapon.isEmpty) {
-      throw new InvalidActionException(s"An attack is impossible for $name without an equipped weapon.")
+      throw new InvalidActionException(s"$name cannot attack because it has no weapon equipped")
     }
     super.attackTo(target)
   }
 
-  // Source, equipping and consuming are only done on the character itself
-  override def equipWeaponTo(target: Target, newWeapon: Weapon): Boolean =
-    target == this && target.receivesEquipWeapon(this, newWeapon)
+  // Source, the target of equipping or consuming is the weapon or the potion
+  override def equipWeaponTo(target: Target): Boolean =
+    target.receivesEquipWeapon(this)
 
-  override def consumePotionTo(target: Target, potion: Potion): Boolean =
-    target == this && target.receivesConsumePotion(this, potion)
+  override def consumePotionTo(target: Target): Boolean =
+    target.receivesConsumePotion(this)
 
-  // Target, actions only characters can receive
-  override def receivesEquipWeapon(source: Source, newWeapon: Weapon): Boolean = {
-    checkNotDefeated("Equip weapon")
+  // The weapon must be in the inventory and allowed for this character
+  override def equip(newWeapon: Weapon): Boolean = {
     val isAllowed = newWeapon.isEquippableBy(this)
     if (!isAllowed) {
-      throw new InvalidActionException(s"Equipping ${newWeapon.name} is impossible for $name, as their class cannot use this type of weapon.")
+      throw new InvalidActionException(s"$name cannot equip ${newWeapon.name} because its class cannot use that type of weapon")
     }
     val isInInventory = inventory.contains(newWeapon)
     if (isInInventory) {
@@ -70,9 +69,8 @@ abstract class AbstractCharacter(name: String, initialHealth: Int, initialDefens
     }
   }
 
-  // Target, the potion must be in the inventory, and it is removed once consumed
-  override def receivesConsumePotion(source: Source, potion: Potion): Boolean = {
-    checkNotDefeated("Consume potion")
+  // The potion must be in the inventory, and it is removed once consumed
+  override def consume(potion: Potion): Boolean = {
     val isInInventory = inventory.contains(potion)
     if (isInInventory) {
       val hasEffect = potion.applyTo(this)
@@ -121,4 +119,3 @@ abstract class AbstractCharacter(name: String, initialHealth: Int, initialDefens
 
   override def drinkMagicStrengthPotion(): Boolean = false
 }
-

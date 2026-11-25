@@ -19,9 +19,9 @@ class EquipWeaponTest extends munit.FunSuite:
     val wand = newWand()
     val staff = newStaff()
     val character = new Knight("Juan", 100, 10, 50, None, List(sword, dagger, bow, wand, staff))
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(sword)), character), true)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(dagger)), character), true)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(bow)), character), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(sword)), sword), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(dagger)), dagger), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(bow)), bow), true)
 
   test("An archer can equip swords, bows and wands"):
     val sword = newSword()
@@ -30,9 +30,9 @@ class EquipWeaponTest extends munit.FunSuite:
     val wand = newWand()
     val staff = newStaff()
     val character = new Archer("Pedro", 100, 10, 50, None, List(sword, dagger, bow, wand, staff))
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(sword)), character), true)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(bow)), character), true)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(wand)), character), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(sword)), sword), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(bow)), bow), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(wand)), wand), true)
 
   test("A thief can equip swords and daggers"):
     val sword = newSword()
@@ -41,8 +41,8 @@ class EquipWeaponTest extends munit.FunSuite:
     val wand = newWand()
     val staff = newStaff()
     val character = new Thief("Diego", 100, 10, 50, None, List(sword, dagger, bow, wand, staff))
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(sword)), character), true)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(dagger)), character), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(sword)), sword), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(dagger)), dagger), true)
 
   test("A black wizard can equip daggers, wands and staves"):
     val sword = newSword()
@@ -51,9 +51,9 @@ class EquipWeaponTest extends munit.FunSuite:
     val wand = newWand()
     val staff = newStaff()
     val character = new BlackWizard("Merlin", 100, 10, 50, None, List(sword, dagger, bow, wand, staff), 100)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(dagger)), character), true)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(wand)), character), true)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(staff)), character), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(dagger)), dagger), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(wand)), wand), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(staff)), staff), true)
 
   test("A white wizard can equip bows, wands and staves"):
     val sword = newSword()
@@ -62,33 +62,40 @@ class EquipWeaponTest extends munit.FunSuite:
     val wand = newWand()
     val staff = newStaff()
     val character = new WhiteWizard("Gandalf", 100, 10, 50, None, List(sword, dagger, bow, wand, staff), 100)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(bow)), character), true)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(wand)), character), true)
-    assertEquals(character.doAction(new EquipWeapon("Equip", List(staff)), character), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(bow)), bow), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(wand)), wand), true)
+    assertEquals(character.doAction(new EquipWeapon("Equip", List(staff)), staff), true)
 
   test("Equipping a weapon makes the character its owner"):
     val sword = newSword()
     val knight = new Knight("Juan", 100, 10, 50, None, List(sword))
-    knight.doAction(new EquipWeapon("Equip", List(sword)), knight)
+    knight.doAction(new EquipWeapon("Equip", List(sword)), sword)
     assertEquals(sword.owner, Some(knight))
 
   test("Equipping a new weapon replaces the old one, which loses its owner"):
     val sword = newSword()
     val dagger = newDagger()
     val knight = new Knight("Juan", 100, 10, 50, None, List(sword, dagger))
-    knight.doAction(new EquipWeapon("Equip", List(sword)), knight)
-    knight.doAction(new EquipWeapon("Equip", List(dagger)), knight)
+    knight.doAction(new EquipWeapon("Equip", List(sword)), sword)
+    knight.doAction(new EquipWeapon("Equip", List(dagger)), dagger)
     assertEquals(knight.weapon, Some(dagger))
     assertEquals(sword.owner, None)
     assertEquals(dagger.owner, Some(knight))
 
-  test("The action equips the last weapon of its list"):
+  test("The weapon equipped is the target of the action"):
     val sword = newSword()
     val dagger = newDagger()
     val knight = new Knight("Juan", 100, 10, 50, None, List(sword, dagger))
-    knight.doAction(new EquipWeapon("Equip", List(sword, dagger)), knight)
-    assertEquals(knight.weapon, Some(dagger))
+    knight.doAction(new EquipWeapon("Equip", List(sword, dagger)), sword)
+    assertEquals(knight.weapon, Some(sword))
 
   test("An enemy cannot equip a weapon"):
+    val sword = newSword()
     val enemy = new Enemy("Goblin", 100, 25, 10, 40)
-    assertEquals(enemy.doAction(new EquipWeapon("Equip", List(newSword())), enemy), false)
+    assertEquals(enemy.doAction(new EquipWeapon("Equip", List(sword)), sword), false)
+
+  test("A character cannot be the target of EquipWeapon"):
+    val sword = newSword()
+    val knight = new Knight("Juan", 100, 10, 50, None, List(sword))
+    assertEquals(knight.doAction(new EquipWeapon("Equip", List(sword)), knight), false)
+    assertEquals(knight.weapon, None)
