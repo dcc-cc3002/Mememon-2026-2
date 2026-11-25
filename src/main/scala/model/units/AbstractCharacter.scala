@@ -52,9 +52,12 @@ abstract class AbstractCharacter(name: String, initialHealth: Int, initialDefens
   // Target, actions only characters can receive
   override def receivesEquipWeapon(source: Source, newWeapon: Weapon): Boolean = {
     checkNotDefeated("Equip weapon")
-    val isInInventory = inventory.contains(newWeapon)
     val isAllowed = newWeapon.isEquippableBy(this)
-    if (isInInventory && isAllowed) {
+    if (!isAllowed) {
+      throw new InvalidActionException(s"Equipping ${newWeapon.name} is impossible for $name, as their class cannot use this type of weapon.")
+    }
+    val isInInventory = inventory.contains(newWeapon)
+    if (isInInventory) {
       if (currentWeapon.isDefined) {
         currentWeapon.get.changeOwner(None)
       }
