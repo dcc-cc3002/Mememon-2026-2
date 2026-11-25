@@ -68,7 +68,11 @@ class Panel(val x: Int, val y: Int, val initialUnits: List[UnitsCommon]) extends
   override def receivesConsumePotion(source: Source, potion: Potion): Boolean = false
   override def receivesThunder(source: Source): Boolean = false
   override def receivesHeal(source: Source): Boolean = false
-  override def receivesPurify(source: Source): Boolean = false
+
+  override def receivesPurify(source: Source): Boolean = {
+    throw new InvalidActionException(s"Purify cannot be applied to the panel at ($x, $y). This effect is restricted to enemy targets.")
+  }
+
 }
 
 
