@@ -8,7 +8,7 @@ class EnemyContractTest extends munit.FunSuite:
     enemy = Some(new Enemy("Jose", 90, 100, 55, 120))
   }
 
-  test("Enemy fulfills the EnemiesContract contract"):
+  test("Enemy fulfills the EnemyContract contract"):
     val e = enemy.get
     assertEquals(e.name, "Jose")
     assertEquals(e.health, 90)

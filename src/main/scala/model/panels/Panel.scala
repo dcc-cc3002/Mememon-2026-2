@@ -8,7 +8,7 @@ import model.exceptions.InvalidActionException
 /** Every panel created so far, used to find adjacent panels. */
 var panelsList: List[Panel] = Nil
 
-/** A panel of the game map. Each new panel registers itself in PanelsList.
+/** A panel of the game map. Each new panel registers itself in panelsList.
  *
  * A panel can only receive the Move and Meteor actions; every other action fails.
  *
