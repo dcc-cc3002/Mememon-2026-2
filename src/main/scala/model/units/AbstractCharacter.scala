@@ -69,6 +69,16 @@ abstract class AbstractCharacter(name: String, initialHealth: Int, initialDefens
     }
   }
 
+  //The weapon stays in the inventory, and it no longer has an owner
+  override def unequip(): Boolean = {
+    if (currentWeapon.isEmpty) {
+      throw new InvalidActionException(s"$name cannot unequip a weapon because it has no weapon equipped")
+    }
+    currentWeapon.get.changeOwner(None)
+    currentWeapon = None
+    true
+  }
+
   // The potion must be in the inventory, and it is removed once consumed
   override def consume(potion: Potion): Boolean = {
     val isInInventory = inventory.contains(potion)

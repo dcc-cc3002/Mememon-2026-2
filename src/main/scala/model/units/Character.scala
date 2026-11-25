@@ -38,6 +38,13 @@ trait Character extends UnitsCommon {
    */
   def equip(weapon: Weapon): Boolean
 
+  /** Unequips the weapon of the character. The weapon stays in the inventory, without an owner.
+   *
+   * @return True if the weapon was unequipped.
+   * @throws InvalidActionException if the character has no weapon equipped.
+   */
+  def unequip(): Boolean
+  
   /** Consumes a potion of the inventory, which is removed once consumed.
    *
    * @param potion The potion to consume.
