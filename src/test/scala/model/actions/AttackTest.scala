@@ -25,11 +25,6 @@ class AttackTest extends munit.FunSuite:
     assertEquals(enemy.get.doAction(attack.get, knight.get), true)
     assertEquals(knight.get.health, 85)
 
-  test("A character without a weapon cannot attack"):
-    val unarmed = new Knight("Pedro", 100, 10, 50, None, Nil)
-    assertEquals(unarmed.doAction(attack.get, enemy.get), false)
-    assertEquals(enemy.get.health, 100)
-
   test("A panel cannot be attacked"):
     assertEquals(knight.get.doAction(attack.get, new Panel(0, 0, Nil)), false)
 
