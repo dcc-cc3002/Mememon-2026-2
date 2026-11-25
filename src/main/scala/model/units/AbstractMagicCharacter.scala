@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package model.units
 
-import model.usable.{Weapon, usableCommon}
+import model.usable.{Weapon, UsableCommon}
 
 import model.exceptions.InvalidActionException
 
@@ -18,7 +18,7 @@ import model.exceptions.InvalidActionException
  * @param initialUtilities The inventory of usable items the character starts with.
  * @param maxMana The maximum mana points of the character. The character starts with this mana.
  */
-abstract class AbstractMagicCharacter(name: String, initialHealth: Int, initialDefense: Int, weight: Int, initialWeapon: Option[Weapon], initialUtilities: List[usableCommon],  
+abstract class AbstractMagicCharacter(name: String, initialHealth: Int, initialDefense: Int, weight: Int, initialWeapon: Option[Weapon], initialUtilities: List[UsableCommon],
                                       maxMana: Int) extends AbstractCharacter(name, initialHealth, initialDefense, weight, initialWeapon, initialUtilities) with MagicCharacter {
   private var currentMana: Int = maxMana
   private var magicStrengthActive: Boolean = false

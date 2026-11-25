@@ -1,13 +1,13 @@
 package cl.uchile.dcc
 package model.players
 
-import model.units.{Character, EnemiesContract, Enemy, Knight}
+import model.units.{Character, EnemyContract, Enemy, Knight}
 
 class PlayerContractTest extends munit.FunSuite:
   var aliveKnight: Option[Character] = None
-  var aliveEnemy: Option[EnemiesContract] = None
+  var aliveEnemy: Option[EnemyContract] = None
   var deadKnight: Option[Character] = None
-  var deadEnemy: Option[EnemiesContract] = None
+  var deadEnemy: Option[EnemyContract] = None
 
   override def beforeEach(context: BeforeEach): Unit = {
     aliveKnight = Some(new Knight("Juan", 90, 10, 55, None, Nil))

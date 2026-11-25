@@ -3,7 +3,7 @@ package model.combat
 
 import scala.collection.mutable.ArrayBuffer
 import scala.collection.mutable
-import model.units.{UnitsCommon, Character, EnemiesContract}
+import model.units.{UnitsCommon, Character, EnemyContract}
 
 /** Default implementation of the turn scheduler. */
 class TurnScheduler extends TurnSchedulerContract {
@@ -45,13 +45,13 @@ class TurnScheduler extends TurnSchedulerContract {
 
   override def statusActionBar(unit: UnitsCommon): Boolean = {
     if actionBars.contains(unit) then
-      val maximo: Double = maxActionBarUnit(unit)
-      if actionBars(unit) >= maximo then true
+      val maximum: Double = maxActionBarUnit(unit)
+      if actionBars(unit) >= maximum then true
       else false
     else false
   }
 
-  private def excedent(unit: UnitsCommon): Double = {
+  private def excess(unit: UnitsCommon): Double = {
     actionBars(unit) - maxActionBarUnit(unit)
   }
 
@@ -62,7 +62,7 @@ class TurnScheduler extends TurnSchedulerContract {
       if statusActionBar(unit) then
         var position = 0
 
-        while (position < result.length && excedent(result(position)) >= excedent(unit)) {
+        while (position < result.length && excess(result(position)) >= excess(unit)) {
           position+=1
         }
 

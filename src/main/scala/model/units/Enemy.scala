@@ -14,7 +14,7 @@ import model.actions.Source
  * @param initialDefense The defense points the unit starts with.
  * @param weight The weight of the unit.
  */
-class Enemy(name: String, initialHealth: Int, val attack: Int, initialDefense: Int, weight: Int) extends AbstractUnit(name, initialHealth, initialDefense, weight) with EnemiesContract {
+class Enemy(name: String, initialHealth: Int, val attack: Int, initialDefense: Int, weight: Int) extends AbstractUnit(name, initialHealth, initialDefense, weight) with EnemyContract {
   override def maxActionBar: Double = weight
 
   override def attackDamage: Int = attack

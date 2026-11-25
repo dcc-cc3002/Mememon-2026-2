@@ -3,7 +3,7 @@ package model.units
 
 import model.actions.{ActionContract, ConsumePotion, EquipWeapon, Source, Target}
 import model.exceptions.InvalidActionException
-import model.usable.{Potion, Weapon, usableCommon}
+import model.usable.{Potion, Weapon, UsableCommon}
 
 /** Base class for all characters.
  *
@@ -20,12 +20,12 @@ import model.usable.{Potion, Weapon, usableCommon}
  * @param initialUtilities The inventory of usable items the character starts with.
  */
 abstract class AbstractCharacter(name: String, initialHealth: Int, initialDefense: Int, weight: Int, val initialWeapon: Option[Weapon],
-                                 val initialUtilities: List[usableCommon]) extends AbstractUnit(name, initialHealth, initialDefense, weight) with Character {
+                                 val initialUtilities: List[UsableCommon]) extends AbstractUnit(name, initialHealth, initialDefense, weight) with Character {
   private var currentWeapon: Option[Weapon] = initialWeapon
-  private var inventory: List[usableCommon] = initialUtilities
+  private var inventory: List[UsableCommon] = initialUtilities
 
   override def weapon: Option[Weapon] = currentWeapon
-  override def utilities: List[usableCommon] = inventory
+  override def utilities: List[UsableCommon] = inventory
 
   override def attackDamage: Int = weapon.map(_.attack).getOrElse(0)
   override def magicDamage: Int = weapon.map(_.magicAttack).getOrElse(0)

@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package model.units
 
 import model.actions.{ActionContract, Heal, Purify, Target}
-import model.usable.{Weapon, usableCommon}
+import model.usable.{Weapon, UsableCommon}
 
 /** A white wizard, a magic character that can cast Heal and Purify.
  *
@@ -17,7 +17,7 @@ import model.usable.{Weapon, usableCommon}
  * @param mana The maximum mana points of the character.
  */
 class WhiteWizard(name: String, health: Int, defense: Int, weight:
-Int, weapon: Option[Weapon], utilities: List[usableCommon], mana: Int) extends AbstractMagicCharacter(name, health, defense, weight, weapon, utilities, mana) {
+Int, weapon: Option[Weapon], utilities: List[UsableCommon], mana: Int) extends AbstractMagicCharacter(name, health, defense, weight, weapon, utilities, mana) {
   private val healCost: Int = 15
   private val purifyCost: Int = 25
 

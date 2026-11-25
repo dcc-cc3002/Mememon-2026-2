@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package model.units
 
-import model.usable.{Weapon, usableCommon}
+import model.usable.{Weapon, UsableCommon}
 
 /** A thief, a common character.
  *
@@ -15,7 +15,7 @@ import model.usable.{Weapon, usableCommon}
  * @param utilities The inventory of usable items the character starts with.
  */
 class Thief(name: String, health: Int, defense: Int, weight:
-Int, weapon: Option[Weapon], utilities: List[usableCommon]) extends AbstractCharacter(name, health, defense, weight, weapon, utilities) {
+Int, weapon: Option[Weapon], utilities: List[UsableCommon]) extends AbstractCharacter(name, health, defense, weight, weapon, utilities) {
   override def canEquipSword: Boolean = true
   override def canEquipDagger: Boolean = true
 }

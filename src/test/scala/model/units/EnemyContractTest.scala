@@ -1,8 +1,8 @@
 package cl.uchile.dcc
 package model.units
 
-class EnemiesContractTest extends munit.FunSuite:
-  var enemy: Option[EnemiesContract] = None
+class EnemyContractTest extends munit.FunSuite:
+  var enemy: Option[EnemyContract] = None
 
   override def beforeEach(context: BeforeEach): Unit = {
     enemy = Some(new Enemy("Jose", 90, 100, 55, 120))

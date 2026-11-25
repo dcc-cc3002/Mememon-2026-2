@@ -9,7 +9,7 @@ import model.units.Character
  * A potion is the target of the ConsumePotion action, and it can only receive that action;
  * every other action fails.
  */
-trait Potion extends usableCommon with DefaultTarget {
+trait Potion extends UsableCommon with DefaultTarget {
   /** Applies the effect of the potion on a character.
    *
    * @param character The character that consumes the potion.

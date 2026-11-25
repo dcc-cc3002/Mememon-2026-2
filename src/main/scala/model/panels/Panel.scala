@@ -6,7 +6,7 @@ import model.units.{Character, UnitsCommon}
 import model.exceptions.InvalidActionException
 
 /** Every panel created so far, used to find adjacent panels. */
-var PanelsList: List[Panel] = Nil
+var panelsList: List[Panel] = Nil
 
 /** A panel of the game map. Each new panel registers itself in PanelsList.
  *
@@ -19,7 +19,7 @@ var PanelsList: List[Panel] = Nil
 class Panel(val x: Int, val y: Int, val initialUnits: List[UnitsCommon]) extends PanelContract {
   private var currentUnits: List[UnitsCommon] = initialUnits
 
-  PanelsList = this :: PanelsList
+  panelsList = this :: panelsList
 
   override def units: List[UnitsCommon] = currentUnits
 
@@ -32,7 +32,7 @@ class Panel(val x: Int, val y: Int, val initialUnits: List[UnitsCommon]) extends
   
   override def nearbyPanels(): List[Panel] = {
     var nearbyPanelsList: List[Panel] = Nil
-    for (p <- PanelsList) {
+    for (p <- panelsList) {
       val xPanelsList: Int = p.x
       val yPanelsList: Int = p.y
       if Math.sqrt(Math.pow(xPanelsList - x, 2) + Math.pow(yPanelsList - y, 2)) == 1 then

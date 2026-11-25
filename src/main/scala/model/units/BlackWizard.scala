@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package model.units
 
 import model.actions.{ActionContract, Meteor, Thunder, Target}
-import model.usable.{Weapon, usableCommon}
+import model.usable.{Weapon, UsableCommon}
 
 /** A black wizard, a magic character that can cast Thunder and Meteor.
  *
@@ -17,7 +17,7 @@ import model.usable.{Weapon, usableCommon}
  * @param mana The maximum mana points of the character.
  */
 class BlackWizard(name: String, health: Int, defense: Int, weight:
-Int, weapon: Option[Weapon], utilities: List[usableCommon], mana: Int) extends AbstractMagicCharacter(name, health, defense, weight, weapon, utilities, mana) {
+Int, weapon: Option[Weapon], utilities: List[UsableCommon], mana: Int) extends AbstractMagicCharacter(name, health, defense, weight, weapon, utilities, mana) {
   private val thunderCost: Int = 20
   private val meteorCost: Int = 50
 

@@ -17,7 +17,7 @@ class GameController {
   /** The amount (k) added to every action bar on each step of the turn cycle. */
   private val actionBarIncrease: Int = 10
   private val scheduler: TurnSchedulerContract = new TurnScheduler
-  private var nowUnit: Option[UnitsCommon] = None
+  private var activeUnit: Option[UnitsCommon] = None
   private var turns: Int = 0
 
   private var errorMessage: Option[String] = None
@@ -43,7 +43,7 @@ class GameController {
 
   /** Returns the unit that is playing its turn, or None if no unit has the turn. */
   def currentUnit: Option[UnitsCommon] =
-    nowUnit
+    activeUnit
 
   /** Returns the number of turns completed since the game started or was reset. */
   def turnCount: Int =
@@ -58,13 +58,13 @@ class GameController {
    * @return The unit that plays the turn, or None if there are no units in combat.
    */
   def nextTurn(): Option[UnitsCommon] = {
-    if (nowUnit.isEmpty && units.nonEmpty) {
+    if (activeUnit.isEmpty && units.nonEmpty) {
       while (scheduler.currentTurn().isEmpty) {
         scheduler.increaseActionBars(actionBarIncrease)
       }
-      nowUnit = scheduler.currentTurn()
+      activeUnit = scheduler.currentTurn()
     }
-    nowUnit
+    activeUnit
   }
 
   /** Returns the actions a unit can perform.
@@ -88,9 +88,9 @@ class GameController {
   def executeAction(action: ActionContract, target: Target): Boolean = {
     errorMessage = None
     try {
-      if (nowUnit.isDefined && nowUnit.get.doAction(action, target)) {
-        scheduler.reset(nowUnit.get)
-        nowUnit = None
+      if (activeUnit.isDefined && activeUnit.get.doAction(action, target)) {
+        scheduler.reset(activeUnit.get)
+        activeUnit = None
         turns += 1
         true
       }
@@ -115,7 +115,7 @@ class GameController {
     for (unit <- units) {
       scheduler.reset(unit)
     }
-    nowUnit = None
+    activeUnit = None
     turns = 0
   }
 }

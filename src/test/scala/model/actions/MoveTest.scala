@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package model.actions
 
-import model.panels.{Panel, PanelsList}
+import model.panels.{Panel, panelsList}
 import model.units.{Enemy, Knight}
 import model.exceptions.InvalidActionException
 
@@ -11,7 +11,7 @@ class MoveTest extends munit.FunSuite:
   var origin: Option[Panel] = None
 
   override def beforeEach(context: BeforeEach): Unit = {
-    PanelsList = Nil
+    panelsList = Nil
     move = Some(new Move("Move"))
     knight = Some(new Knight("Juan", 100, 10, 50, None, Nil))
     origin = Some(new Panel(0, 0, List(knight.get)))

@@ -3,7 +3,7 @@ package model.units
 
 import model.actions.{Attack, Move}
 import model.exceptions.InvalidActionException
-import model.panels.{Panel, PanelsList}
+import model.panels.{Panel, panelsList}
 import model.usable.Sword
 
 class HealthRestrictionTest extends munit.FunSuite:

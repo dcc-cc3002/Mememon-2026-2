@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package model.combat
 
-import model.units.{Archer, Character, EnemiesContract, Enemy, Knight, Thief, UnitsCommon}
+import model.units.{Archer, Character, EnemyContract, Enemy, Knight, Thief, UnitsCommon}
 
 import scala.collection.mutable.ArrayBuffer
 import model.usable.{Sword, Weapon}
@@ -76,7 +76,7 @@ class TurnSchedulerTest extends munit.FunSuite:
     assertEquals(turnScheduler.get.maxActionBarUnit(knight), 35.0)
 
   test("maxActionBarUnit with an Enemy"):
-    val enemy: EnemiesContract = new Enemy("Pedro", 20, 20, 20, 50)
+    val enemy: EnemyContract = new Enemy("Pedro", 20, 20, 20, 50)
     assertEquals(turnScheduler.get.maxActionBarUnit(enemy), 50.0)
 
 
@@ -98,7 +98,7 @@ class TurnSchedulerTest extends munit.FunSuite:
 
   test("reset does not change the action bar of other units"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
-    val enemy: EnemiesContract = new Enemy("Pedro", 20, 20, 20, 50)
+    val enemy: EnemyContract = new Enemy("Pedro", 20, 20, 20, 50)
     turnScheduler.get.add(knight)
     turnScheduler.get.add(enemy)
     turnScheduler.get.actionBarsMap(knight) = 7
@@ -120,7 +120,7 @@ class TurnSchedulerTest extends munit.FunSuite:
 
   test("reset a unit that is not in the scheduler does not change the others"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
-    val enemy: EnemiesContract = new Enemy("Pedro", 20, 20, 20, 50)
+    val enemy: EnemyContract = new Enemy("Pedro", 20, 20, 20, 50)
     turnScheduler.get.add(knight)
     turnScheduler.get.actionBarsMap(knight) = 7
     turnScheduler.get.reset(enemy)
@@ -132,7 +132,7 @@ class TurnSchedulerTest extends munit.FunSuite:
   //test de los casos limite
   test("increaseActionBars increases the action bar of all units by k"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
-    val enemy: EnemiesContract = new Enemy("Pedro", 20, 20, 20, 50)
+    val enemy: EnemyContract = new Enemy("Pedro", 20, 20, 20, 50)
     turnScheduler.get.add(knight)
     turnScheduler.get.add(enemy)
     turnScheduler.get.increaseActionBars(5)
@@ -140,7 +140,7 @@ class TurnSchedulerTest extends munit.FunSuite:
 
   test("increaseActionBars adds to the current value of each bar"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
-    val enemy: EnemiesContract = new Enemy("Pedro", 20, 20, 20, 50)
+    val enemy: EnemyContract = new Enemy("Pedro", 20, 20, 20, 50)
     turnScheduler.get.add(knight)
     turnScheduler.get.add(enemy)
     turnScheduler.get.actionBarsMap(knight) = 7
@@ -180,23 +180,23 @@ class TurnSchedulerTest extends munit.FunSuite:
   test("statusActionBar is true when the bar equals the max"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
     turnScheduler.get.add(knight)
-    val maximo = turnScheduler.get.maxActionBarUnit(knight)
-    turnScheduler.get.actionBarsMap(knight) = maximo.toInt
+    val maximum = turnScheduler.get.maxActionBarUnit(knight)
+    turnScheduler.get.actionBarsMap(knight) = maximum.toInt
     assertEquals(turnScheduler.get.statusActionBar(knight), true)
 
   test("statusActionBar is true when the bar exceeds the max"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
     turnScheduler.get.add(knight)
-    val maximo = turnScheduler.get.maxActionBarUnit(knight)
-    turnScheduler.get.actionBarsMap(knight) = maximo.toInt + 5
+    val maximum = turnScheduler.get.maxActionBarUnit(knight)
+    turnScheduler.get.actionBarsMap(knight) = maximum.toInt + 5
     assertEquals(turnScheduler.get.statusActionBar(knight), true)
 
   //test de los casos limites
   test("statusActionBar is false when the bar is one below the max"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
     turnScheduler.get.add(knight)
-    val maximo = turnScheduler.get.maxActionBarUnit(knight)
-    turnScheduler.get.actionBarsMap(knight) = maximo.toInt - 1
+    val maximum = turnScheduler.get.maxActionBarUnit(knight)
+    turnScheduler.get.actionBarsMap(knight) = maximum.toInt - 1
     assertEquals(turnScheduler.get.statusActionBar(knight), false)
 
   test("statusActionBar is false for a unit not in the scheduler"):
@@ -211,7 +211,7 @@ class TurnSchedulerTest extends munit.FunSuite:
 
   test("completedUnits is empty when no unit completed its bar"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
-    val enemy: EnemiesContract = new Enemy("Pedro", 20, 20, 20, 50)
+    val enemy: EnemyContract = new Enemy("Pedro", 20, 20, 20, 50)
     turnScheduler.get.add(knight)
     turnScheduler.get.add(enemy)
     turnScheduler.get.actionBarsMap(knight) = 0
@@ -220,22 +220,22 @@ class TurnSchedulerTest extends munit.FunSuite:
 
   test("completedUnits returns only the unit that completed its bar"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
-    val enemy: EnemiesContract = new Enemy("Pedro", 20, 20, 20, 50)
+    val enemy: EnemyContract = new Enemy("Pedro", 20, 20, 20, 50)
     turnScheduler.get.add(knight)
     turnScheduler.get.add(enemy)
     turnScheduler.get.actionBarsMap(knight) = turnScheduler.get.maxActionBarUnit(knight).toInt + 3
     turnScheduler.get.actionBarsMap(enemy) = 0
     assertEquals(turnScheduler.get.completedUnits(), ArrayBuffer[UnitsCommon](knight))
 
-  test("completedUnits includes a unit with a excedents of exactly 0"):
+  test("completedUnits includes a unit with an excess of exactly 0"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
     turnScheduler.get.add(knight)
     turnScheduler.get.actionBarsMap(knight) = turnScheduler.get.maxActionBarUnit(knight).toInt
     assertEquals(turnScheduler.get.completedUnits(), ArrayBuffer[UnitsCommon](knight))
 
-  test("completedUnits sorts from highest to lowest excedent"):
+  test("completedUnits sorts from highest to lowest excess"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
-    val enemy: EnemiesContract = new Enemy("Pedro", 20, 20, 20, 50)
+    val enemy: EnemyContract = new Enemy("Pedro", 20, 20, 20, 50)
     turnScheduler.get.add(knight)
     turnScheduler.get.add(enemy)
     turnScheduler.get.actionBarsMap(knight) = turnScheduler.get.maxActionBarUnit(knight).toInt + 2
@@ -251,7 +251,7 @@ class TurnSchedulerTest extends munit.FunSuite:
 
   test("currentTurn is the only unit that completed its bar"):
     val knight: Character = new Knight("Juan", 10, 10, 10, None, Nil)
-    val enemy: EnemiesContract = new Enemy("Pedro", 20, 20, 20, 50)
+    val enemy: EnemyContract = new Enemy("Pedro", 20, 20, 20, 50)
     turnScheduler.get.add(knight)
     turnScheduler.get.add(enemy)
     turnScheduler.get.actionBarsMap(knight) = turnScheduler.get.maxActionBarUnit(knight).toInt

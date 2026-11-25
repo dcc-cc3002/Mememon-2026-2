@@ -1,14 +1,14 @@
 package cl.uchile.dcc
 package model.units
 
-import model.usable.{Potion, Weapon, usableCommon}
+import model.usable.{Potion, Weapon, UsableCommon}
 
 /** Contract for characters, the units that can hold a weapon and an inventory. */
 trait Character extends UnitsCommon {
   /** Returns the equipped weapon, or None if the character has no weapon. */
   def weapon: Option[Weapon]
   /** Returns the inventory of usable items of the character. */
-  def utilities: List[usableCommon]
+  def utilities: List[UsableCommon]
 
   /** Returns true if the character can equip a sword. */
   def canEquipSword: Boolean

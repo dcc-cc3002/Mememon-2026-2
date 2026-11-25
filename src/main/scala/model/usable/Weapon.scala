@@ -5,7 +5,7 @@ import model.actions.Target
 import model.units.Character
 
 /** Contract for weapons that characters can equip. A weapon is the target of the EquipWeapon action. */
-trait Weapon extends usableCommon with Target {
+trait Weapon extends UsableCommon with Target {
   /** Returns the attack points of the weapon. */
   def attack: Int
   /** Returns the weight of the weapon. */
