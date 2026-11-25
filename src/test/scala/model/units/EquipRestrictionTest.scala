@@ -67,7 +67,7 @@ class EquipRestrictionTest extends munit.FunSuite:
   // Edge case tests
   test("A weapon that cannot be equipped does not replace the current one"):
     val knight = new Knight("Juan", 100, 10, 50, None, List(sword.get, wand.get))
-    knight.doAction(new EquipWeapon("Equip weapon", List(sword.get)), knight)
+    knight.doAction(new EquipWeapon("Equip weapon", List(sword.get)), sword.get)
     assertEquals(throwsWhenEquipping(knight, wand.get), true)
     assertEquals(knight.weapon, Some(sword.get))
     assertEquals(wand.get.owner, None)
