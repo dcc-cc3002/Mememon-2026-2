@@ -12,5 +12,7 @@ import model.units.Character
  * @param magicAttack The magic attack points of the weapon.
  */
 abstract class AbstractMagicWeapon(name: String, attack: Int, weight: Int, owner: Option[Character], override val magicAttack: Int)
-  extends AbstractWeapon(name, attack, weight, owner) with MagicWeapon
+  extends AbstractWeapon(name, attack, weight, owner) with MagicWeapon {
+  override def canCastSpells: Boolean = true
+}
 

@@ -17,5 +17,6 @@ abstract class AbstractWeapon(val name: String, val attack: Int, val weight: Int
   override def magicAttack: Int = 0
   override def changeOwner(newOwner: Option[Character]): Unit =
     currentOwner = newOwner
+  override def canCastSpells: Boolean = false
 }
 

@@ -23,5 +23,7 @@ trait Weapon extends usableCommon {
    * @param character The character that wants to equip the weapon.
    */
   def isEquippableBy(character: Character): Boolean
+  /** Returns true if a magic character can cast spells with this weapon (only magic weapons can). */
+  def canCastSpells: Boolean
 }
 
