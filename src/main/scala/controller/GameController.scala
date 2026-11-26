@@ -5,15 +5,18 @@ import model.actions.{ActionContract, Target}
 import model.combat.{TurnScheduler, TurnSchedulerContract}
 import model.units.UnitsCommon
 import model.exceptions.InvalidActionException
+import model.observers.{Observer, Subject}
+import model.players.PlayerContract
 
 /** Main controller of the game.
  *
  * It keeps the units in combat and the turn scheduler, decides which unit plays
- * each turn, and executes the actions of that unit. For now, the game is an
- * endless loop of turns.
+ * each turn, and executes the actions of that unit.
+ * It observes the players of the game, so it is notified when all the units of one of
+ * them are defeated. At that moment the game is over, and no unit gets the turn again.
  *
  */
-class GameController {
+class GameController extends Observer[PlayerContract] {
   /** The amount (k) added to every action bar on each step of the turn cycle. */
   private val actionBarIncrease: Int = 10
   private val scheduler: TurnSchedulerContract = new TurnScheduler
@@ -21,6 +24,7 @@ class GameController {
   private var turns: Int = 0
 
   private var errorMessage: Option[String] = None
+  private var endMessage: Option[String] = None
 
   /** Adds a unit to the combat, with its action bar in 0. Does nothing if it is already there.
    *
@@ -28,6 +32,21 @@ class GameController {
    */
   def addUnit(unit: UnitsCommon): Unit =
     scheduler.add(unit)
+
+  /** Adds a player to the game and its units to the combat.
+   *
+   * The player is subscribed to each of its units, so it is notified when one of them is defeated,
+   * and the controller is subscribed to the player, so it is notified when the player is defeated.
+   *
+   * @param player The player to add.
+   */
+  def addPlayer(player: PlayerContract): Unit = {
+    player.attach(this)
+    for (unit <- player.units) {
+      unit.attach(player)
+      addUnit(unit)
+    }
+  }
 
   /** Removes a unit from the combat.
    *
@@ -55,10 +74,10 @@ class GameController {
    * completes its bar, and gives the turn to the unit with the highest excess.
    * If a unit already has the turn, it keeps it until it performs an action.
    *
-   * @return The unit that plays the turn, or None if there are no units in combat.
+   * @return The unit that plays the turn, or None if there are no units in combat or the game is over.
    */
   def nextTurn(): Option[UnitsCommon] = {
-    if (activeUnit.isEmpty && units.nonEmpty) {
+    if (activeUnit.isEmpty && units.nonEmpty && !isGameOver) {
       while (scheduler.currentTurn().isEmpty) {
         scheduler.increaseActionBars(actionBarIncrease)
       }
@@ -107,6 +126,21 @@ class GameController {
   /** Returns the message of the error of the last action executed, or None if it did not throw an error. */
   def lastError: Option[String] =
     errorMessage
+
+  /** Returns true if all the units of one of the players were defeated. */
+  def isGameOver: Boolean =
+    endMessage.isDefined
+
+  /** Returns the message that indicates the end of the game, or None if the game is not over. */
+  def gameOverMessage: Option[String] =
+    endMessage
+
+  // Observer, one of the players was defeated, so the game ends
+  override def update(subject: Subject[PlayerContract], response: PlayerContract): Unit = {
+    val message = "The game is over: one of the players has run out of units"
+    println(message)
+    endMessage = Some(message)
+  }
 
   /** Resets the state of the game: every action bar goes back to 0, no unit has the turn,
    * and the turn count goes back to 0. The units stay in combat.
