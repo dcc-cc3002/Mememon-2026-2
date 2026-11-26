@@ -4,6 +4,9 @@ package controller
 import model.actions.{Attack, Thunder}
 import model.units.{BlackWizard, Enemy, Knight, WhiteWizard}
 import model.usable.Sword
+import model.observers.CountingObserver
+import model.players.{Player, PlayerContract}
+
 
 class GameControllerTest extends munit.FunSuite:
   var controller: Option[GameController] = None
@@ -54,22 +57,22 @@ class GameControllerTest extends munit.FunSuite:
 
   test("A successful action ends the turn and adds one to the turn count"):
     controller.get.nextTurn()
-    assertEquals(controller.get.executeAction(new Attack("Attack"), enemy.get), true)
+    assertEquals(controller.get.executeAction(new Attack("Ataque superpoderoso"), enemy.get), true)
     assertEquals(controller.get.currentUnit, None)
     assertEquals(controller.get.turnCount, 1)
 
   test("A failed action does not change the turn"):
     controller.get.nextTurn()
-    assertEquals(controller.get.executeAction(new Thunder("Thunder"), enemy.get), false)
+    assertEquals(controller.get.executeAction(new Thunder("Trueno de Thor"), enemy.get), false)
     assertEquals(controller.get.currentUnit, Some(knight.get))
     assertEquals(controller.get.turnCount, 0)
 
   test("executeAction fails when no unit has the turn"):
-    assertEquals(controller.get.executeAction(new Attack("Attack"), enemy.get), false)
+    assertEquals(controller.get.executeAction(new Attack("Ataque superpoderoso"), enemy.get), false)
 
   test("resetGame leaves no unit with the turn and the turn count in 0"):
     controller.get.nextTurn()
-    controller.get.executeAction(new Attack("Attack"), enemy.get)
+    controller.get.executeAction(new Attack("Ataque superpoderoso"), enemy.get)
     controller.get.resetGame()
     assertEquals(controller.get.currentUnit, None)
     assertEquals(controller.get.turnCount, 0)
@@ -80,15 +83,77 @@ class GameControllerTest extends munit.FunSuite:
 
 
 
-  // Tests for the errors of the actions
+  //Tests for the errors of the actions
   test("An action that throws an exception does not stop the game"):
     controller.get.nextTurn()
     enemy.get.takeDamage(100)
-    assertEquals(controller.get.executeAction(new Attack("Attack"), enemy.get), false)
+    assertEquals(controller.get.executeAction(new Attack("Ataque superpoderoso"), enemy.get), false)
     assertEquals(controller.get.currentUnit, Some(knight.get))
     assertEquals(controller.get.turnCount, 0)
 
   test("There is no error after a successful action"):
     controller.get.nextTurn()
-    controller.get.executeAction(new Attack("Attack"), enemy.get)
+    controller.get.executeAction(new Attack("Ataque superpoderoso"), enemy.get)
     assertEquals(controller.get.lastError, None)
+
+
+  // Tests for the end of the game
+  test("addPlayer adds the units of the player to the combat"):
+    val gameController = new GameController()
+    gameController.addPlayer(new Player(List(knight.get, enemy.get)))
+    assertEquals(gameController.units, List(knight.get, enemy.get))
+
+  test("addPlayer subscribes the player to its units"):
+    val player = new Player(List(enemy.get))
+    val observer = new CountingObserver[PlayerContract]
+    player.attach(observer)
+    controller.get.addPlayer(player)
+    enemy.get.takeDamage(100)
+    assertEquals(observer.notifications, 1)
+
+  test("The game is not over when it starts"):
+    controller.get.addPlayer(new Player(List(knight.get)))
+    controller.get.addPlayer(new Player(List(enemy.get)))
+    assertEquals(controller.get.isGameOver, false)
+    assertEquals(controller.get.gameOverMessage, None)
+
+  test("The controller is notified when all the units of a player are defeated"):
+    controller.get.addPlayer(new Player(List(knight.get)))
+    controller.get.addPlayer(new Player(List(enemy.get)))
+    enemy.get.takeDamage(80)
+    controller.get.nextTurn()
+    assertEquals(controller.get.executeAction(new Attack("Ataque superpoderoso"), enemy.get), true)
+    assertEquals(controller.get.isGameOver, true)
+    assertEquals(controller.get.gameOverMessage,
+      Some("The game is over: one of the players has run out of units"))
+
+  test("The game is not over while a player has a unit alive"):
+    val otherEnemy = new Enemy("Malo", 100, 25, 10, 40)
+    controller.get.addPlayer(new Player(List(knight.get)))
+    controller.get.addPlayer(new Player(List(enemy.get, otherEnemy)))
+    enemy.get.takeDamage(100)
+    assertEquals(controller.get.isGameOver, false)
+    assertEquals(controller.get.gameOverMessage, None)
+
+  test("No action can be executed after the game is over"):
+    controller.get.addPlayer(new Player(List(knight.get)))
+    controller.get.addPlayer(new Player(List(enemy.get)))
+    enemy.get.takeDamage(100)
+    controller.get.nextTurn()
+    assertEquals(controller.get.executeAction(new Attack("Ataque superpoderoso"), knight.get), false)
+    assertEquals(controller.get.turnCount, 0)
+
+  test("The message of the end of the game is different from the message of an error"):
+    controller.get.addPlayer(new Player(List(knight.get)))
+    controller.get.addPlayer(new Player(List(enemy.get)))
+    enemy.get.takeDamage(80)
+    controller.get.nextTurn()
+    controller.get.executeAction(new Attack("Ataque superpoderoso"), enemy.get)
+    assertEquals(controller.get.lastError, None)
+    assertEquals(controller.get.gameOverMessage.isDefined, true)
+
+  test("The game ends when the player of the characters is defeated too"):
+    controller.get.addPlayer(new Player(List(knight.get)))
+    controller.get.addPlayer(new Player(List(enemy.get)))
+    knight.get.takeDamage(100)
+    assertEquals(controller.get.isGameOver, true)
