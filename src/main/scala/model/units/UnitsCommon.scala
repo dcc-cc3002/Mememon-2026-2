@@ -2,11 +2,14 @@ package cl.uchile.dcc
 package model.units
 
 import model.actions.{Source, Target}
+import model.observers.Subject
 
 /** Contract shared by every unit of the game (characters and enemies).
  *
- * Every unit can perform actions (Source) and receive them (Target).
- */trait UnitsCommon extends Source with Target {
+ * Every unit can perform actions (Source) and receive them (Target). It is also a subject
+ * that notifies its observers, sending itself, at the moment it is defeated.
+ */
+trait UnitsCommon extends Source with Target with Subject[UnitsCommon] {
   /** Returns the name of the unit. */
   def name: String
   /** Returns the maximum health points of the unit. */
@@ -21,6 +24,8 @@ import model.actions.{Source, Target}
   def maxActionBar: Double
 
   /** Reduces the health of the unit, without going below 0.
+   *
+   * If the unit was alive and its health reaches 0, it notifies its observers that it was defeated.
    *
    * @param amount The health points to remove. Negative amounts are ignored.
    */

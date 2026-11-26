@@ -3,18 +3,20 @@ package model.units
 
 import model.actions.{ActionContract, Attack, Move, Source, Target}
 import model.exceptions.InvalidActionException
+import model.observers.BaseSubject
 
 /** Base class that stores the properties shared by all units.
  *
  * By default, a unit can attack, move, and receive attacks and Thunder.
  * Every other action fails, unless a subclass allows it.
+ * When the unit is defeated, it notifies its observers.
  *
  * @param name The name of the unit.
  * @param maxHealth The maximum health points of the unit. The unit starts with this health.
  * @param initialDefense The defense points the unit starts with.
  * @param weight The weight of the unit.
  */
-abstract class AbstractUnit(val name: String, val maxHealth: Int, val initialDefense: Int, val weight: Int) extends UnitsCommon {
+abstract class AbstractUnit(val name: String, val maxHealth: Int, val initialDefense: Int, val weight: Int) extends BaseSubject[UnitsCommon] with UnitsCommon {
   private var currentHealth: Int = maxHealth
   private var currentDefense: Int = initialDefense
 
@@ -26,12 +28,17 @@ abstract class AbstractUnit(val name: String, val maxHealth: Int, val initialDef
     if (amount < 0) {
       damage = 0
     }
+    val wasAlive = currentHealth > 0
     val newHealth = currentHealth - damage
     if (newHealth < 0) {
       currentHealth = 0
     }
     else {
       currentHealth = newHealth
+    }
+    // Notification occurs only once, exactly when the unit is defeated.
+    if (wasAlive && currentHealth == 0) {
+      notifyObservers(this)
     }
   }
 
