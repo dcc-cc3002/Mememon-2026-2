@@ -1,8 +1,8 @@
 package cl.uchile.dcc
-package ControllerTest
 
-import cl.uchile.dcc.Units.Knight
-import cl.uchile.dcc.controller.GameController
+import Units.Knight
+
+import cl.uchile.dcc.GameController
 import munit.FunSuite
 
 class ControllerTest extends FunSuite{
