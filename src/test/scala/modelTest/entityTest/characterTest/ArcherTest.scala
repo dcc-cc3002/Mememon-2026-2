@@ -3,7 +3,7 @@ package modelTest.entityTest.characterTest
 
 import munit.FunSuite
 
-class archerTest extends FunSuite:
+class ArcherTest extends FunSuite:
   test("archer innit works"){
     val MyArcher : Archer = new Archer("Archer",100,100,100)
     assertEquals(MyArcher.Name,"Archer")
