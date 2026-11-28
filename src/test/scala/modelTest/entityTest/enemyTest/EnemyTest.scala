@@ -1,6 +1,7 @@
 package cl.uchile.dcc
 package modelTest.entityTest.enemyTest
 
+import cl.uchile.dcc.model.entities.enemy.Enemy
 import munit.FunSuite
 
 class EnemyTest extends FunSuite:

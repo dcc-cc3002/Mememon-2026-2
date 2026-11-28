@@ -3,6 +3,6 @@ package model.entities
 
 trait Entity :
   val Name : String
-  protected var HP : Int
-  protected var Defense: Int
-  protected var Weight : Int
+  protected var _HP : Int
+  protected var _Defense: Int
+  protected var _Weight : Int
