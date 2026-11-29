@@ -3,6 +3,6 @@ package model.entities.enemy
 
 import model.entities.AbstractEntity
 
-class Enemy(Name:String,protected var _Attack:Int, InitialHP:Int, InitialDefense:Int, InitialWeight:Int ) extends AbstractEntity(Name,InitialHP,InitialDefense,InitialWeight):
+class Enemy(protected var _Attack:Int, InitialHP:Int, InitialDefense:Int, InitialWeight:Int ) extends AbstractEntity("Enemy",InitialHP,InitialDefense,InitialWeight):
   def Attack : Int = _Attack
 

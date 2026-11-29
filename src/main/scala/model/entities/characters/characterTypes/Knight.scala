@@ -3,4 +3,4 @@ package model.entities.characters.characterTypes
 
 import model.entities.characters.DefaultCharacter
 
-class Knight(Name:String, InitialHP:Int, InitialDefense:Int, InitialWeight:Int) extends DefaultCharacter(Name, InitialHP, InitialDefense, InitialWeight)
+class Knight(InitialHP:Int, InitialDefense:Int, InitialWeight:Int) extends DefaultCharacter("Knight", InitialHP, InitialDefense, InitialWeight)

@@ -10,7 +10,7 @@ import scala.collection.mutable
 
 class BlackWizardTest extends FunSuite:
   test("BlackWizard innit works"){
-    val MyBlackWizard : BlackWizard = new BlackWizard("BlackWizard",100,100,100,100)
+    val MyBlackWizard : BlackWizard = new BlackWizard(100,100,100,100)
     assertEquals(MyBlackWizard.Name,"BlackWizard")
     assertEquals(MyBlackWizard.HP,100)
     assertEquals(MyBlackWizard.Defense,100)

@@ -6,7 +6,7 @@ import munit.FunSuite
 
 class EnemyTest extends FunSuite:
   test("Enemy innit works") {
-    val MyEnemy: Enemy = new Enemy("Enemy", 100, 100, 100, 100)
+    val MyEnemy: Enemy = new Enemy(100, 100, 100, 100)
     assertEquals(MyEnemy.Name, "Enemy")
     assertEquals(MyEnemy.HP, 100)
     assertEquals(MyEnemy.Defense, 100)
