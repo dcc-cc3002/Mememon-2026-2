@@ -5,3 +5,8 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def HP : Int = _HP
   def Defense : Int = _Defense
   def Weight : Int = _Weight
+
+  private var ActionBar : Int = 0
+  def ShowActionBar : Int = ActionBar
+  def AddBar(value:Int): Unit = if value>0 then ActionBar += value
+  def ResetBar() : Unit = ActionBar = 0

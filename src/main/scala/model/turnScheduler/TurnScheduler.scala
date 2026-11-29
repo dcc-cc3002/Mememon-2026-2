@@ -1,0 +1,30 @@
+package cl.uchile.dcc
+package model.turnScheduler
+
+import model.entities.Entity
+
+import scala.collection.mutable.ListBuffer
+
+class TurnScheduler:
+  private val EntityList : ListBuffer[Entity] = ListBuffer.empty
+
+  def AddEntity(entity : Entity) : Unit = EntityList += entity
+  def DeleteEntity(entity : Entity) : Unit = EntityList -= entity
+
+  def MaxBar(entity : Entity) : Int = entity.Weight
+  def CurrentBar(entity : Entity) : Int = entity.ShowActionBar
+  def ResetBar(entity : Entity) : Unit = entity.ResetBar()
+  def AddAllBars(value: Int) : Unit = for entity <- EntityList do entity.AddBar(value)
+  def CompletedBar(entity: Entity) : Boolean = CurrentBar(entity)>=MaxBar(entity)
+  def CompletedEntities(): ListBuffer[Entity] = {
+    var completed : ListBuffer[Entity] = ListBuffer.empty
+    for entity <- EntityList do {
+      if CompletedBar(entity) then completed += entity
+    }
+    completed = completed.sortBy(e => e.ShowActionBar - MaxBar(e))
+    completed
+  }
+  def CurrentTurn : Entity = {
+    val completed: ListBuffer[Entity] = CompletedEntities()
+    completed.head
+  }
