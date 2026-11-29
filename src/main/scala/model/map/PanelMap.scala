@@ -1,8 +1,6 @@
 package cl.uchile.dcc
 package model.map
 
-import scala.collection.mutable
-
 class PanelMap(val MaxX: Int, val MaxY: Int):
   private val Panels: Map[(Int, Int), Panel] = (
     for {
@@ -11,7 +9,7 @@ class PanelMap(val MaxX: Int, val MaxY: Int):
     } yield (x, y) -> new Panel(x, y)
     ).toMap
   
-  def ShowPanels : Map[(Int, Int),Panel] = Panels
+  def ShowPanel(x:Int,y:Int) : Panel = Panels((x,y))
 
   private def initializeNeighborhood(): Unit = {
     for (((x, y), panel) <- Panels) {
