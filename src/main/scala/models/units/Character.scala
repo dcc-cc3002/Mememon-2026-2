@@ -7,7 +7,7 @@ import cl.uchile.dcc.models.board.*
 trait Character extends Entity with Source:
   /** Current hit points, which may change through combat or potions. */
   /** Updates current hit points. @param value the new hit-point value */
-  def hp_=(value: Int): Unit
+  override def hp_=(value: Int): Unit
   /** Current defense, which may change through a potion. */
   /** Updates current defense. @param value the new defense value */
   def defense_=(value: Int): Unit

@@ -28,3 +28,7 @@ Se implementó un sistema estricto de validaciones utilizando la función nativa
 * Ejecutar `sbt test` para correr la suite.
 * Ejecutar `sbt clean coverage test coverageReport` para generar el informe HTML y XML de cobertura en `target/scala-3.8.2/scoverage-report`. El build falla si la cobertura total de statements queda bajo 90%.
 
+### 4. Game completion (Tarea 3)
+
+Defeat notifications use the Observer pattern. Units publish a defeat event when their HP changes from positive to zero; each `Player` observes its units and publishes a group-defeat event when none remain alive. `GameController` observes both groups registered with `setPlayers`, stores the game-over message, and returns it instead of advancing the turn after a winning action.
+

@@ -9,6 +9,21 @@ trait Entity extends Source with Target:
   def name: String
   /** Current hit points. */
   def hp: Int
+  /** Updates current hit points and notifies observers when this unit is defeated.
+    *
+    * @param value the new hit-point value
+    */
+  def hp_=(value: Int): Unit
+  /** Subscribes to this unit's defeat event.
+    *
+    * @param observer the observer to register
+    */
+  def addObserver(observer: EntityObserver): Unit
+  /** Removes an observer from this unit's defeat events.
+    *
+    * @param observer the observer to remove
+    */
+  def removeObserver(observer: EntityObserver): Unit
   /** Damage reduction. */
   def defense: Int
   /** Base unit weight. */

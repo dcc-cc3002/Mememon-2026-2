@@ -10,8 +10,28 @@ import cl.uchile.dcc.models.board.*
   * @param defense the unit's damage reduction
   * @param weight the unit's base action-bar capacity
   */
-abstract class EntityAttributes(val name: String, var hp: Int, var defense: Int, val weight: Int)
+abstract class EntityAttributes(val name: String, initialHp: Int, var defense: Int, val weight: Int)
     extends Entity with Source with Target:
+  private var currentHp: Int = initialHp
+  private var observers: List[EntityObserver] = Nil
+
+  /** Current hit points. */
+  override def hp: Int = currentHp
+
+  /** Updates hit points and notifies observers on the transition to defeat. */
+  override def hp_=(value: Int): Unit =
+    val wasAlive = currentHp > 0
+    currentHp = value
+    if wasAlive && currentHp <= 0 then observers.foreach(_.onEntityDefeated(this))
+
+  /** Subscribes an observer to this unit's defeat event. */
+  override def addObserver(observer: EntityObserver): Unit =
+    if !observers.contains(observer) then observers = observers :+ observer
+
+  /** Removes an observer from this unit's defeat events. */
+  override def removeObserver(observer: EntityObserver): Unit =
+    observers = observers.filterNot(_ == observer)
+
   /** Maximum hit points captured from the unit's initial life value. */
   override val maxHp: Int = hp
   /** Uses base unit weight as action-bar capacity.
