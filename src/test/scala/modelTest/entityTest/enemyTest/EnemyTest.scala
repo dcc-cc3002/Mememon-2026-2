@@ -11,5 +11,5 @@ class EnemyTest extends FunSuite:
     assertEquals(MyEnemy.HP, 100)
     assertEquals(MyEnemy.Defense, 100)
     assertEquals(MyEnemy.Weight, 100)
-    assertEquals(MyEnemy.Attack, 100)
+    assertEquals(MyEnemy.AttackPoints, 100)
   }

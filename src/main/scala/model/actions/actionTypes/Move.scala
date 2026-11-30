@@ -1,6 +1,6 @@
 package cl.uchile.dcc
 package model.actions.actionTypes
 
-import model.actions.Action
+import model.actions.{AbstractAction, Action}
 
-class Move extends Action("Move")
+class Move extends AbstractAction("Move")

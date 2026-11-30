@@ -3,4 +3,8 @@ package model.entities.characters.characterTypes
 
 import model.entities.characters.DefaultCharacter
 
-class Thief(InitialHP:Int, InitialDefense:Int, InitialWeight:Int) extends DefaultCharacter("Thief", InitialHP, InitialDefense, InitialWeight)
+import cl.uchile.dcc.model.actions.Action
+import cl.uchile.dcc.model.interactions.Target
+
+class Thief(InitialHP:Int, InitialDefense:Int, InitialWeight:Int) extends DefaultCharacter("Thief", InitialHP, InitialDefense, InitialWeight):
+  override def doAction(action: Action, target: Target): Unit = action.executeFromThief(this, target)
