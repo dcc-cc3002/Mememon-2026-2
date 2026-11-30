@@ -1,9 +1,9 @@
 package cl.uchile.dcc
 package model.entities
 
-import model.interactions.Source
+import model.interactions.{Source, Target}
 
-trait Entity extends Source:
+trait Entity extends Source with Target:
   val Name : String
   protected var _HP : Int
   protected var _Defense: Int
