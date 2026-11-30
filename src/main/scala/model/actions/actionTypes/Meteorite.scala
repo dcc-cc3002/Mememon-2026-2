@@ -3,5 +3,9 @@ package model.actions.actionTypes
 
 import model.actions.MagicAction
 
-class Meteorite extends MagicAction("Meteorite")
+import cl.uchile.dcc.model.entities.characters.characterTypes.BlackWizard
+import cl.uchile.dcc.model.interactions.Target
+
+class Meteorite extends MagicAction("Meteorite"):
+  override def executeFromBlackWizard(source: BlackWizard, target: Target): Unit = target.receiveMeteorite(source)
 

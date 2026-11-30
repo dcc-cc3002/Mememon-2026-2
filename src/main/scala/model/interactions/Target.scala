@@ -18,3 +18,21 @@ trait Target:
   def equipWeaponToThief(source:Thief): Unit
   def equipWeaponToWW(source:WhiteWizard): Unit
   def equipWeaponToBW(source:BlackWizard): Unit
+  
+  def usePotionOnArcher(source:Archer): Unit
+  def usePotionOnThief(source:Thief): Unit
+  def usePotionOnKnight(source:Knight): Unit
+  def usePotionOnWW(source:WhiteWizard): Unit
+  def usePotionOnBW(source:BlackWizard): Unit
+  
+  def receiveHeal(source:WhiteWizard): Unit
+  def receivePurification(source:WhiteWizard): Unit
+  def receiveMeteorite(source:BlackWizard): Unit
+  def receiveThunder(source:BlackWizard): Unit
+  
+  def executeMovement(source:BlackWizard): Unit
+  def executeMovement(source:WhiteWizard): Unit
+  def executeMovement(source:Archer): Unit
+  def executeMovement(source:Thief): Unit
+  def executeMovement(source:Knight): Unit
+  def executeMovement(source:Enemy): Unit
