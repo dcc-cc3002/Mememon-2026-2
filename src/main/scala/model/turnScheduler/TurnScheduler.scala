@@ -7,6 +7,7 @@ import scala.collection.mutable.ListBuffer
 
 class TurnScheduler:
   private val EntityList : ListBuffer[Entity] = ListBuffer.empty
+  def ShowEntityList : ListBuffer[Entity] = EntityList
 
   def AddEntity(entity : Entity) : Unit = EntityList += entity
   def DeleteEntity(entity : Entity) : Unit = EntityList -= entity
@@ -21,7 +22,7 @@ class TurnScheduler:
     for entity <- EntityList do {
       if CompletedBar(entity) then completed += entity
     }
-    completed = completed.sortBy(e => e.ShowActionBar - MaxBar(e))
+    completed = completed.sortBy(e => MaxBar(e) - e.ShowActionBar)
     completed
   }
   def CurrentTurn : Entity = {
