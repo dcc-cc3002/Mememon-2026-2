@@ -1,6 +1,10 @@
 package cl.uchile.dcc
 package controller
-import cl.uchile.dcc.models._
+import cl.uchile.dcc.battle.TurnScheduler
+import cl.uchile.dcc.models.units.*
+import cl.uchile.dcc.models.items.*
+import cl.uchile.dcc.models.actions.*
+import cl.uchile.dcc.models.board.*
 
 import munit.FunSuite
 import scala.compiletime.uninitialized
@@ -67,6 +71,15 @@ class TurnSchedulerTest extends FunSuite:
 
     // The enemy's bar should remain unaffected
     assertEquals(scheduler.getCurrentActionBar(enemy), 5.5)
+
+  test("A TurnScheduler removes a unit and its action bar"):
+    scheduler.addUnit(knight)
+    scheduler.addUnit(enemy)
+    scheduler.increaseActionBars(15.0)
+    scheduler.removeUnit(knight)
+
+    assertEquals(scheduler.getCurrentActionBar(knight), 0.0)
+    assertEquals(scheduler.getReadyUnits.toList, List(enemy))
 
   test("A TurnScheduler should identify ready units, sort them by surplus, and return the next unit"):
     scheduler.addUnit(knight)

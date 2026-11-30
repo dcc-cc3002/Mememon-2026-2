@@ -1,11 +1,11 @@
 package cl.uchile.dcc.controller
 
-import cl.uchile.dcc.models._
-/**
- * Controlador principal del juego.
- * En esta clase debes implementar la lógica que conecta las distintas
- * entidades de tu modelo, maneja los turnos, y ejecuta las acciones.
- */
+import cl.uchile.dcc.battle.TurnScheduler
+import cl.uchile.dcc.models.units.*
+import cl.uchile.dcc.models.actions.*
+import cl.uchile.dcc.models.board.*
+import cl.uchile.dcc.models.items.*
+/** Coordinates turns and action execution for battle entities. */
 class GameController {
   
   // Instantiate the TurnScheduler
@@ -15,52 +15,53 @@ class GameController {
   // Using Option because at the start (or after a reset) no one is playing.
   private var currentUnit: Option[Entity] = None
 
-  // 1. Get the unit currently playing its turn.
+  /** Returns the unit currently scheduled to act.
+    *
+    * @return the acting unit, or `None` when no unit can act
+    */
   def getCurrentUnit: Option[Entity] = currentUnit
 
-  // 2. Decide which unit will play the next turn.
+  /** Advances action bars until a living unit is ready, then starts its turn.
+    */
   def nextTurn(): Unit =
-    // Use the exact method defined in the TurnScheduler
-    currentUnit = scheduler.getNextUnit
+    var next = scheduler.getNextUnit
+    while next.isEmpty && scheduler.hasLivingUnits do
+      scheduler.increaseActionBars(1.0)
+      next = scheduler.getNextUnit
+    currentUnit = next
+    currentUnit.foreach(scheduler.resetActionBar)
 
-    currentUnit match
-      case Some(unit) =>
-        // Reset its action bar because it's its turn to play
-        scheduler.resetActionBar(unit)
-      case None =>
-        // If no one is ready, advance the "time"
-        scheduler.increaseActionBars(1.0)
-        // Recursive call until someone is ready
-        nextTurn()
-
-  // 3. Get the available actions for a specific unit.
+  /** Returns the actions exposed by an entity that can act.
+    *
+    * @param unit the entity whose actions are requested
+    * @return the entity's available actions
+    */
   def getAvailableActions(unit: Entity): List[Action] =
-    unit match
-      // If the entity fulfills the Source contract (characters and enemies), return its actions
-      case source: Source => source.availableActions
-      case _ => List() // If not (e.g., an inanimate entity), it has no actions
+    unit.availableActions
 
-  // 4. Execute an action from a unit against a target.
+  /** Executes an available action for the current unit and advances on success.
+    *
+    * @param actionId the identifier of the action to execute
+    * @param target the target that receives the action
+    */
   def executeAction(actionId: String, target: Target): Unit =
-    currentUnit match
-      case Some(source: Source) => // Verify that the current unit can act (is a Source)
+    currentUnit.foreach { source =>
         source.getAction(actionId) match
           case Some(action) =>
-            // Triple Dispatch returns a boolean
             val success = source.doAction(action, target)
-
-            // Only advance the turn if the action was successful
             if success then
               nextTurn()
 
-          case None => () // The action does not exist in its list
-      case _ => () // No active unit or it is not a Source
+          case None => ()
+    }
 
-  // 5. Reset the game state.
+  /** Clears the current turn and all scheduler state. */
   def resetGame(): Unit =
     currentUnit = None
-  // Clean up the scheduler for a new battle
-  // scheduler.reset() // Implement this in TurnScheduler if not already present
-  // Add this inside GameController to delegate to the scheduler
+    scheduler.reset()
+  /** Adds a battle unit to the turn scheduler.
+    *
+    * @param unit the entity to include in turn scheduling
+    */
   def addUnit(unit: Entity): Unit = scheduler.addUnit(unit)
 }

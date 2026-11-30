@@ -1,5 +1,9 @@
 package cl.uchile.dcc
-package models
+
+import cl.uchile.dcc.models.units.*
+import cl.uchile.dcc.models.items.*
+import cl.uchile.dcc.models.actions.*
+import cl.uchile.dcc.models.board.*
 
 import scala.compiletime.uninitialized
 import munit.FunSuite

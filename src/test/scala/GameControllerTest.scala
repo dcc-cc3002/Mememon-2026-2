@@ -1,7 +1,11 @@
 package cl.uchile.dcc
 package controller
 import scala.compiletime.uninitialized
-import cl.uchile.dcc.models._
+import cl.uchile.dcc.battle.TurnScheduler
+import cl.uchile.dcc.models.units.*
+import cl.uchile.dcc.models.items.*
+import cl.uchile.dcc.models.actions.*
+import cl.uchile.dcc.models.board.*
 import munit.FunSuite
 
 class GameControllerTest extends FunSuite {
