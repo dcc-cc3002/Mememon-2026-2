@@ -2,12 +2,8 @@ package cl.uchile.dcc
 package model.actions.actionTypes
 
 import model.actions.ItemAction
-import model.items.Item
-
-import cl.uchile.dcc.model.entities.characters.characterTypes.{Archer, BlackWizard, Knight, Thief, WhiteWizard}
-import cl.uchile.dcc.model.interactions.Target
-
-import scala.collection.mutable.ListBuffer
+import model.entities.characters.characterTypes.*
+import model.interactions.Target
 
 class EquipWeapon extends ItemAction("EquipWeapon"):
   override def executeFromKnight(source: Knight, target: Target): Unit = if Allowed.contains(target) then target.equipWeaponToKnight(source)

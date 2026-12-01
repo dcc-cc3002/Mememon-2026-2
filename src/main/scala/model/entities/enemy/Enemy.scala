@@ -4,13 +4,29 @@ package model.entities.enemy
 import model.entities.AbstractEntity
 
 import cl.uchile.dcc.model.actions.Action
+import cl.uchile.dcc.model.entities.characters.characterTypes.WhiteWizard
+import cl.uchile.dcc.model.exceptions.{InvalidWeaponToSpell, WeaponUnequipped}
 import cl.uchile.dcc.model.interactions.Target
+import cl.uchile.dcc.model.items.weapons.MagicWeapon
 
 class Enemy(protected var _Attack:Int, InitialHP:Int, InitialDefense:Int, InitialWeight:Int ) extends AbstractEntity("Enemy",InitialHP,InitialDefense,InitialWeight):
   def AttackPoints : Int = _Attack
   
-  override def Damage: Int = AttackPoints
+  def Damage: Int = AttackPoints
 
   override def doAction(action: Action, target: Target): Unit =
     action.executeFromEnemy(this,target)
 
+
+  override def receivePurification(source: WhiteWizard): Unit = {
+    source.getWeaponSlot match {
+      case Some(subClass: MagicWeapon) =>
+        val TotalDamage: Int = (HP*15) / 100 + subClass.MagicDamage / 2
+        _HP = math.max(0, _HP - TotalDamage)
+      case Some(e) =>
+        throw new InvalidWeaponToSpell(s"${this.Name} cannot cast a spell with ${e.Name}")
+      case None =>
+        throw new WeaponUnequipped(s"${this.Name} isn't able to attack without a weapon")
+    }
+
+  }

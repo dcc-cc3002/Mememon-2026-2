@@ -3,26 +3,29 @@ package model.entities.characters
 
 import model.entities.AbstractEntity
 import model.items.Item
-import model.items.weapons.Weapon
+import model.items.weapons.{MagicWeapon, Weapon}
 
 import cl.uchile.dcc.model.entities.characters.characterTypes.WhiteWizard
-import cl.uchile.dcc.model.exceptions.InvalidWeaponToSpell
+import cl.uchile.dcc.model.exceptions.{InvalidWeaponToSpell, WeaponUnequipped}
 
 import scala.collection.mutable
 
 abstract class DefaultCharacter(Name:String,InitialHP:Int,InitialDefense:Int,InitialWeight:Int) extends AbstractEntity(Name,InitialHP,InitialDefense,InitialWeight):
   protected var WeaponSlot: Option[Weapon] = None
   private var Inventory: mutable.Set[Item] = mutable.LinkedHashSet.empty[Item]
-
-  override def Damage: Int = {
-    if WeaponSlot.isDefined then WeaponSlot.get.ShowAttackPts
-    else 0
-  }
   
   def getWeaponSlot : Option[Weapon] = WeaponSlot
   def getInventory : mutable.Set[Item] = Inventory
 
   override def receiveHeal(source: WhiteWizard): Unit = {
-    val TotalHeal : Int = (InitialHP*0.2 + source.MagicDamage/4).toInt
-    if source.MagicDamage == 0 then throw InvalidWeaponToSpell(s"${this.Name} doesn't have the right weapon to cast Heal")
+    source.getWeaponSlot match{
+      case Some(w:MagicWeapon) =>
+        val TotalHealing : Int = InitialHP/5 + w.MagicDamage/4
+        _HP = math.min(InitialHP,_HP + TotalHealing)
+      case Some(w) => 
+        throw new InvalidWeaponToSpell(s"${this.Name} cannot cast a spell with ${w.Name}")
+      case None =>
+        throw new WeaponUnequipped(s"${this.Name} isn't able to attack without a weapon")
+    }
   }
+  
