@@ -1,4 +1,6 @@
 package cl.uchile.dcc
 package model.items
 
-trait Item(val Name:String)
+import model.interactions.Target
+
+trait Item(val Name:String) extends Target
