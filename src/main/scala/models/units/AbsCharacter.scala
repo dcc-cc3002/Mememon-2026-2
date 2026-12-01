@@ -33,8 +33,7 @@ abstract class AbsCharacter(name: String, initialHp: Int, defense: Int, weight: 
   override def canEquip(weapon: Weapon): Boolean = allowedWeapons.contains(weapon.kind)
   /** Rejects spell casting for non-magical characters. */
   override def castSpell(action: Spell, target: Target): Boolean =
-    require(false, "Only mages can cast spells.")
-    false
+    throw new IllegalArgumentException("Only mages can cast spells.")
   /** Restores mana when supported by the concrete character. */
   override def restoreMana(amount: Int): Unit = ()
   /** Returns this character's mana capacity, or zero when it has no mana. */
@@ -101,8 +100,7 @@ abstract class AbsCharacter(name: String, initialHp: Int, defense: Int, weight: 
 
   /** Rejects purification, which is restricted to enemies. */
   override def receivePurify(action: PurifyAction, source: MagicianCharacter): Boolean =
-    require(false, "Purification can only be received by enemies.")
-    false
+    throw new IllegalArgumentException("Purification can only be received by enemies.")
 
   /** Receives dark spell damage from Trueno. */
   override def receiveThunder(action: ThunderAction, source: MagicianCharacter): Boolean =

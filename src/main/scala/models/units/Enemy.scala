@@ -13,6 +13,8 @@ import cl.uchile.dcc.models.board.*
   */
 class Enemy(name: String, initialHp: Int, defense: Int, weight: Int, val attack: Int)
     extends EntityAttributes(name, initialHp, defense, weight):
+  /** Identifies this unit as an enemy. */
+  override val role: UnitRole = UnitRole.Enemy
   /** Panel currently occupied by this enemy, if any. */
   var currentPanel: Option[Panel] = None
   /** Actions available to this enemy. */
@@ -31,8 +33,7 @@ class Enemy(name: String, initialHp: Int, defense: Int, weight: Int, val attack:
 
   /** Rejects healing, which is restricted to characters. */
   override def receiveHeal(action: HealAction, source: MagicianCharacter): Boolean =
-    require(false, "Healing can only be received by characters.")
-    false
+    throw new IllegalArgumentException("Healing can only be received by characters.")
 
   /** Applies the current-HP purification formula. */
   override def receivePurify(action: PurifyAction, source: MagicianCharacter): Boolean =

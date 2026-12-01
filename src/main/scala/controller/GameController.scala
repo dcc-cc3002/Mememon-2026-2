@@ -5,8 +5,16 @@ import cl.uchile.dcc.models.units.*
 import cl.uchile.dcc.models.actions.*
 import cl.uchile.dcc.models.board.*
 import cl.uchile.dcc.models.items.*
-/** Coordinates turns and action execution for battle entities. */
-class GameController extends PlayerObserver {
+import cl.uchile.dcc.models.factories.*
+/** Coordinates battle creation, turns and action execution.
+  *
+  * @param characterFactory factory used to build the playable side
+  * @param enemyFactory factory used to build the opposing side
+  */
+class GameController(
+    private val characterFactory: CharacterFactory = new RandomCharacterFactory(),
+    private val enemyFactory: EnemyFactory = new RandomEnemyFactory()
+) extends PlayerObserver {
   
   // Instantiate the TurnScheduler
   private val scheduler = new TurnScheduler()
@@ -50,15 +58,33 @@ class GameController extends PlayerObserver {
     first.addObserver(this)
     second.addObserver(this)
 
+  /** Creates two randomized groups, registers them, and starts the first turn.
+    * The first group contains playable characters with weapons and potions; the
+    * opposing group contains enemies. The factories are constructor dependencies,
+    * so callers can provide deterministic implementations for tests.
+    *
+    * @param unitsPerTeam number of units to create for each group
+    * @return the created player group and enemy group
+    */
+  def initializeRandomGame(unitsPerTeam: Int = 3): (Player, Player) =
+    require(unitsPerTeam > 0, "Each team must contain at least one unit.")
+    val playerTeam = new Player(List.fill(unitsPerTeam)(characterFactory.createCharacter()))
+    val enemyTeam = new Player(List.fill(unitsPerTeam)(enemyFactory.createEnemy()))
+    setPlayers(playerTeam, enemyTeam)
+    nextTurn()
+    (playerTeam, enemyTeam)
+
   /** Advances action bars until a living unit is ready, then starts its turn.
     */
   def nextTurn(): Unit =
-    var next = scheduler.getNextUnit
-    while next.isEmpty && scheduler.hasLivingUnits do
-      scheduler.increaseActionBars(1.0)
-      next = scheduler.getNextUnit
-    currentUnit = next
-    currentUnit.foreach(scheduler.resetActionBar)
+    if gameOverMessage.isDefined then currentUnit = None
+    else
+      var next = scheduler.getNextUnit
+      while next.isEmpty && scheduler.hasLivingUnits do
+        scheduler.increaseActionBars(1.0)
+        next = scheduler.getNextUnit
+      currentUnit = next
+      currentUnit.foreach(scheduler.resetActionBar)
 
   /** Returns the actions exposed by an entity that can act.
     *
@@ -94,9 +120,11 @@ class GameController extends PlayerObserver {
   override def onPlayerDefeated(player: Player): Unit =
     if gameOverMessage.isEmpty then
       teams.foreach { case (first, second) =>
-        if player eq first then gameOverMessage = Some("Game finished: Player 2 wins.")
+        if first.isDefeated && second.isDefeated then gameOverMessage = Some("Game finished: draw.")
+        else if player eq first then gameOverMessage = Some("Game finished: Player 2 wins.")
         else if player eq second then gameOverMessage = Some("Game finished: Player 1 wins.")
       }
+      if gameOverMessage.isDefined then currentUnit = None
 
   /** Clears the current turn and all scheduler state. */
   def resetGame(): Unit =

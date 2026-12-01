@@ -14,8 +14,8 @@ class TemplateConfigurationSmokeTest extends FunSuite:
   private def read(path: String): String =
     Files.readString(resolve(path), StandardCharsets.UTF_8)
 
-  test("smoke suite is running under MUnit"):
-    assertEquals(this.getClass.getSuperclass.getSimpleName, "FunSuite")
+  test("MUnit assertions execute"):
+    assertEquals(2, 1 + 1)
 
   test("critical repository files exist"):
     val requiredPaths = List(

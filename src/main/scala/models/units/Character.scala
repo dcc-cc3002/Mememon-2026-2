@@ -5,6 +5,8 @@ import cl.uchile.dcc.models.board.*
 
 /** Public contract for playable characters, kept separate from their implementation base class. */
 trait Character extends Entity with Source:
+  /** Class role used for UI, factories and tests without inspecting runtime classes. */
+  override def role: UnitRole
   /** Current hit points, which may change through combat or potions. */
   /** Updates current hit points. @param value the new hit-point value */
   override def hp_=(value: Int): Unit

@@ -5,6 +5,8 @@ import cl.uchile.dcc.models.board.*
 
 /** Shared statistics and action-bar contract for battle units. */
 trait Entity extends Source with Target:
+  /** Concrete gameplay role used to describe the unit without runtime type inspection. */
+  def role: UnitRole
   /** Unit's display name. */
   def name: String
   /** Current hit points. */

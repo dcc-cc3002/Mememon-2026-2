@@ -3,7 +3,10 @@ import cl.uchile.dcc.models.units.*
 import cl.uchile.dcc.models.items.*
 import cl.uchile.dcc.models.board.*
 
-/** Double-dispatch contract for character and enemy actions. */
+/** First half of action Double Dispatch.
+  * The source selects the character or enemy overload; that overload then
+  * invokes a source-specific callback on the target, completing dispatch.
+  */
 trait Action:
   /** Stable identifier used by the controller. */
   def id: String

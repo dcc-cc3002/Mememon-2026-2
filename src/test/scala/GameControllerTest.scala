@@ -88,5 +88,40 @@ class GameControllerTest extends FunSuite {
     fallen.hp = 0
 
     assertEquals(game.getGameOverMessage, Some("Game finished: Player 1 wins."))
+    game.nextTurn()
+    assertEquals(game.getCurrentUnit, None)
+  }
+
+  test("controller reports a draw when both registered groups are defeated") {
+    val first = new Knight("first", hp = 0, defense = 5, weight = 10)
+    val second = new Enemy("second", initialHp = 0, defense = 5, weight = 10, attack = 10)
+    val game = new GameController()
+
+    game.setPlayers(new Player(List(first)), new Player(List(second)))
+
+    assertEquals(game.getGameOverMessage, Some("Game finished: draw."))
+    game.nextTurn()
+    assertEquals(game.getCurrentUnit, None)
+  }
+
+  test("controller re-registers groups and supports the second player winning") {
+    val oldFirst = new Knight("old first", hp = 100, defense = 5, weight = 10)
+    val oldSecond = new Enemy("old second", initialHp = 100, defense = 5, weight = 10, attack = 5)
+    val game = new GameController()
+    game.setPlayers(new Player(List(oldFirst)), new Player(List(oldSecond)))
+
+    val first = new Knight("first", hp = 100, defense = 5, weight = 10)
+    val second = new Enemy("second", initialHp = 100, defense = 5, weight = 10, attack = 5)
+    game.setPlayers(new Player(List(first)), new Player(List(second)))
+    oldFirst.hp = 0
+    assertEquals(game.getGameOverMessage, None)
+
+    first.hp = 0
+    assertEquals(game.getGameOverMessage, Some("Game finished: Player 2 wins."))
+  }
+
+  test("controller rejects using one Player as both groups") {
+    val player = new Player(List(new Knight("knight", 100, 5, 10)))
+    intercept[IllegalArgumentException](controller.setPlayers(player, player))
   }
 }

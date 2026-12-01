@@ -8,6 +8,8 @@ import cl.uchile.dcc.models.board.*
   * @param name the display name of this potion
   */
 abstract class Potion(val name: String) extends Effect with Target:
+  /** Category identifying the effect without runtime type inspection. */
+  def kind: PotionKind
   /** Indicates whether this potion can affect the supplied character.
     *
     * @param character the character attempting to use the potion

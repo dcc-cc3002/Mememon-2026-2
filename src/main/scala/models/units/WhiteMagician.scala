@@ -13,6 +13,8 @@ import cl.uchile.dcc.models.board.*
   */
 class WhiteMagician(name: String, hp: Int, defense: Int, weight: Int, mana: Int)
     extends AbsMagicianCharacter(name, hp, defense, weight, mana):
+  /** Identifies this unit as a white magician. */
+  override val role: UnitRole = UnitRole.WhiteMagician
   /** Weapons this mage is allowed to equip. */
   override val allowedWeapons: Set[WeaponKind] = Set(WeaponKind.Wand, WeaponKind.MagicStaff)
   /** Checks whether the spell belongs to the light school. */

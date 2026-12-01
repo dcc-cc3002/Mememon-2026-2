@@ -47,6 +47,8 @@ abstract class EntityAttributes(val name: String, initialHp: Int, var defense: I
     */
   protected def dispatchAction(action: Action, target: Target): Boolean
   /** Executes an available action after checking that the unit is alive.
+    * The concrete unit selects its source overload, then the action calls the
+    * target's typed callback to complete Double Dispatch.
     *
     * @param action the action to execute
     * @param target the target receiving the action

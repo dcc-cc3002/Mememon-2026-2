@@ -3,7 +3,10 @@ import cl.uchile.dcc.models.units.*
 import cl.uchile.dcc.models.items.*
 import cl.uchile.dcc.models.board.*
 
-/** Receives action callbacks dispatched by an action and its source unit. */
+/** Final Double Dispatch endpoint for action, source and target combinations.
+  * Unsupported interactions return `false`; compatible targets override the
+  * callback corresponding to their interaction contract.
+  */
 trait Target:
   /** Applies an attack from a character, when supported.
     *

@@ -120,6 +120,27 @@ class ProductionTypeCoverageTest extends FunSuite:
     assert(panel.isAdjacentTo(adjacent))
     assert(panel.units.contains(knight))
 
+  test("Panel rejects invalid movement and avoids duplicate entries"):
+    val origin = new Panel(0, 0)
+    val adjacent = new Panel(1, 0)
+    origin.addAdjacent(adjacent)
+    origin.addAdjacent(adjacent)
+    val enemy = new Enemy("enemy", 50, 5, 10, 10)
+    origin.addUnit(enemy)
+    origin.addUnit(enemy)
+    assertEquals(origin.units.size, 1)
+
+    val deadCharacter = new Knight("dead", 0, 5, 10)
+    intercept[IllegalArgumentException](adjacent.receiveMoveFromCharacter(new MoveAction(), deadCharacter))
+    val unplacedCharacter = new Knight("unplaced", 50, 5, 10)
+    intercept[IllegalArgumentException](adjacent.receiveMoveFromCharacter(new MoveAction(), unplacedCharacter))
+    val deadEnemy = new Enemy("dead enemy", 0, 5, 10, 10)
+    intercept[IllegalArgumentException](adjacent.receiveMoveFromEnemy(new MoveAction(), deadEnemy))
+    val unplacedEnemy = new Enemy("unplaced enemy", 50, 5, 10, 10)
+    intercept[IllegalArgumentException](adjacent.receiveMoveFromEnemy(new MoveAction(), unplacedEnemy))
+    val distant = new Panel(4, 0)
+    intercept[IllegalArgumentException](distant.receiveMoveFromEnemy(new MoveAction(), enemy))
+
   test("Player tracks a roster and detects defeat"):
     val knight = new Knight("knight", 100, 5, 10)
     val enemy = new Enemy("enemy", 50, 5, 10, 10)
@@ -151,35 +172,76 @@ class ProductionTypeCoverageTest extends FunSuite:
   test("Archer class accepts a bow"):
     val unit = new Archer("archer", 80, 4, 8)
     assert(unit.canEquip(new Bow("bow", 10, 4, unit)))
+    assertEquals(unit.role, UnitRole.Archer)
 
   test("Knight class accepts a sword"):
     val unit = new Knight("knight", 100, 10, 10)
     assert(unit.canEquip(new Sword("sword", 12, 5, unit)))
+    assertEquals(unit.role, UnitRole.Knight)
 
   test("Thief class accepts a dagger"):
     val unit = new Thief("thief", 75, 3, 7)
     assert(unit.canEquip(new Dagger("dagger", 8, 2, unit)))
+    assertEquals(unit.role, UnitRole.Thief)
 
   test("BlackMagician class accepts dark magic"):
     val unit = new BlackMagician("black", 70, 2, 6, 40)
     assert(unit.canCast(new MeteoriteAction()))
+    assertEquals(unit.role, UnitRole.BlackMagician)
 
   test("WhiteMagician class accepts light magic"):
     val unit = new WhiteMagician("white", 70, 2, 6, 40)
     assert(unit.canCast(new PurifyAction()))
+    assertEquals(unit.role, UnitRole.WhiteMagician)
 
   test("Enemy class exposes physical attack"):
     val unit = new Enemy("enemy", 50, 4, 8, 12)
     assertEquals(unit.attack, 12)
+    assertEquals(unit.role, UnitRole.Enemy)
 
   test("AbsCharacter provides shared character behavior"):
     val unit = new AbsCharacter("base", 100, 5, 10):
+      override val role: UnitRole = UnitRole.Knight
       override val allowedWeapons: Set[WeaponKind] = Set(WeaponKind.Sword)
     assertEquals(unit.maxHp, 100)
     assert(unit.availableActions.exists(_.id == "attack"))
 
+  test("AbsCharacter rejects actions on defeated units and removes defeated characters from panels"):
+    val attacker = new Enemy("attacker", 100, 0, 10, 20)
+    val dead = new Knight("dead", 0, 0, 10)
+    intercept[IllegalArgumentException](dead.receiveAttackFromEnemy(new AttackAction(), attacker))
+    intercept[IllegalArgumentException](dead.receiveEquipFromCharacter(new EquipAction(), dead))
+
+    val mage = new WhiteMagician("mage", 100, 0, 10, 50)
+    mage.equippedWeapon = Some(new Wand("wand", 1, 1, mage, 10))
+    intercept[IllegalArgumentException](dead.receiveHeal(new HealAction(), mage))
+    intercept[IllegalArgumentException](dead.receiveThunder(new ThunderAction(), mage))
+    intercept[IllegalArgumentException](dead.receivePotion(new UsePotionAction(), dead))
+
+    val panel = new Panel(0, 0)
+    val character = new Knight("target", 10, 0, 10)
+    panel.addUnit(character)
+    character.receiveAttackFromEnemy(new AttackAction(), attacker)
+    assertEquals(character.currentPanel, None)
+
+    val potionUser = new Knight("potion user", 50, 0, 10)
+    assert(!potionUser.receivePotion(new UsePotionAction(), potionUser))
+
+  test("AbsCharacter removes a character defeated by thunder from its panel"):
+    val mage = new BlackMagician("mage", 100, 0, 10, 50)
+    mage.equippedWeapon = Some(new Wand("wand", 1, 1, mage, 20))
+    val panel = new Panel(0, 0)
+    val character = new Knight("target", 10, 0, 10)
+    panel.addUnit(character)
+
+    character.receiveThunder(new ThunderAction(), mage)
+
+    assertEquals(character.hp, 0)
+    assertEquals(character.currentPanel, None)
+
   test("AbsMagicianCharacter provides shared mage behavior"):
     val unit = new AbsMagicianCharacter("mage", 100, 5, 10, 50):
+      override val role: UnitRole = UnitRole.BlackMagician
       override val allowedWeapons: Set[WeaponKind] = Set(WeaponKind.Wand)
       override def canCast(spell: Spell): Boolean = spell.school == SpellSchool.Dark
     assertEquals(unit.maxMana, 50)
@@ -187,11 +249,25 @@ class ProductionTypeCoverageTest extends FunSuite:
 
   test("EntityAttributes provides shared unit statistics and action validation"):
     val unit = new EntityAttributes("base", 30, 2, 7):
+      override val role: UnitRole = UnitRole.Enemy
       override var currentPanel: Option[Panel] = None
       override def availableActions: List[Action] = Nil
       override protected def dispatchAction(action: Action, target: Target): Boolean = false
     assertEquals(unit.maxHp, 30)
     assertEquals(unit.maxActionBar, 7.0)
+
+  test("EntityAttributes handles duplicate observers and unavailable actions"):
+    val unit = new Enemy("enemy", 30, 2, 7, 5)
+    var defeatNotifications = 0
+    val observer = new EntityObserver:
+      override def onEntityDefeated(entity: Entity): Unit = defeatNotifications += 1
+    unit.addObserver(observer)
+    unit.addObserver(observer)
+    unit.removeObserver(observer)
+
+    assert(!unit.doAction(new EquipAction(), new Knight("knight", 50, 2, 7)))
+    unit.hp = 0
+    assertEquals(defeatNotifications, 0)
 
   test("Bow class exposes its weapon category"):
     val owner = new Archer("archer", 80, 4, 8)
@@ -247,6 +323,16 @@ class ProductionTypeCoverageTest extends FunSuite:
   test("WeaponKind contains all five categories"):
     assertEquals(WeaponKind.values.length, 5)
 
+  test("UnitRole contains each playable and enemy role"):
+    assertEquals(UnitRole.values.toSet, Set(
+      UnitRole.Knight,
+      UnitRole.Archer,
+      UnitRole.Thief,
+      UnitRole.BlackMagician,
+      UnitRole.WhiteMagician,
+      UnitRole.Enemy
+    ))
+
   test("Effect contract is implemented by potions"):
     val effect: Effect = new HealthPotion("health")
     assertEquals(effect.name, "health")
@@ -256,22 +342,26 @@ class ProductionTypeCoverageTest extends FunSuite:
     knight.hp = 50
     new HealthPotion("health").applyTo(knight)
     assertEquals(knight.hp, 70)
+    assertEquals(new HealthPotion("health").kind, PotionKind.Health)
 
   test("StrengthPotion increases defense"):
     val knight = new Knight("knight", 100, 20, 10)
     new StrengthPotion("strength").applyTo(knight)
     assertEquals(knight.defense, 23)
+    assertEquals(new StrengthPotion("strength").kind, PotionKind.Fortitude)
 
   test("ManaPotion restores mana"):
     val mage = new WhiteMagician("mage", 100, 5, 10, 100)
     mage.mana = 20
     new ManaPotion("mana").applyTo(mage)
     assertEquals(mage.mana, 50)
+    assertEquals(new ManaPotion("mana").kind, PotionKind.Mana)
 
   test("MagicStrengthPotion boosts the next spell"):
     val mage = new BlackMagician("mage", 100, 5, 10, 100)
     new MagicStrengthPotion("magic strength").applyTo(mage)
     assertEquals(mage.magicDamageMultiplier, 1.5)
+    assertEquals(new MagicStrengthPotion("magic strength").kind, PotionKind.MagicStrength)
 
   test("Potion contract receives use interactions"):
     val knight = new Knight("knight", 100, 5, 10)

@@ -32,3 +32,11 @@ Se implementó un sistema estricto de validaciones utilizando la función nativa
 
 Defeat notifications use the Observer pattern. Units publish a defeat event when their HP changes from positive to zero; each `Player` observes its units and publishes a group-defeat event when none remain alive. `GameController` observes both groups registered with `setPlayers`, stores the game-over message, and returns it instead of advancing the turn after a winning action.
 
+### 5. Tarea 3: Factories
+
+- `RandomWeaponPotionFactory` creates a compatible weapon and usable random potions. Its client is `RandomCharacterFactory`, which equips each playable character and fills its inventory.
+- `RandomCharacterFactory` implements `CharacterFactory`; `GameController` is its client and requests characters when initializing a battle.
+- `RandomEnemyFactory` creates the opposing group's enemies. `GameController` is its client as well; enemies receive randomized HP, attack, defense and weight, while playable characters receive randomized HP, defense, weight, mana where applicable, weapons and potions.
+- `GameController.initializeRandomGame(unitsPerTeam)` creates and registers both groups and starts the first turn. Factory dependencies and random seeds can be injected to make tests deterministic.
+- `FactoriesTest` checks factory output, equipment compatibility, potion usability and battle initialization.
+
