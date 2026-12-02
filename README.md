@@ -1,5 +1,5 @@
 
-# Mememon — implementación de T1 y T2
+# Mememon — implementación de T1, T2 y T3
 
 ## Descripción General
 Este repositorio contiene el modelo de dominio y el controlador de turnos para las mecánicas evaluadas en las Tareas 1 y 2. Incluye unidades, armas, pociones, acciones, paneles y reglas de movimiento, combate y magia.

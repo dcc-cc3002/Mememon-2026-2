@@ -9,6 +9,9 @@ import scala.util.Random
 class RandomEnemyFactory(private val random: Random = new Random()) extends EnemyFactory:
   private var sequence = 0
 
+  /** Creates an enemy with independently randomized combat attributes.
+    * @return the newly created enemy
+    */
   override def createEnemy(): Enemy =
     sequence += 1
     new Enemy(

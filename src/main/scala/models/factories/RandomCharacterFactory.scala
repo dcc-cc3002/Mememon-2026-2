@@ -13,6 +13,9 @@ class RandomCharacterFactory(
 ) extends CharacterFactory:
   private var sequence = 0
 
+  /** Creates a random playable class and provisions its starting resources.
+    * @return a character with compatible equipment and usable potions
+    */
   override def createCharacter(): Character =
     sequence += 1
     val name = s"Hero-$sequence"

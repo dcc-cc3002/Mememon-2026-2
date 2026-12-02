@@ -70,10 +70,7 @@ abstract class AbsCharacter(name: String, initialHp: Int, defense: Int, weight: 
 
   /** Receives damage from an enemy, reducing HP to a minimum of zero. */
   override def receiveAttackFromEnemy(action: AttackAction, source: Enemy): Boolean =
-    require(hp > 0, "A defeated unit cannot receive actions.")
-    hp = math.max(0, hp - math.max(0, source.attack - defense))
-    if hp == 0 then currentPanel.foreach(_.removeUnit(this))
-    true
+    receiveDamage(source.attack - defense)
 
   /** Rejects attacks from another character. */
   override def receiveAttackFromCharacter(action: AttackAction, source: Character): Boolean = false
@@ -104,10 +101,7 @@ abstract class AbsCharacter(name: String, initialHp: Int, defense: Int, weight: 
 
   /** Receives dark spell damage from Trueno. */
   override def receiveThunder(action: ThunderAction, source: MagicianCharacter): Boolean =
-    require(hp > 0, "A defeated unit cannot receive actions.")
-    hp = math.max(0, hp - action.magicDamage(source))
-    if hp == 0 then currentPanel.foreach(_.removeUnit(this))
-    true
+    receiveDamage(action.magicDamage(source))
 
   /** Consumes a selected potion from this character's inventory. */
   override def receivePotion(action: UsePotionAction, source: Character): Boolean =

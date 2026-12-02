@@ -25,11 +25,8 @@ class Enemy(name: String, initialHp: Int, defense: Int, weight: Int, val attack:
 
   /** Receives a character attack using weapon attack points minus defense. */
   override def receiveAttackFromCharacter(action: AttackAction, source: Character): Boolean =
-    require(hp > 0, "A defeated unit cannot receive actions.")
     val weaponDamage = source.equippedWeapon.fold(0)(_.attackPoints)
-    hp = math.max(0, hp - math.max(0, weaponDamage - defense))
-    if hp == 0 then currentPanel.foreach(_.removeUnit(this))
-    true
+    receiveDamage(weaponDamage - defense)
 
   /** Rejects healing, which is restricted to characters. */
   override def receiveHeal(action: HealAction, source: MagicianCharacter): Boolean =
@@ -37,17 +34,11 @@ class Enemy(name: String, initialHp: Int, defense: Int, weight: Int, val attack:
 
   /** Applies the current-HP purification formula. */
   override def receivePurify(action: PurifyAction, source: MagicianCharacter): Boolean =
-    require(hp > 0, "A defeated unit cannot receive actions.")
-    hp = math.max(0, hp - action.damage(source, hp))
-    if hp == 0 then currentPanel.foreach(_.removeUnit(this))
-    true
+    receiveDamage(action.damage(source, hp))
 
   /** Receives damage from a thunder spell. */
   override def receiveThunder(action: ThunderAction, source: MagicianCharacter): Boolean =
-    require(hp > 0, "A defeated unit cannot receive actions.")
-    hp = math.max(0, hp - action.magicDamage(source))
-    if hp == 0 then currentPanel.foreach(_.removeUnit(this))
-    true
+    receiveDamage(action.magicDamage(source))
 
   /** Rejects attacks from another enemy. */
   override def receiveAttackFromEnemy(action: AttackAction, source: Enemy): Boolean = false

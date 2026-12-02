@@ -32,6 +32,17 @@ abstract class EntityAttributes(val name: String, initialHp: Int, var defense: I
   override def removeObserver(observer: EntityObserver): Unit =
     observers = observers.filterNot(_ == observer)
 
+  /** Applies non-negative damage and removes a defeated unit from its panel.
+    *
+    * @param amount raw damage before clamping at zero
+    * @return `true` when the unit accepted the damage
+    */
+  protected final def receiveDamage(amount: Int): Boolean =
+    require(hp > 0, "A defeated unit cannot receive actions.")
+    hp = math.max(0, hp - math.max(0, amount))
+    if hp == 0 then currentPanel.foreach(_.removeUnit(this))
+    true
+
   /** Maximum hit points captured from the unit's initial life value. */
   override val maxHp: Int = hp
   /** Uses base unit weight as action-bar capacity.

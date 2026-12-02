@@ -45,12 +45,10 @@ class ProductionTypeCoverageTest extends FunSuite:
     assert(knight.doAction(new UsePotionAction(Some(potion)), potion))
     assertEquals(knight.hp, 70)
 
-  test("SpellAction base calculates common spell effects"):
+  test("Concrete spell actions inherit the shared damage formulas"):
     val mage = new BlackMagician("mage", 100, 5, 10, 50)
     mage.equippedWeapon = Some(new Wand("wand", 1, 2, mage, 20))
-    val spell = new SpellAction(1, SpellSchool.Dark):
-      override def id: String = "probe"
-      override protected def applyTo(source: MagicianCharacter, target: Target): Boolean = false
+    val spell = new ThunderAction()
     assertEquals(spell.magicDamage(mage), 20)
     assertEquals(spell.healAmount(mage), 25)
     assertEquals(spell.damage(mage, 100), 25)
@@ -200,9 +198,7 @@ class ProductionTypeCoverageTest extends FunSuite:
     assertEquals(unit.role, UnitRole.Enemy)
 
   test("AbsCharacter provides shared character behavior"):
-    val unit = new AbsCharacter("base", 100, 5, 10):
-      override val role: UnitRole = UnitRole.Knight
-      override val allowedWeapons: Set[WeaponKind] = Set(WeaponKind.Sword)
+    val unit = new Knight("base", 100, 5, 10)
     assertEquals(unit.maxHp, 100)
     assert(unit.availableActions.exists(_.id == "attack"))
 
@@ -240,19 +236,12 @@ class ProductionTypeCoverageTest extends FunSuite:
     assertEquals(character.currentPanel, None)
 
   test("AbsMagicianCharacter provides shared mage behavior"):
-    val unit = new AbsMagicianCharacter("mage", 100, 5, 10, 50):
-      override val role: UnitRole = UnitRole.BlackMagician
-      override val allowedWeapons: Set[WeaponKind] = Set(WeaponKind.Wand)
-      override def canCast(spell: Spell): Boolean = spell.school == SpellSchool.Dark
+    val unit = new BlackMagician("mage", 100, 5, 10, 50)
     assertEquals(unit.maxMana, 50)
     assert(unit.availableActions.exists(_.id == "thunder"))
 
   test("EntityAttributes provides shared unit statistics and action validation"):
-    val unit = new EntityAttributes("base", 30, 2, 7):
-      override val role: UnitRole = UnitRole.Enemy
-      override var currentPanel: Option[Panel] = None
-      override def availableActions: List[Action] = Nil
-      override protected def dispatchAction(action: Action, target: Target): Boolean = false
+    val unit = new Enemy("base", 30, 2, 7, 5)
     assertEquals(unit.maxHp, 30)
     assertEquals(unit.maxActionBar, 7.0)
 
@@ -308,15 +297,15 @@ class ProductionTypeCoverageTest extends FunSuite:
     assert(weapon.receiveEquipFromCharacter(new EquipAction(), owner))
     assertEquals(owner.equippedWeapon, Some(weapon))
 
-  test("AbstractWeapon supplies common ordinary weapon behavior"):
+  test("ordinary weapon implementation exposes common weapon behavior through its interface"):
     val owner = new Knight("knight", 100, 5, 10)
-    val weapon: AbstractWeapon = new Sword("sword", 12, 5, owner)
+    val weapon: Weapon = new Sword("sword", 12, 5, owner)
     assert(!weapon.isMagical)
     assertEquals(weapon.magicPoints, 0)
 
-  test("MagicWeapon supplies magical weapon behavior"):
+  test("magical weapon implementation exposes magical behavior through its interface"):
     val owner = new BlackMagician("mage", 70, 2, 6, 40)
-    val weapon: MagicWeapon = new Wand("wand", 3, 2, owner, 20)
+    val weapon: Weapon = new Wand("wand", 3, 2, owner, 20)
     assert(weapon.isMagical)
     assertEquals(weapon.magicPoints, 20)
 
@@ -371,8 +360,8 @@ class ProductionTypeCoverageTest extends FunSuite:
     assert(potion.receivePotion(new UsePotionAction(Some(potion)), knight))
     assertEquals(knight.hp, 70)
 
-  test("MagicPotion restricts effects to magical characters"):
-    val potion: MagicPotion = new ManaPotion("mana")
+  test("magical potion contract restricts effects to magical characters"):
+    val potion: Potion = new ManaPotion("mana")
     assert(potion.canUse(new WhiteMagician("mage", 100, 5, 10, 20)))
     assert(!potion.canUse(new Knight("knight", 100, 5, 10)))
 
