@@ -9,7 +9,16 @@ class PanelMap(val MaxX: Int, val MaxY: Int):
     } yield (x, y) -> new Panel(x, y)
     ).toMap
   
-  def ShowPanel(x:Int,y:Int) : Panel = Panels((x,y))
+  def ShowPanel(x:Int,y:Int) : Option[Panel] = Panels.get(x,y)
+
+  def updatePanel(panel:Panel) : Unit = {
+    val X : Int = panel.x
+    val Y : Int = panel.y
+    panel.North = Panels.get((X, Y + 1))
+    panel.South = Panels.get((X, Y - 1))
+    panel.West = Panels.get((X - 1, Y))
+    panel.East = Panels.get((X + 1, Y))
+  }
 
   private def initializeNeighborhood(): Unit = {
     for (((x, y), panel) <- Panels) {

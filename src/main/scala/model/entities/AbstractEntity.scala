@@ -18,7 +18,7 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def AddBar(value:Int): Unit = if value>0 then ActionBar += value
   def ResetBar() : Unit = ActionBar = 0
 
-  var CurrentPosition : Panel = new Panel(0,0) //default, has to change when an entity enters into a MapPanel 
+  var CurrentPosition : Option[Panel] = None 
 
   //target characteristics
   def receiveDamageFromKnight(source: Knight): Unit = {
