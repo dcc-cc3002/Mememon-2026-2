@@ -12,7 +12,7 @@ import scala.collection.mutable
 
 abstract class DefaultCharacter(Name:String,InitialHP:Int,InitialDefense:Int,InitialWeight:Int) extends AbstractEntity(Name,InitialHP,InitialDefense,InitialWeight):
   var WeaponSlot: Option[Weapon] = None
-  private var Inventory: mutable.Set[Item] = mutable.LinkedHashSet.empty[Item]
+  private val Inventory: mutable.Set[Item] = mutable.LinkedHashSet.empty[Item]
   
   def getInventory : mutable.Set[Item] = Inventory
 
