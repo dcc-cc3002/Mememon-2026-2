@@ -1,11 +1,11 @@
 package cl.uchile.dcc
 package model.map
 
-import cl.uchile.dcc.model.entities.Entity
-import cl.uchile.dcc.model.entities.characters.characterTypes.{Archer, BlackWizard, Knight, Thief, WhiteWizard}
-import cl.uchile.dcc.model.entities.enemy.Enemy
-import cl.uchile.dcc.model.exceptions.{InvalidInput, InvalidPanelToMove}
-import cl.uchile.dcc.model.interactions.Target
+import model.entities.Entity
+import model.entities.characters.characterTypes.*
+import model.entities.enemy.Enemy
+import model.exceptions.{InvalidInput, InvalidPanelToMove}
+import model.interactions.Target
 
 import scala.collection.mutable.ListBuffer
 
@@ -58,7 +58,7 @@ class Panel(val x: Int, val y: Int) extends Target:
   private def move(source:Entity):Unit = {
     source.CurrentPosition match{
       case Some(originalPanel) =>
-        if originalPanel.North!=this && originalPanel.South!=this && originalPanel.East!=this && originalPanel.West!=this then
+        if !originalPanel.North.contains(this) && !originalPanel.South.contains(this) && !originalPanel.East.contains(this) && !originalPanel.West.contains(this) then
           throw new InvalidPanelToMove(s"${source.Name} cannot be moved into this position")
         else
           originalPanel.removeEntity(source)
