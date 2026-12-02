@@ -20,7 +20,9 @@ abstract class DefaultCharacter(Name:String,InitialHP:Int,InitialDefense:Int,Ini
     source.WeaponSlot match{
       case Some(w:MagicWeapon) =>
         val TotalHealing : Int = InitialHP/5 + w.MagicDamage/4
-        _HP = math.min(InitialHP,_HP + TotalHealing)
+        if source.EmpoweredSpell then {_HP = math.min(InitialHP,_HP + (TotalHealing*1.5).toInt)
+        source.EmpoweredSpell=false}
+        else _HP = math.min(InitialHP,_HP + TotalHealing)
       case Some(w) => 
         throw new InvalidWeaponToSpell(s"${this.Name} cannot cast a spell with ${w.Name}")
       case None =>

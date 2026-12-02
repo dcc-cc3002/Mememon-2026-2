@@ -90,7 +90,9 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def receiveThunder(source: BlackWizard): Unit = {
     source.WeaponSlot match {
       case Some(w: MagicWeapon) =>
-        _HP = math.max(0, _HP - w.MagicDamage)
+        if source.EmpoweredSpell then {_HP = math.max(0, _HP - (w.MagicDamage*1.5).toInt)
+        source.EmpoweredSpell = false}
+        else _HP = math.max(0, _HP - w.MagicDamage)
       case Some(w) =>
         throw new InvalidWeaponToSpell(s"${this.Name} cannot cast a spell with ${w.Name}")
       case None =>

@@ -22,7 +22,9 @@ class Enemy(protected var _Attack:Int, InitialHP:Int, InitialDefense:Int, Initia
     source.WeaponSlot match {
       case Some(subClass: MagicWeapon) =>
         val TotalDamage: Int = (HP*15) / 100 + subClass.MagicDamage / 2
-        _HP = math.max(0, _HP - TotalDamage)
+        if source.EmpoweredSpell then {_HP = math.max(0, _HP - (TotalDamage*1.5).toInt)
+        source.EmpoweredSpell=false}
+        else _HP = math.max(0, _HP - TotalDamage)
       case Some(e) =>
         throw new InvalidWeaponToSpell(s"${this.Name} cannot cast a spell with ${e.Name}")
       case None =>
