@@ -5,7 +5,9 @@ ThisBuild / scalaVersion := "3.8.2"
 lazy val root = (project in file("."))
   .settings(
     name := "cc3002-project",
-    idePackagePrefix := Some("cl.uchile.dcc")
+    idePackagePrefix := Some("cl.uchile.dcc"),
+    coverageMinimumStmtTotal := 90,
+    coverageFailOnMinimum := true
   )
 
 libraryDependencies += "org.scalameta" %% "munit" % "1.3.5" % Test
