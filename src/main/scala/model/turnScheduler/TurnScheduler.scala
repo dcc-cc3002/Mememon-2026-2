@@ -20,7 +20,9 @@ class TurnScheduler:
   def CompletedEntities(): ListBuffer[Entity] = {
     var completed : ListBuffer[Entity] = ListBuffer.empty
     for entity <- EntityList do {
-      if CompletedBar(entity) then completed += entity
+      if entity.HP==0 then DeleteEntity(entity)
+      else {CompletedBar(entity) 
+      completed += entity}
     }
     completed = completed.sortBy(e => MaxBar(e) - e.ShowActionBar)
     completed

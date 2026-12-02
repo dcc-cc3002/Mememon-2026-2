@@ -7,6 +7,8 @@ import model.exceptions.*
 import model.items.weapons.MagicWeapon
 import model.map.Panel
 
+import scala.collection.mutable.ListBuffer
+
 abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected var _Defense:Int,protected var _Weight:Int) extends Entity:
   def HP : Int = _HP
   def Defense : Int = _Defense
@@ -22,48 +24,54 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
 
   //target characteristics
   def receiveDamageFromKnight(source: Knight): Unit = {
-    source.WeaponSlot match {
+    if HP>0 then source.WeaponSlot match {
       case Some(e) =>
         val TotalDamage : Int = math.max(e.Damage - _Defense,0)
         _HP = math.max(_HP - TotalDamage,0)
       case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
     }
+    else throw new DeadUnitException(s"${this.Name} is Dead")
   }
   def receiveDamageFromThief(source: Thief): Unit = {
-    source.WeaponSlot match {
+    if HP>0 then source.WeaponSlot match {
       case Some(e) =>
         val TotalDamage : Int = math.max(e.Damage - _Defense,0)
         _HP = math.max(_HP - TotalDamage,0)
       case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
     }
+    else throw new DeadUnitException(s"${this.Name} is Dead")
   }
   def receiveDamageFromArcher(source: Archer): Unit = {
-    source.WeaponSlot match {
+    if HP>0 then source.WeaponSlot match {
       case Some(e) =>
         val TotalDamage : Int = math.max(e.Damage - _Defense,0)
         _HP = math.max(_HP - TotalDamage,0)
       case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
     }
+    else throw new DeadUnitException(s"${this.Name} is Dead")
   }
   def receiveDamageFromWW(source: WhiteWizard): Unit = {
-    source.WeaponSlot match {
+    if HP>0 then source.WeaponSlot match {
       case Some(e) =>
         val TotalDamage : Int = math.max(e.Damage - _Defense,0)
         _HP = math.max(_HP - TotalDamage,0)
       case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
     }
+    else throw new DeadUnitException(s"${this.Name} is Dead")
   }
   def receiveDamageFromBW(source: BlackWizard): Unit = {
-    source.WeaponSlot match {
+    if HP>0 then source.WeaponSlot match {
       case Some(e) =>
         val TotalDamage : Int = math.max(e.Damage - _Defense,0)
         _HP = math.max(_HP - TotalDamage,0)
       case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
     }
+    else throw new DeadUnitException(s"${this.Name} is Dead")
   }
   def receiveDamageFromEnemy(source: Enemy): Unit = {
-    val TotalDamage : Int = math.max(0,source.AttackPoints - _Defense)
-    _HP = math.max(_HP - TotalDamage,0)
+    if HP>0 then {val TotalDamage : Int = math.max(0,source.AttackPoints - _Defense)
+    _HP = math.max(_HP - TotalDamage,0)}
+    else throw new DeadUnitException(s"${this.Name} is Dead")
   }
   def HealedByPotion() : Unit = {
     _HP = math.min(HPMax,(HPMax*1.2).toInt)
@@ -111,3 +119,5 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def executeMovement(source: Enemy): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
 
   def unequipWeapon(): Unit = throw new InvalidInput(s"${this.Name} doesn't have a weapon")
+  
+  val AvailableActions : ListBuffer[String] = ListBuffer("Move","Attack") 

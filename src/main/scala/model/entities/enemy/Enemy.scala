@@ -5,7 +5,7 @@ import model.entities.AbstractEntity
 
 import cl.uchile.dcc.model.actions.Action
 import cl.uchile.dcc.model.entities.characters.characterTypes.WhiteWizard
-import cl.uchile.dcc.model.exceptions.{InvalidWeaponToSpell, NotEnoughMana, WeaponUnequipped}
+import cl.uchile.dcc.model.exceptions.{DeadUnitException, InvalidWeaponToSpell, NotEnoughMana, WeaponUnequipped}
 import cl.uchile.dcc.model.interactions.Target
 import cl.uchile.dcc.model.items.weapons.MagicWeapon
 
@@ -15,7 +15,8 @@ class Enemy(protected var _Attack:Int, InitialHP:Int, InitialDefense:Int, Initia
   def Damage: Int = AttackPoints
 
   override def doAction(action: Action, target: Target): Unit =
-    action.executeFromEnemy(this,target)
+    if HP>0 then action.executeFromEnemy(this,target)
+    else throw new DeadUnitException(s"${this.Name} is Dead")
 
 
   override def receivePurification(source: WhiteWizard): Unit = {

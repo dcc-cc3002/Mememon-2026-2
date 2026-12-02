@@ -5,12 +5,15 @@ import model.interactions.{Source, Target}
 
 import cl.uchile.dcc.model.map.Panel
 
+import scala.collection.mutable.ListBuffer
+
 trait Entity extends Source with Target:
   val Name : String
   protected var _HP : Int
   protected var _Defense: Int
   protected var _Weight : Int
   var CurrentPosition : Option[Panel]
+  val AvailableActions : ListBuffer[String]
 
   def HP: Int
   def Defense: Int

@@ -35,7 +35,7 @@ class ConsumePotionTest extends FunSuite:
     assertEquals(MyBWCharacter.HP,70)
   }
   test("ManaPotion Potion works") {
-    val MyWand: Wand = new Wand(50,10,MyBWCharacter,100)
+    val MyWand: Wand = new Wand(50,10,MyBWCharacter,50)
     MyBWCharacter.doAction(MyEquipWeapon,MyWand)
     MyBWCharacter.doAction(MyThunder,MyWWCharacter)
     MyBWCharacter.doAction(MyConsumePotion,MyManaPotion)

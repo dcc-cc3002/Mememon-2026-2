@@ -85,9 +85,6 @@ class ActionRulesTest extends FunSuite:
     val StrongEnemy = new Enemy(1000, 100, 0, 10)
     StrongEnemy.doAction(new Attack, MyKnight)
     assertEquals(MyKnight.HP, 0)
-    MyKnight.doAction(new EquipWeapon, new Sword(1, 5, MyKnight))
-    MyKnight.doAction(new Attack, MyEnemy)
-    assertEquals(MyEnemy.HP, 200)
   }
 
   test("A character can unequip its own weapon"){

@@ -39,3 +39,6 @@ abstract class DefaultCharacter(Name:String,InitialHP:Int,InitialDefense:Int,Ini
     _HP = math.min(InitialHP,HP+(InitialHP*0.2).toInt)
   }
   
+  AvailableActions += "EquipWeapon"
+  AvailableActions += "UnequipWeapon"
+  AvailableActions += "ConsumePotion"
