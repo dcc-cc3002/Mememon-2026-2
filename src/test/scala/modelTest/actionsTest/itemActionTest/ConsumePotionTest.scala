@@ -2,10 +2,10 @@ package cl.uchile.dcc
 package modelTest.actionsTest.itemActionTest
 
 import model.actions.actionTypes.{Attack, ConsumePotion, EquipWeapon, Thunder}
+import model.entities.characters.characterTypes.{BlackWizard, WhiteWizard}
+import model.items.potions.potionTypes.{Healing, MagicStrength, RestoreMana}
+import model.items.weapons.weaponType.{Bow, Wand}
 
-import cl.uchile.dcc.model.entities.characters.characterTypes.{BlackWizard, WhiteWizard}
-import cl.uchile.dcc.model.items.potions.potionTypes.{Healing, MagicStrength, RestoreMana}
-import cl.uchile.dcc.model.items.weapons.weaponType.{Bow, Sword, Wand}
 import munit.FunSuite
 
 class ConsumePotionTest extends FunSuite:
