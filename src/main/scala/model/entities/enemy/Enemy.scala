@@ -19,7 +19,7 @@ class Enemy(protected var _Attack:Int, InitialHP:Int, InitialDefense:Int, Initia
 
 
   override def receivePurification(source: WhiteWizard): Unit = {
-    source.getWeaponSlot match {
+    source.WeaponSlot match {
       case Some(subClass: MagicWeapon) =>
         val TotalDamage: Int = (HP*15) / 100 + subClass.MagicDamage / 2
         _HP = math.max(0, _HP - TotalDamage)

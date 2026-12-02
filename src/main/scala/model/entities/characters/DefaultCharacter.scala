@@ -11,14 +11,13 @@ import cl.uchile.dcc.model.exceptions.{InvalidWeaponToSpell, WeaponUnequipped}
 import scala.collection.mutable
 
 abstract class DefaultCharacter(Name:String,InitialHP:Int,InitialDefense:Int,InitialWeight:Int) extends AbstractEntity(Name,InitialHP,InitialDefense,InitialWeight):
-  protected var WeaponSlot: Option[Weapon] = None
+  var WeaponSlot: Option[Weapon] = None
   private var Inventory: mutable.Set[Item] = mutable.LinkedHashSet.empty[Item]
   
-  def getWeaponSlot : Option[Weapon] = WeaponSlot
   def getInventory : mutable.Set[Item] = Inventory
 
   override def receiveHeal(source: WhiteWizard): Unit = {
-    source.getWeaponSlot match{
+    source.WeaponSlot match{
       case Some(w:MagicWeapon) =>
         val TotalHealing : Int = InitialHP/5 + w.MagicDamage/4
         _HP = math.min(InitialHP,_HP + TotalHealing)

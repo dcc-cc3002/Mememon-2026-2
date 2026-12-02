@@ -21,40 +21,40 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
 
   //target characteristics
   def receiveDamageFromKnight(source: Knight): Unit = {
-    source.getWeaponSlot match {
-      case Some(e) => 
+    source.WeaponSlot match {
+      case Some(e) =>
         val TotalDamage : Int = math.max(e.Damage - _Defense,0)
         _HP = math.max(_HP - TotalDamage,0)
       case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
     }
   }
   def receiveDamageFromThief(source: Thief): Unit = {
-    source.getWeaponSlot match {
-      case Some(e) => 
+    source.WeaponSlot match {
+      case Some(e) =>
         val TotalDamage : Int = math.max(e.Damage - _Defense,0)
         _HP = math.max(_HP - TotalDamage,0)
       case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
     }
   }
   def receiveDamageFromArcher(source: Archer): Unit = {
-    source.getWeaponSlot match {
-      case Some(e) => 
+    source.WeaponSlot match {
+      case Some(e) =>
         val TotalDamage : Int = math.max(e.Damage - _Defense,0)
         _HP = math.max(_HP - TotalDamage,0)
       case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
     }
   }
   def receiveDamageFromWW(source: WhiteWizard): Unit = {
-    source.getWeaponSlot match {
-      case Some(e) => 
+    source.WeaponSlot match {
+      case Some(e) =>
         val TotalDamage : Int = math.max(e.Damage - _Defense,0)
         _HP = math.max(_HP - TotalDamage,0)
       case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
     }
   }
   def receiveDamageFromBW(source: BlackWizard): Unit = {
-    source.getWeaponSlot match {
-      case Some(e) => 
+    source.WeaponSlot match {
+      case Some(e) =>
         val TotalDamage : Int = math.max(e.Damage - _Defense,0)
         _HP = math.max(_HP - TotalDamage,0)
       case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
@@ -64,7 +64,7 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
     val TotalDamage : Int = math.max(0,source.AttackPoints - _Defense)
     _HP = math.max(_HP - TotalDamage,0)
   }
-  
+
   def equipWeaponToArcher(source: Archer): Unit = throw new InvalidInput(s"${this.Name} can't be equipped as a weapon")
   def equipWeaponToKnight(source: Knight): Unit = throw new InvalidInput(s"${this.Name} can't be equipped as a weapon")
   def equipWeaponToThief(source: Thief): Unit = throw new InvalidInput(s"${this.Name} can't be equipped as a weapon")
@@ -81,7 +81,7 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def receivePurification(source: WhiteWizard): Unit = throw new InvalidSpell(s"${this.Name} can't receive Purification")
   def receiveMeteorite(source: BlackWizard): Unit = throw new InvalidSpell(s"${this.Name} can't receive Meteorite")
   def receiveThunder(source: BlackWizard): Unit = {
-    source.getWeaponSlot match {
+    source.WeaponSlot match {
       case Some(w: MagicWeapon) =>
         _HP = math.max(0, _HP - w.MagicDamage)
       case Some(w) =>
