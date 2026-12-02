@@ -14,6 +14,6 @@ class KnightTest extends FunSuite:
     assertEquals(MyKnight.HP,100)
     assertEquals(MyKnight.Defense,100)
     assertEquals(MyKnight.Weight,100)
-    assertEquals(MyKnight.getWeaponSlot, None)
+    assertEquals(MyKnight.WeaponSlot, None)
     assertEquals(MyKnight.getInventory, mutable.LinkedHashSet.empty[Item])
   }

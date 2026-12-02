@@ -18,7 +18,7 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def AddBar(value:Int): Unit = if value>0 then ActionBar += value
   def ResetBar() : Unit = ActionBar = 0
 
-  var CurrentPosition : Option[Panel] = None 
+  var CurrentPosition : Option[Panel] = None
 
   //target characteristics
   def receiveDamageFromKnight(source: Knight): Unit = {
@@ -89,10 +89,13 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def receiveMeteorite(source: BlackWizard): Unit = throw new InvalidSpell(s"${this.Name} can't receive Meteorite")
   def receiveThunder(source: BlackWizard): Unit = {
     source.WeaponSlot match {
-      case Some(w: MagicWeapon) =>
+      case Some(w: MagicWeapon) if source.Mana >= 20 =>
         if source.EmpoweredSpell then {_HP = math.max(0, _HP - (w.MagicDamage*1.5).toInt)
         source.EmpoweredSpell = false}
         else _HP = math.max(0, _HP - w.MagicDamage)
+        source.discountMana(20)
+      case Some(w:MagicWeapon) if source.Mana < 20 =>
+        throw new NotEnoughMana(s"${source.Mana} is not enough to cast Thunder")
       case Some(w) =>
         throw new InvalidWeaponToSpell(s"${this.Name} cannot cast a spell with ${w.Name}")
       case None =>

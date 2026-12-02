@@ -14,6 +14,6 @@ class ArcherTest extends FunSuite:
     assertEquals(MyArcher.HP,100)
     assertEquals(MyArcher.Defense,100)
     assertEquals(MyArcher.Weight,100)
-    assertEquals(MyArcher.getWeaponSlot, None)
+    assertEquals(MyArcher.WeaponSlot, None)
     assertEquals(MyArcher.getInventory,mutable.LinkedHashSet.empty[Item])
   }

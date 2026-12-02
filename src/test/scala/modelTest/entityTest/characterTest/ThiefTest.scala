@@ -14,6 +14,6 @@ class ThiefTest extends FunSuite:
     assertEquals(MyThief.HP,100)
     assertEquals(MyThief.Defense,100)
     assertEquals(MyThief.Weight,100)
-    assertEquals(MyThief.getWeaponSlot, None)
+    assertEquals(MyThief.WeaponSlot, None)
     assertEquals(MyThief.getInventory, mutable.LinkedHashSet.empty[Item])
   }

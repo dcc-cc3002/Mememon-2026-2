@@ -6,7 +6,7 @@ import model.entities.characters.characterTypes.*
 import model.exceptions.InvalidWeapon
 import model.items.weapons.Weapon
 
-class Dagger(ReceivedName:String, ReceivedATKPoints: Int, ReceivedWeight: Int, ReceivedOwner : DefaultCharacter) extends Weapon(ReceivedName, ReceivedATKPoints, ReceivedWeight, ReceivedOwner):
+class Dagger(ReceivedATKPoints: Int, ReceivedWeight: Int, ReceivedOwner : DefaultCharacter) extends Weapon("Dagger", ReceivedATKPoints, ReceivedWeight, ReceivedOwner):
   
   override def equipWeaponToArcher(source: Archer): Unit = throw new InvalidWeapon(s"${source.Name} cannot be equipped with ${this.Name}")
 

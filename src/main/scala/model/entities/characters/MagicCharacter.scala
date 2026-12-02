@@ -9,3 +9,6 @@ abstract class MagicCharacter(Name:String, InitialHP: Int, InitialDefense:Int, I
 
   def restoreManaByPotion(): Unit =
     CurrentMana= math.min((0.3*InitialMana).toInt,InitialMana)
+  
+  def discountMana(value:Int) : Unit =
+    CurrentMana-=value

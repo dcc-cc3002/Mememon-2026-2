@@ -16,6 +16,6 @@ class BlackWizardTest extends FunSuite:
     assertEquals(MyBlackWizard.Defense,100)
     assertEquals(MyBlackWizard.Weight,100)
     assertEquals(MyBlackWizard.Mana,100)
-    assertEquals(MyBlackWizard.getWeaponSlot, None)
+    assertEquals(MyBlackWizard.WeaponSlot, None)
     assertEquals(MyBlackWizard.getInventory, mutable.LinkedHashSet.empty[Item])
   }

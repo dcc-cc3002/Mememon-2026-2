@@ -6,6 +6,6 @@ import munit.FunSuite
 
 class HealingTest extends FunSuite:
   test("Healing innit works"){
-    val MyAction : Healing = new Healing("Healing")
+    val MyAction : Healing = new Healing
     assertEquals(MyAction.Name, "Healing" )
   }

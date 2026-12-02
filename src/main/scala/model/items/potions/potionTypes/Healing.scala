@@ -6,7 +6,7 @@ import model.items.potions.Potion
 import cl.uchile.dcc.model.entities.characters.characterTypes.{Archer, BlackWizard, Knight, Thief, WhiteWizard}
 import cl.uchile.dcc.model.exceptions.InvalidInput
 
-class Healing(ReceivedName:String) extends Potion(ReceivedName):
+class Healing extends Potion("Healing"):
   override def usePotionOnArcher(source: Archer): Unit = source.HealedByPotion()
 
   override def usePotionOnThief(source: Thief): Unit = source.HealedByPotion()

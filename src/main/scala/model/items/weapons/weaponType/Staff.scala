@@ -6,7 +6,7 @@ import model.entities.characters.characterTypes.*
 import model.exceptions.InvalidWeapon
 import model.items.weapons.MagicWeapon
 
-class Staff(ReceivedName:String, ReceivedATKPoints: Int, ReceivedWeight: Int, ReceivedOwner : DefaultCharacter, ReceivedMagicATKPoints: Int) extends MagicWeapon(ReceivedName, ReceivedATKPoints, ReceivedWeight, ReceivedOwner, ReceivedMagicATKPoints):
+class Staff(ReceivedATKPoints: Int, ReceivedWeight: Int, ReceivedOwner : DefaultCharacter, ReceivedMagicATKPoints: Int) extends MagicWeapon("Staff", ReceivedATKPoints, ReceivedWeight, ReceivedOwner, ReceivedMagicATKPoints):
 
   override def equipWeaponToArcher(source: Archer): Unit = throw new InvalidWeapon(s"${source.Name} cannot be equipped with ${this.Name}")
 

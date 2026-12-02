@@ -5,7 +5,7 @@ import model.entities.AbstractEntity
 
 import cl.uchile.dcc.model.actions.Action
 import cl.uchile.dcc.model.entities.characters.characterTypes.WhiteWizard
-import cl.uchile.dcc.model.exceptions.{InvalidWeaponToSpell, WeaponUnequipped}
+import cl.uchile.dcc.model.exceptions.{InvalidWeaponToSpell, NotEnoughMana, WeaponUnequipped}
 import cl.uchile.dcc.model.interactions.Target
 import cl.uchile.dcc.model.items.weapons.MagicWeapon
 
@@ -20,11 +20,14 @@ class Enemy(protected var _Attack:Int, InitialHP:Int, InitialDefense:Int, Initia
 
   override def receivePurification(source: WhiteWizard): Unit = {
     source.WeaponSlot match {
-      case Some(subClass: MagicWeapon) =>
+      case Some(subClass: MagicWeapon) if source.Mana>=25=>
         val TotalDamage: Int = (HP*15) / 100 + subClass.MagicDamage / 2
         if source.EmpoweredSpell then {_HP = math.max(0, _HP - (TotalDamage*1.5).toInt)
         source.EmpoweredSpell=false}
         else _HP = math.max(0, _HP - TotalDamage)
+        source.discountMana(25)
+      case Some(subClass: MagicWeapon) if source.Mana < 25 =>
+        throw new NotEnoughMana(s"${source.Mana} is not enough to cast Purify")
       case Some(e) =>
         throw new InvalidWeaponToSpell(s"${this.Name} cannot cast a spell with ${e.Name}")
       case None =>

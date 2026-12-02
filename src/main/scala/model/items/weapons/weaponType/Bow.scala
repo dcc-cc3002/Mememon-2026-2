@@ -6,7 +6,7 @@ import model.entities.characters.characterTypes.*
 import model.exceptions.InvalidWeapon
 import model.items.weapons.Weapon
 
-class Bow(ReceivedName:String,ReceivedATKPoints: Int, ReceivedWeight: Int, ReceivedOwner : DefaultCharacter) extends Weapon(ReceivedName, ReceivedATKPoints, ReceivedWeight, ReceivedOwner):
+class Bow(ReceivedATKPoints: Int, ReceivedWeight: Int, ReceivedOwner : DefaultCharacter) extends Weapon("Bow", ReceivedATKPoints, ReceivedWeight, ReceivedOwner):
 
   override def equipWeaponToArcher(source: Archer): Unit = {
     source.WeaponSlot = Some(this)

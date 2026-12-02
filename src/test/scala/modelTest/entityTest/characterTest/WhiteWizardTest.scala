@@ -16,6 +16,6 @@ class WhiteWizardTest extends FunSuite:
     assertEquals(MyWhiteWizard.Defense,100)
     assertEquals(MyWhiteWizard.Weight,100)
     assertEquals(MyWhiteWizard.Mana,100)
-    assertEquals(MyWhiteWizard.getWeaponSlot, None)
+    assertEquals(MyWhiteWizard.WeaponSlot, None)
     assertEquals(MyWhiteWizard.getInventory, mutable.LinkedHashSet.empty[Item])
   }

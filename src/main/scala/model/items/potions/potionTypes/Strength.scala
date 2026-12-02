@@ -5,7 +5,7 @@ import model.items.potions.Potion
 
 import cl.uchile.dcc.model.entities.characters.characterTypes.{Archer, BlackWizard, Knight, Thief, WhiteWizard}
 
-class Strength(ReceivedName:String) extends Potion(ReceivedName):
+class Strength extends Potion("Strength"):
   override def usePotionOnArcher(source: Archer): Unit = source.increaseDefense()
 
   override def usePotionOnThief(source: Thief): Unit = source.increaseDefense()
