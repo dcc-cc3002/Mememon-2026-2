@@ -6,7 +6,10 @@ import model.exceptions.DeadUnitException
 import model.player.Player
 import model.turnScheduler.TurnScheduler
 
+import cl.uchile.dcc.model.entities.Entity
 import munit.FunSuite
+
+import scala.collection.mutable.ListBuffer
 
 class OtherComponentsTest extends FunSuite:
   test("A new player is not defeated and has no entities"){
