@@ -11,6 +11,7 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def HP : Int = _HP
   def Defense : Int = _Defense
   def Weight : Int = _Weight
+  private val HPMax : Int = _HP
 
   private var ActionBar : Int = 0
   def ShowActionBar : Int = ActionBar
@@ -63,6 +64,12 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def receiveDamageFromEnemy(source: Enemy): Unit = {
     val TotalDamage : Int = math.max(0,source.AttackPoints - _Defense)
     _HP = math.max(_HP - TotalDamage,0)
+  }
+  def HealedByPotion() : Unit = {
+    _HP = math.min(HPMax,(HPMax*1.2).toInt)
+  }
+  def increaseDefense() : Unit = {
+    _Defense = (_Defense*1.15).toInt
   }
 
   def equipWeaponToArcher(source: Archer): Unit = throw new InvalidInput(s"${this.Name} can't be equipped as a weapon")
