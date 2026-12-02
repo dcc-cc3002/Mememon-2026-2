@@ -19,10 +19,9 @@ class TurnScheduler:
   def CompletedBar(entity: Entity) : Boolean = CurrentBar(entity)>=MaxBar(entity)
   def CompletedEntities(): ListBuffer[Entity] = {
     var completed : ListBuffer[Entity] = ListBuffer.empty
-    for entity <- EntityList do {
-      if entity.HP==0 then DeleteEntity(entity)
-      else {if CompletedBar(entity) then completed += entity}
-    }
+    val filteredList : ListBuffer[Entity] = ListBuffer.empty
+    for entity <- EntityList do if entity.HP>0 then filteredList+=entity
+    for entity <- filteredList do if CompletedBar(entity) then completed += entity
     completed = completed.sortBy(e => MaxBar(e) - e.ShowActionBar)
     completed
   }

@@ -26,7 +26,7 @@ class GameController:
       nextEntity= Some(scheduler.CurrentTurn)
   }
 
-  def putUnit(entity: Entity): Unit =
+  def addEntity(entity: Entity): Unit =
     scheduler.AddEntity(entity)
 
   def AvailableActions(entity:Entity) : ListBuffer[String] = entity.AvailableActions
