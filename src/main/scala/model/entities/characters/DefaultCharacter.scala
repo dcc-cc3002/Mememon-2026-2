@@ -34,4 +34,8 @@ abstract class DefaultCharacter(Name:String,InitialHP:Int,InitialDefense:Int,Ini
   }
 
   override def unequipWeapon(): Unit = WeaponSlot = None
+
+  override def HealedByPotion(): Unit = {
+    _HP = math.min(InitialHP,HP+(InitialHP*0.2).toInt)
+  }
   

@@ -8,7 +8,7 @@ abstract class MagicCharacter(Name:String, InitialHP: Int, InitialDefense:Int, I
   var EmpoweredSpell : Boolean = false
 
   def restoreManaByPotion(): Unit =
-    CurrentMana= math.min((0.3*InitialMana).toInt,InitialMana)
+    CurrentMana= math.min(CurrentMana + (0.3*InitialMana).toInt,InitialMana)
   
   def discountMana(value:Int) : Unit =
     CurrentMana-=value
