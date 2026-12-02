@@ -109,3 +109,5 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def executeMovement(source: Thief): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
   def executeMovement(source: Knight): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
   def executeMovement(source: Enemy): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
+
+  def unequipWeapon(): Unit = throw new InvalidInput(s"${this.Name} doesn't have a weapon")

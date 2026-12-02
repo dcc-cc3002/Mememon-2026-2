@@ -59,3 +59,4 @@ abstract class AbstractItem(Name:String) extends Item(Name):
 
   def executeMovement(source: Enemy): Unit = throw new InvalidInput(s"${source.Name} cannot be moved into ${this.Name}")
 
+  def unequipWeapon(): Unit = throw new InvalidInput(s"${this.Name} doesn't have a weapon")

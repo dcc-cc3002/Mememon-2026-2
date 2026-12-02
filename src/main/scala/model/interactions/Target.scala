@@ -3,6 +3,7 @@ package model.interactions
 
 import model.entities.characters.characterTypes.{Archer, BlackWizard, Knight, Thief, WhiteWizard}
 
+import cl.uchile.dcc.model.entities.characters.DefaultCharacter
 import cl.uchile.dcc.model.entities.enemy.Enemy
 
 trait Target:
@@ -36,3 +37,5 @@ trait Target:
   def executeMovement(source:Thief): Unit
   def executeMovement(source:Knight): Unit
   def executeMovement(source:Enemy): Unit
+  
+  def unequipWeapon(): Unit

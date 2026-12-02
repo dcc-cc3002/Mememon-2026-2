@@ -32,4 +32,6 @@ abstract class DefaultCharacter(Name:String,InitialHP:Int,InitialDefense:Int,Ini
         throw new WeaponUnequipped(s"${this.Name} isn't able to attack without a weapon")
     }
   }
+
+  override def unequipWeapon(): Unit = WeaponSlot = None
   

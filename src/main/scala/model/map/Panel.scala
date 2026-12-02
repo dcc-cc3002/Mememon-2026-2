@@ -22,6 +22,8 @@ class Panel(val x: Int, val y: Int) extends Target:
   
   def ShowEntities : List[Entity] = EntityList.toList
 
+  def unequipWeapon(): Unit = throw new InvalidInput("Panel doesn't have a weapon")
+
   def receiveDamageFromKnight(source: Knight): Unit = throw new InvalidInput(s"A panel cannot receive Damage")
   def receiveDamageFromThief(source: Thief): Unit = throw new InvalidInput(s"A panel cannot receive Damage")
   def receiveDamageFromArcher(source: Archer): Unit = throw new InvalidInput(s"A panel cannot receive Damage")
