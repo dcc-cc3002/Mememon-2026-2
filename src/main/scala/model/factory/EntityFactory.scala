@@ -4,4 +4,4 @@ package model.factory
 import model.entities.Entity
 
 trait EntityFactory:
-  def make(factory:EntityFactory): Entity
+  def make(): Entity

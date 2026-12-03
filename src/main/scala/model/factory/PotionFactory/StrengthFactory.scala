@@ -7,4 +7,4 @@ import cl.uchile.dcc.model.items.Item
 import cl.uchile.dcc.model.items.potions.potionTypes.Strength
 
 class StrengthFactory extends ItemFactory:
-  override def make(factory: ItemFactory): Item = new Strength
+  override def make(): Item = new Strength

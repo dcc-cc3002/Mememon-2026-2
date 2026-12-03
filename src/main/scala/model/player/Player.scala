@@ -3,6 +3,7 @@ package model.player
 
 import model.entities.Entity
 
+import cl.uchile.dcc.model.items.Item
 import cl.uchile.dcc.model.patronObserver.BaseSubject
 
 import scala.collection.mutable.ListBuffer
@@ -10,6 +11,7 @@ import scala.collection.mutable.ListBuffer
 class Player(val Name:String) extends BaseSubject[String]:
   private var Defeated : Boolean = false
   private val EntitiesList : ListBuffer[Entity] = ListBuffer.empty
+  val ItemsList : ListBuffer[Item] = ListBuffer.empty
   
   def IsDefeated : Boolean = Defeated
   def ShowEntitiesList : ListBuffer[Entity] = EntitiesList

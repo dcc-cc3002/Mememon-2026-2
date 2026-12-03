@@ -7,4 +7,4 @@ import cl.uchile.dcc.model.items.Item
 import cl.uchile.dcc.model.items.weapons.weaponType.Staff
 
 class StaffFactory extends ItemFactory:
-  override def make(factory: ItemFactory): Item = new Staff(10,10,None,10)
+  override def make(): Item = new Staff(10,10,None,10)

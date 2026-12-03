@@ -7,4 +7,4 @@ import cl.uchile.dcc.model.items.Item
 import cl.uchile.dcc.model.items.weapons.weaponType.Wand
 
 class WandFactory extends ItemFactory:
-  override def make(factory: ItemFactory): Item = new Wand(10, 10, None, 10)
+  override def make(): Item = new Wand(10, 10, None, 10)

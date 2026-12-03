@@ -7,4 +7,4 @@ import cl.uchile.dcc.model.entities.Entity
 import cl.uchile.dcc.model.entities.characters.characterTypes.WhiteWizard
 
 class WhiteWizardFactory extends EntityFactory:
-  override def make(factory: EntityFactory): Entity = new WhiteWizard(50, 50, 50,50)
+  override def make(): Entity = new WhiteWizard(50, 50, 50,50)

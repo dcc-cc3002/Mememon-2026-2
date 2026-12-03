@@ -8,4 +8,4 @@ import cl.uchile.dcc.model.entities.characters.characterTypes.BlackWizard
 
 class BlackWizardFactory extends EntityFactory:
 
-  override def make(factory: EntityFactory): Entity = new BlackWizard(50, 50, 50, 50)
+  override def make(): Entity = new BlackWizard(50, 50, 50, 50)
