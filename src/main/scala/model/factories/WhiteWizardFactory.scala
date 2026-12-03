@@ -9,7 +9,7 @@ import model.usable.UsableCommon
  * Its values can be changed before calling make, so the same factory can create
  * white wizards with different characteristics.
  */
-class WhiteWizardFactory extends CharacterFactory {
+class WhiteWizardFactory extends MagicCharacterFactory {
   /** The name of the white wizards this factory creates. */
   var name: String = "White wizard"
   /** The maximum health points of the white wizards this factory creates. */

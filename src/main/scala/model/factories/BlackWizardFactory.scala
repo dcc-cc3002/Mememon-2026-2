@@ -9,7 +9,7 @@ import model.usable.UsableCommon
  * Its values can be changed before calling make, so the same factory can create
  * black wizards with different characteristics.
  */
-class BlackWizardFactory extends CharacterFactory {
+class BlackWizardFactory extends MagicCharacterFactory {
   /** The name of the black wizards this factory creates. */
   var name: String = "Black wizard"
   /** The maximum health points of the black wizards this factory creates. */
