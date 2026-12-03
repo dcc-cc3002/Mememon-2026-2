@@ -10,7 +10,7 @@ import scala.collection.mutable
  *
  * @tparam T The type of the notifications this subject sends.
  */
-class BaseSubject[T] protected () extends Subject[T] {
+class BaseSubject[T] protected extends Subject[T] {
   private val observers: mutable.Set[Observer[T]] = mutable.LinkedHashSet.empty[Observer[T]]
 
   override def attach(observer: Observer[T]): Unit =
