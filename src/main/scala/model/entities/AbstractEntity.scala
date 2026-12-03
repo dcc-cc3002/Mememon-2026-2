@@ -7,119 +7,249 @@ import model.exceptions.*
 import model.items.weapons.MagicWeapon
 import model.map.Panel
 
+import cl.uchile.dcc.model.actions.Action
+import cl.uchile.dcc.model.interactions.Target
+import cl.uchile.dcc.model.patronObserver.BaseSubject
+
 import scala.collection.mutable.ListBuffer
 
-abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected var _Defense:Int,protected var _Weight:Int) extends Entity:
-  def HP : Int = _HP
-  def Defense : Int = _Defense
-  def Weight : Int = _Weight
-  private val HPMax : Int = _HP
+/** Base abstract implementation for all combatant entities in the game.
+ *
+ * Encapsulates shared state (HP, defense, weight, action bar, map position) and default
+ * double-dispatch target handling.
+ *
+ * @constructor Creates a new entity with the given base stats.
+ * @param unitName The display name of the unit.
+ * @param initialHp The initial and maximum health points.
+ * @param initialDefense The initial defense points.
+ * @param initialWeight The base weight of the unit.
+ */
+abstract class AbstractEntity(
+                               unitName: String,
+                               initialHp: Int,
+                               initialDefense: Int,
+                               initialWeight: Int
+                             ) extends Entity
+  with BaseSubject[Entity]:
+  private var _hp: Int = math.max(0, initialHp)
+  private val _maxHp: Int = math.max(0, initialHp)
+  private var _defense: Int = initialDefense
+  private val _weight: Int = initialWeight
+  private var actionBar: Double = 0.0
+  private var position: Option[Panel] = None
+  private val actions: ListBuffer[String] = ListBuffer("Move", "Attack")
 
-  private var ActionBar : Int = 0
-  def ShowActionBar : Int = ActionBar
-  def AddBar(value:Int): Unit = if value>0 then ActionBar += value
-  def ResetBar() : Unit = ActionBar = 0
+  /** @inheritdoc */
+  override def name: String = unitName
 
-  var CurrentPosition : Option[Panel] = None
+  /** @inheritdoc */
+  override def hp: Int = _hp
 
-  //target characteristics
-  def receiveDamageFromKnight(source: Knight): Unit = {
-    if HP>0 then source.WeaponSlot match {
-      case Some(e) =>
-        val TotalDamage : Int = math.max(e.Damage - _Defense,0)
-        _HP = math.max(_HP - TotalDamage,0)
-      case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
-    }
-    else throw new DeadUnitException(s"${this.Name} is Dead")
-  }
-  def receiveDamageFromThief(source: Thief): Unit = {
-    if HP>0 then source.WeaponSlot match {
-      case Some(e) =>
-        val TotalDamage : Int = math.max(e.Damage - _Defense,0)
-        _HP = math.max(_HP - TotalDamage,0)
-      case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
-    }
-    else throw new DeadUnitException(s"${this.Name} is Dead")
-  }
-  def receiveDamageFromArcher(source: Archer): Unit = {
-    if HP>0 then source.WeaponSlot match {
-      case Some(e) =>
-        val TotalDamage : Int = math.max(e.Damage - _Defense,0)
-        _HP = math.max(_HP - TotalDamage,0)
-      case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
-    }
-    else throw new DeadUnitException(s"${this.Name} is Dead")
-  }
-  def receiveDamageFromWW(source: WhiteWizard): Unit = {
-    if HP>0 then source.WeaponSlot match {
-      case Some(e) =>
-        val TotalDamage : Int = math.max(e.Damage - _Defense,0)
-        _HP = math.max(_HP - TotalDamage,0)
-      case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
-    }
-    else throw new DeadUnitException(s"${this.Name} is Dead")
-  }
-  def receiveDamageFromBW(source: BlackWizard): Unit = {
-    if HP>0 then source.WeaponSlot match {
-      case Some(e) =>
-        val TotalDamage : Int = math.max(e.Damage - _Defense,0)
-        _HP = math.max(_HP - TotalDamage,0)
-      case _ => throw new WeaponUnequipped(s"${source.Name} cannot attack without a weapon")
-    }
-    else throw new DeadUnitException(s"${this.Name} is Dead")
-  }
-  def receiveDamageFromEnemy(source: Enemy): Unit = {
-    if HP>0 then {val TotalDamage : Int = math.max(0,source.AttackPoints - _Defense)
-    _HP = math.max(_HP - TotalDamage,0)}
-    else throw new DeadUnitException(s"${this.Name} is Dead")
-  }
-  def HealedByPotion() : Unit = {
-    _HP = math.min(HPMax,(HPMax*1.2).toInt)
-  }
-  def increaseDefense() : Unit = {
-    _Defense = (_Defense*1.15).toInt
-  }
+  /** @inheritdoc */
+  override def maxHp: Int = _maxHp
 
-  def equipWeaponToArcher(source: Archer): Unit = throw new InvalidInput(s"${this.Name} can't be equipped as a weapon")
-  def equipWeaponToKnight(source: Knight): Unit = throw new InvalidInput(s"${this.Name} can't be equipped as a weapon")
-  def equipWeaponToThief(source: Thief): Unit = throw new InvalidInput(s"${this.Name} can't be equipped as a weapon")
-  def equipWeaponToWW(source: WhiteWizard): Unit = throw new InvalidInput(s"${this.Name} can't be equipped as a weapon")
-  def equipWeaponToBW(source: BlackWizard): Unit = throw new InvalidInput(s"${this.Name} can't be equipped as a weapon")
-  
-  def usePotionOnArcher(source: Archer): Unit = throw new InvalidInput(s"${this.Name} can't be consumed as a potion")
-  def usePotionOnThief(source: Thief): Unit = throw new InvalidInput(s"${this.Name} can't be consumed as a potion")
-  def usePotionOnKnight(source: Knight): Unit = throw new InvalidInput(s"${this.Name} can't be consumed as a potion")
-  def usePotionOnWW(source: WhiteWizard): Unit = throw new InvalidInput(s"${this.Name} can't be consumed as a potion")
-  def usePotionOnBW(source: BlackWizard): Unit = throw new InvalidInput(s"${this.Name} can't be consumed as a potion")
-  
-  def receiveHeal(source: WhiteWizard): Unit = throw new InvalidSpell(s"${this.Name} can't receive Heal")
-  def receivePurification(source: WhiteWizard): Unit = throw new InvalidSpell(s"${this.Name} can't receive Purification")
-  def receiveMeteorite(source: BlackWizard): Unit = throw new InvalidSpell(s"${this.Name} can't receive Meteorite")
-  def receiveThunder(source: BlackWizard): Unit = {
-    source.WeaponSlot match {
-      case Some(w: MagicWeapon) if source.Mana >= 20 =>
-        if source.EmpoweredSpell then {_HP = math.max(0, _HP - (w.MagicDamage*1.5).toInt)
-        source.EmpoweredSpell = false}
-        else _HP = math.max(0, _HP - w.MagicDamage)
-        source.discountMana(20)
-      case Some(w:MagicWeapon) if source.Mana < 20 =>
-        throw new NotEnoughMana(s"${source.Mana} is not enough to cast Thunder")
-      case Some(w) =>
-        throw new InvalidWeaponToSpell(s"${this.Name} cannot cast a spell with ${w.Name}")
+  /** @inheritdoc */
+  override def defense: Int = _defense
+
+  /** @inheritdoc */
+  override def weight: Int = _weight
+
+  /** @inheritdoc */
+  override def maxActionBar: Double = _weight.toDouble
+
+  /** @inheritdoc */
+  override def currentActionBar: Double = actionBar
+
+  /** @inheritdoc */
+  override def currentPosition: Option[Panel] = position
+
+  /** @inheritdoc */
+  override private[model] def setPosition(panel: Option[Panel]): Unit =
+    position = panel
+
+  /** @inheritdoc */
+  override def availableActions: List[String] = actions.toList
+
+  /** Registers an additional action name available to this unit.
+   *
+   * @param actionName The name of the action to register.
+   */
+  protected def registerAction(actionName: String): Unit =
+    if !actions.contains(actionName) then actions += actionName
+
+  /** @inheritdoc */
+  override def addBar(value: Double): Unit =
+    if value > 0 then actionBar += value
+
+  /** @inheritdoc */
+  override def resetBar(): Unit =
+    actionBar = 0.0
+
+  /** Verifies that this unit is alive before performing or receiving an action.
+   *
+   * @throws DeadUnitException if this unit's HP is zero or less.
+   */
+  protected def ensureAlive(): Unit =
+    if _hp <= 0 then throw new DeadUnitException(s"$name is dead")
+
+  /** Reduces current HP by the specified amount (clamped at 0) and notifies observers upon defeat.
+   *
+   * @param amount The positive amount of damage to subtract from HP.
+   */
+  protected def takeDamage(amount: Int): Unit =
+    val effectiveDamage = math.max(amount, 0)
+    _hp = math.max(_hp - effectiveDamage, 0)
+    if _hp == 0 then notifyObservers(this)
+
+  /** Restores current HP by the specified amount without exceeding `maxHp`.
+   *
+   * @param amount The amount of HP to restore.
+   */
+  protected def restoreHp(amount: Int): Unit =
+    val effectiveHeal = math.max(amount, 0)
+    _hp = math.min(_maxHp, _hp + effectiveHeal)
+
+  /** Multiplies current defense by the given factor.
+   *
+   * @param factor The multiplicative factor applied to defense.
+   */
+  protected def scaleDefense(factor: Double): Unit =
+    _defense = (_defense * factor).toInt
+
+  /** @inheritdoc */
+  override final def doAction(action: Action, target: Target): Unit =
+    ensureAlive()
+    dispatchAction(action, target)
+
+  /** Dispatches the given action according to the concrete runtime class of this entity.
+   *
+   * @param action The action to execute.
+   * @param target The target receiving the action.
+   */
+  protected def dispatchAction(action: Action, target: Target): Unit
+
+  /** Applies damage from a character's equipped weapon to this entity.
+   *
+   * @param source The attacking character.
+   * @throws DeadUnitException if this entity is already defeated.
+   * @throws WeaponUnequipped if the attacking character has no weapon equipped.
+   */
+  protected def receiveWeaponDamage(source: Character): Unit =
+    ensureAlive()
+    source.weaponSlot match
+      case Some(weapon) =>
+        takeDamage(weapon.damage - _defense)
       case None =>
-        throw new WeaponUnequipped(s"${this.Name} isn't able to attack without a weapon")
+        throw new WeaponUnequipped(s"${source.name} cannot attack without a weapon")
+
+  /** @inheritdoc */
+  override def receiveDamageFromKnight(source: Knight): Unit = receiveWeaponDamage(source)
+
+  /** @inheritdoc */
+  override def receiveDamageFromThief(source: Thief): Unit = receiveWeaponDamage(source)
+
+  /** @inheritdoc */
+  override def receiveDamageFromArcher(source: Archer): Unit = receiveWeaponDamage(source)
+
+  /** @inheritdoc */
+  override def receiveDamageFromWhiteWizard(source: WhiteWizard): Unit = receiveWeaponDamage(source)
+
+  /** @inheritdoc */
+  override def receiveDamageFromBlackWizard(source: BlackWizard): Unit = receiveWeaponDamage(source)
+
+  /** @inheritdoc */
+  override def receiveDamageFromEnemy(source: Enemy): Unit =
+    ensureAlive()
+    takeDamage(source.attackPoints - _defense)
+
+  /** @inheritdoc */
+  override def equipWeaponToArcher(source: Archer): Unit =
+    throw new InvalidInput(s"$name cannot be equipped as a weapon")
+
+  /** @inheritdoc */
+  override def equipWeaponToKnight(source: Knight): Unit =
+    throw new InvalidInput(s"$name cannot be equipped as a weapon")
+
+  /** @inheritdoc */
+  override def equipWeaponToThief(source: Thief): Unit =
+    throw new InvalidInput(s"$name cannot be equipped as a weapon")
+
+  /** @inheritdoc */
+  override def equipWeaponToWhiteWizard(source: WhiteWizard): Unit =
+    throw new InvalidInput(s"$name cannot be equipped as a weapon")
+
+  /** @inheritdoc */
+  override def equipWeaponToBlackWizard(source: BlackWizard): Unit =
+    throw new InvalidInput(s"$name cannot be equipped as a weapon")
+
+  /** @inheritdoc */
+  override def usePotionOnArcher(source: Archer): Unit =
+    throw new InvalidInput(s"$name cannot be consumed as a potion")
+
+  /** @inheritdoc */
+  override def usePotionOnThief(source: Thief): Unit =
+    throw new InvalidInput(s"$name cannot be consumed as a potion")
+
+  /** @inheritdoc */
+  override def usePotionOnKnight(source: Knight): Unit =
+    throw new InvalidInput(s"$name cannot be consumed as a potion")
+
+  /** @inheritdoc */
+  override def usePotionOnWhiteWizard(source: WhiteWizard): Unit =
+    throw new InvalidInput(s"$name cannot be consumed as a potion")
+
+  /** @inheritdoc */
+  override def usePotionOnBlackWizard(source: BlackWizard): Unit =
+    throw new InvalidInput(s"$name cannot be consumed as a potion")
+
+  /** @inheritdoc */
+  override def receiveHeal(source: WhiteWizard): Unit =
+    throw new InvalidSpell(s"$name cannot receive Heal")
+
+  /** @inheritdoc */
+  override def receivePurification(source: WhiteWizard): Unit =
+    throw new InvalidSpell(s"$name cannot receive Purification")
+
+  /** @inheritdoc */
+  override def receiveMeteorite(source: BlackWizard): Unit =
+    throw new InvalidSpell(s"$name cannot receive Meteorite")
+
+  /** @inheritdoc */
+  override def receiveThunder(source: BlackWizard): Unit =
+    ensureAlive()
+    source.castSpell(20) { (magicDamage, multiplier) =>
+      val totalDamage = (magicDamage * multiplier).toInt
+      takeDamage(totalDamage)
     }
-  }
-  
-  def executeMovement(source: BlackWizard): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
-  def executeMovement(source: WhiteWizard): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
-  def executeMovement(source: Archer): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
-  def executeMovement(source: Thief): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
-  def executeMovement(source: Knight): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
-  def executeMovement(source: Enemy): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
 
-  def unequipWeapon(): Unit = throw new InvalidInput(s"${this.Name} doesn't have a weapon")
+  /** @inheritdoc */
+  override def executeMovement(source: BlackWizard): Unit =
+    throw new InvalidPanelToMove(s"$name is not a valid panel to move into")
 
-  val AvailableActions : ListBuffer[String] = ListBuffer("Move","Attack")
+  /** @inheritdoc */
+  override def executeMovement(source: WhiteWizard): Unit =
+    throw new InvalidPanelToMove(s"$name is not a valid panel to move into")
 
-  override def receiveDamageFromMeteorite(value: Int): Unit = _HP = math.max(0,_HP - value)
+  /** @inheritdoc */
+  override def executeMovement(source: Archer): Unit =
+    throw new InvalidPanelToMove(s"$name is not a valid panel to move into")
+
+  /** @inheritdoc */
+  override def executeMovement(source: Thief): Unit =
+    throw new InvalidPanelToMove(s"$name is not a valid panel to move into")
+
+  /** @inheritdoc */
+  override def executeMovement(source: Knight): Unit =
+    throw new InvalidPanelToMove(s"$name is not a valid panel to move into")
+
+  /** @inheritdoc */
+  override def executeMovement(source: Enemy): Unit =
+    throw new InvalidPanelToMove(s"$name is not a valid panel to move into")
+
+  /** @inheritdoc */
+  override def unequipWeapon(): Unit =
+    throw new InvalidInput(s"$name does not have an equipment slot")
+
+  /** @inheritdoc */
+  override def receiveDamageFromMeteorite(value: Int): Unit =
+    if _hp > 0 then takeDamage(value)

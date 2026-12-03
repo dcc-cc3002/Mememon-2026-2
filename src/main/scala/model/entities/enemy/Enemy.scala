@@ -9,30 +9,44 @@ import cl.uchile.dcc.model.exceptions.{DeadUnitException, InvalidWeaponToSpell, 
 import cl.uchile.dcc.model.interactions.Target
 import cl.uchile.dcc.model.items.weapons.MagicWeapon
 
-class Enemy(protected var _Attack:Int, InitialHP:Int, InitialDefense:Int, InitialWeight:Int ) extends AbstractEntity("Enemy",InitialHP,InitialDefense,InitialWeight):
-  def AttackPoints : Int = _Attack
-  
-  def Damage: Int = AttackPoints
+/** Represents an enemy unit with innate attack points that cannot equip weapons, use potions, or cast spells.
+ *
+ * @constructor Creates a new Enemy with attack, health, defense, and weight attributes.
+ * @param initialAttack The innate physical attack points of the enemy.
+ * @param initialHp The initial and maximum health points of the enemy.
+ * @param initialDefense The initial defense points of the enemy.
+ * @param initialWeight The base weight of the enemy.
+ */
+class Enemy(
+             initialAttack: Int,
+             initialHp: Int,
+             initialDefense: Int,
+             initialWeight: Int
+           ) extends AbstractEntity("Enemy", initialHp, initialDefense, initialWeight):
+  private val _attack: Int = initialAttack
 
-  override def doAction(action: Action, target: Target): Unit =
-    if HP>0 then action.executeFromEnemy(this,target)
-    else throw new DeadUnitException(s"${this.Name} is Dead")
+  /** Returns the physical attack points of this enemy.
+   *
+   * @return The innate attack value.
+   */
+  def attackPoints: Int = _attack
 
+  /** Alias for [[attackPoints]] returning the base damage dealt by this enemy.
+   *
+   * @return The innate attack value.
+   */
+  def damage: Int = attackPoints
 
-  override def receivePurification(source: WhiteWizard): Unit = {
-    source.WeaponSlot match {
-      case Some(subClass: MagicWeapon) if source.Mana>=25=>
-        val TotalDamage: Int = (HP*15) / 100 + subClass.MagicDamage / 2
-        if source.EmpoweredSpell then {_HP = math.max(0, _HP - (TotalDamage*1.5).toInt)
-        source.EmpoweredSpell=false}
-        else _HP = math.max(0, _HP - TotalDamage)
-        source.discountMana(25)
-      case Some(subClass: MagicWeapon) if source.Mana < 25 =>
-        throw new NotEnoughMana(s"${source.Mana} is not enough to cast Purify")
-      case Some(e) =>
-        throw new InvalidWeaponToSpell(s"${this.Name} cannot cast a spell with ${e.Name}")
-      case None =>
-        throw new WeaponUnequipped(s"${this.Name} isn't able to attack without a weapon")
+  /** @inheritdoc */
+  override protected def dispatchAction(action: Action, target: Target): Unit =
+    action.executeFromEnemy(this, target)
+
+  /** @inheritdoc */
+  override def receivePurification(source: WhiteWizard): Unit =
+    ensureAlive()
+    source.castSpell(25) { (magicDamage, multiplier) =>
+      val baseDamage = (hp * 15) / 100 + magicDamage / 2
+      val totalDamage = (baseDamage * multiplier).toInt
+      takeDamage(totalDamage)
     }
 
-  }

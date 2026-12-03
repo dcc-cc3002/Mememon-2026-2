@@ -2,13 +2,44 @@ package cl.uchile.dcc
 package model.entities.characters
 
 
-abstract class MagicCharacter(Name:String, InitialHP: Int, InitialDefense:Int, InitialWeight:Int, InitialMana:Int) extends DefaultCharacter (Name, InitialHP, InitialDefense, InitialWeight):
-  private var CurrentMana:Int = InitialMana
-  def Mana : Int = CurrentMana
-  var EmpoweredSpell : Boolean = false
+/** Represents a magic-capable character with a mana pool and spell empowerment state. */
+trait MagicCharacter extends Character:
 
-  def restoreManaByPotion(): Unit =
-    CurrentMana= math.min(CurrentMana + (0.3*InitialMana).toInt,InitialMana)
-  
-  def discountMana(value:Int) : Unit =
-    CurrentMana-=value
+  /** Returns the current mana points of this magic character.
+   *
+   * @return Current mana points.
+   */
+  def mana: Int
+
+  /** Returns the maximum mana points of this magic character.
+   *
+   * @return Maximum mana points.
+   */
+  def maxMana: Int
+
+  /** Indicates whether the next spell cast by this character is empowered (+50% potency).
+   *
+   * @return `true` if empowered, `false` otherwise.
+   */
+  def empoweredSpell: Boolean
+
+  /** Activates spell empowerment from a MagicStrength potion. */
+  private[model] def activateEmpowerment(): Unit
+
+  /** Restores 30% of maximum mana points from a RestoreMana potion. */
+  def restoreManaByPotion(): Unit
+
+  /** Consumes a specific amount of mana points.
+   *
+   * @param value The mana cost to deduct.
+   */
+  def discountMana(value: Int): Unit
+
+  /** Validates spell prerequisites (equipped magic weapon and sufficient mana), runs the
+   * spell effect with base magic damage and empowerment multiplier, and consumes mana/empowerment
+   * only if the spell succeeds.
+   *
+   * @param manaCost The mana required to cast the spell.
+   * @param effect A function taking `(baseMagicDamage, multiplier)` and applying the spell effect.
+   */
+  def castSpell(manaCost: Int)(effect: (Int, Double) => Unit): Unit
