@@ -6,6 +6,7 @@ import model.units.{BlackWizard, Enemy, Knight, WhiteWizard}
 import model.usable.Sword
 import model.observers.CountingObserver
 import model.players.{Player, PlayerContract}
+import model.factories.{BowFactory, HealingPotionFactory, ManaPotionFactory, StaffFactory, SwordFactory}
 
 
 class GameControllerTest extends munit.FunSuite:
@@ -157,3 +158,58 @@ class GameControllerTest extends munit.FunSuite:
     controller.get.addPlayer(new Player(List(enemy.get)))
     knight.get.takeDamage(100)
     assertEquals(controller.get.isGameOver, true)
+
+
+  // Tests for the controller as the client of the weapon and potion factories
+  test("createWeapon creates a weapon with the values of the factory"):
+    val weapon = controller.get.createWeapon(new SwordFactory())
+    assertEquals(weapon.name, "Sword")
+    assertEquals(weapon.attack, 30)
+    assertEquals(weapon.weight, 10)
+    assertEquals(weapon.owner, None)
+
+  test("createWeapon creates the type of weapon of the factory"):
+    val bow = controller.get.createWeapon(new BowFactory())
+    val staff = controller.get.createWeapon(new StaffFactory())
+    assertEquals(bow.isEquippableBy(knight.get), true)
+    assertEquals(staff.isEquippableBy(knight.get), false)
+    assertEquals(staff.canCastSpells, true)
+
+  test("createWeapon uses the current values of the factory"):
+    val factory = new SwordFactory()
+    factory.name = "Excalibur la poderosa"
+    factory.attack = 50
+    val weapon = controller.get.createWeapon(factory)
+    assertEquals(weapon.name, "Excalibur la poderosa")
+    assertEquals(weapon.attack, 50)
+
+  test("createPotion creates a potion with the values of the factory"):
+    val potion = controller.get.createPotion(new HealingPotionFactory())
+    knight.get.takeDamage(50)
+    assertEquals(potion.name, "Healing potion")
+    assertEquals(potion.applyTo(knight.get), true)
+    assertEquals(knight.get.health, 70)
+
+  test("createPotion uses the current values of the factory"):
+    val factory = new ManaPotionFactory()
+    factory.name = "Blue Label elixir"
+    assertEquals(controller.get.createPotion(factory).name, "Blue Label elixir")
+
+  // Edge case tests
+  test("createWeapon creates a new weapon every time"):
+    val factory = new SwordFactory()
+    val first = controller.get.createWeapon(factory)
+    val second = controller.get.createWeapon(factory)
+    assertEquals(first eq second, false)
+
+  test("createPotion creates a new potion every time"):
+    val factory = new HealingPotionFactory()
+    val first = controller.get.createPotion(factory)
+    val second = controller.get.createPotion(factory)
+    assertEquals(first eq second, false)
+
+  test("A weapon created by the controller can be equipped by a character"):
+    val sword = controller.get.createWeapon(new SwordFactory())
+    val owner = new Knight("Diego", 100, 10, 50, None, List(sword))
+    assertEquals(owner.equip(sword), true)
+    assertEquals(sword.owner, Some(owner))
