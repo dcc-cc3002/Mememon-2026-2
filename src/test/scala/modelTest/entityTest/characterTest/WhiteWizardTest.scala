@@ -11,11 +11,11 @@ import scala.collection.mutable
 class WhiteWizardTest extends FunSuite:
   test("WhiteWizard innit works"){
     val MyWhiteWizard : WhiteWizard = new WhiteWizard(100,100,100,100)
-    assertEquals(MyWhiteWizard.Name,"WhiteWizard")
-    assertEquals(MyWhiteWizard.HP,100)
-    assertEquals(MyWhiteWizard.Defense,100)
-    assertEquals(MyWhiteWizard.Weight,100)
-    assertEquals(MyWhiteWizard.Mana,100)
-    assertEquals(MyWhiteWizard.WeaponSlot, None)
-    assertEquals(MyWhiteWizard.getInventory, mutable.LinkedHashSet.empty[Item])
+    assertEquals(MyWhiteWizard.name,"WhiteWizard")
+    assertEquals(MyWhiteWizard.hp,100)
+    assertEquals(MyWhiteWizard.defense,100)
+    assertEquals(MyWhiteWizard.weight,100)
+    assertEquals(MyWhiteWizard.mana,100)
+    assertEquals(MyWhiteWizard.weaponSlot, None)
+    assert(MyWhiteWizard.inventory.isEmpty)
   }

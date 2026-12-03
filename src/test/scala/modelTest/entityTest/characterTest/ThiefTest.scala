@@ -10,10 +10,10 @@ import scala.collection.mutable
 class ThiefTest extends FunSuite:
   test("Thief innit works"){
     val MyThief : Thief = new Thief(100,100,100)
-    assertEquals(MyThief.Name,"Thief")
-    assertEquals(MyThief.HP,100)
-    assertEquals(MyThief.Defense,100)
-    assertEquals(MyThief.Weight,100)
-    assertEquals(MyThief.WeaponSlot, None)
-    assertEquals(MyThief.getInventory, mutable.LinkedHashSet.empty[Item])
+    assertEquals(MyThief.name,"Thief")
+    assertEquals(MyThief.hp,100)
+    assertEquals(MyThief.defense,100)
+    assertEquals(MyThief.weight,100)
+    assertEquals(MyThief.weaponSlot, None)
+    assert(MyThief.inventory.isEmpty)
   }

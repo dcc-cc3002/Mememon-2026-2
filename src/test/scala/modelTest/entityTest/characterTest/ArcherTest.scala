@@ -10,10 +10,9 @@ import scala.collection.mutable
 class ArcherTest extends FunSuite:
   test("archer innit works"){
     val MyArcher : Archer = new Archer(100,100,100)
-    assertEquals(MyArcher.Name,"Archer")
-    assertEquals(MyArcher.HP,100)
-    assertEquals(MyArcher.Defense,100)
-    assertEquals(MyArcher.Weight,100)
-    assertEquals(MyArcher.WeaponSlot, None)
-    assertEquals(MyArcher.getInventory,mutable.LinkedHashSet.empty[Item])
-  }
+    assertEquals(MyArcher.name,"Archer")
+    assertEquals(MyArcher.hp,100)
+    assertEquals(MyArcher.defense,100)
+    assertEquals(MyArcher.weight,100)
+    assertEquals(MyArcher.weaponSlot, None)
+    assert(MyArcher.inventory.isEmpty)  }

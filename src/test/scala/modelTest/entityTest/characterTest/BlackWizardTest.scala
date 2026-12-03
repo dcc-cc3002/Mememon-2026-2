@@ -11,11 +11,11 @@ import scala.collection.mutable
 class BlackWizardTest extends FunSuite:
   test("BlackWizard innit works"){
     val MyBlackWizard : BlackWizard = new BlackWizard(100,100,100,100)
-    assertEquals(MyBlackWizard.Name,"BlackWizard")
-    assertEquals(MyBlackWizard.HP,100)
-    assertEquals(MyBlackWizard.Defense,100)
-    assertEquals(MyBlackWizard.Weight,100)
-    assertEquals(MyBlackWizard.Mana,100)
-    assertEquals(MyBlackWizard.WeaponSlot, None)
-    assertEquals(MyBlackWizard.getInventory, mutable.LinkedHashSet.empty[Item])
+    assertEquals(MyBlackWizard.name,"BlackWizard")
+    assertEquals(MyBlackWizard.hp,100)
+    assertEquals(MyBlackWizard.defense,100)
+    assertEquals(MyBlackWizard.weight,100)
+    assertEquals(MyBlackWizard.mana,100)
+    assertEquals(MyBlackWizard.weaponSlot, None)
+    assert(MyBlackWizard.inventory.isEmpty)
   }
