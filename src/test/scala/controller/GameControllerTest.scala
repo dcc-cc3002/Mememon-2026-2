@@ -7,6 +7,7 @@ import model.usable.Sword
 import model.observers.CountingObserver
 import model.players.{Player, PlayerContract}
 import model.factories.{BowFactory, HealingPotionFactory, ManaPotionFactory, StaffFactory, SwordFactory, KnightFactory, WhiteWizardFactory}
+import scala.util.Random
 
 
 class GameControllerTest extends munit.FunSuite:
@@ -260,3 +261,79 @@ class GameControllerTest extends munit.FunSuite:
     val character = gameController.createCharacter(new KnightFactory())
     gameController.addUnit(character)
     assertEquals(gameController.units, List(character))
+
+
+  // Tests for the random initialization of the game
+  test("initializeGame creates two players with the given number of characters"):
+    val gameController = new GameController()
+    gameController.initializeGame(3, new Random(1))
+    assertEquals(gameController.players.size, 2)
+    assertEquals(gameController.players.map(_.units.size), List(3, 3))
+
+  test("initializeGame adds every character to the combat"):
+    val gameController = new GameController()
+    gameController.initializeGame(3, new Random(1))
+    assertEquals(gameController.units, gameController.players.flatMap(_.units))
+    assertEquals(gameController.units.size, 6)
+
+  test("Every character created by initializeGame has a weapon equipped that it owns"):
+    val gameController = new GameController()
+    gameController.initializeGame(4, new Random(2))
+    for (player <- gameController.players) {
+      for (unit <- player.units) {
+        assertEquals(unit.attackDamage > 0, true)
+        assertEquals(unit.maxActionBar > unit.weight, true)
+      }
+    }
+
+  test("The resources of the characters created by initializeGame are in their ranges"):
+    val gameController = new GameController()
+    gameController.initializeGame(10, new Random(3))
+    for (unit <- gameController.units) {
+      assertEquals(unit.maxHealth >= 80 && unit.maxHealth <= 120, true)
+      assertEquals(unit.health, unit.maxHealth)
+      assertEquals(unit.defense >= 5 && unit.defense <= 20, true)
+    }
+
+  test("The game is not over after initializeGame, and a character gets the turn"):
+    val gameController = new GameController()
+    gameController.initializeGame(2, new Random(4))
+    assertEquals(gameController.isGameOver, false)
+    assertEquals(gameController.nextTurn().isDefined, true)
+
+  test("The game initialized by initializeGame ends when all the characters of a player are defeated"):
+    val gameController = new GameController()
+    gameController.initializeGame(2, new Random(5))
+    for (unit <- gameController.players.head.units) {
+      unit.takeDamage(unit.health)
+    }
+    assertEquals(gameController.isGameOver, true)
+
+  test("initializeGame creates the same game with the same seed"):
+    val first = new GameController()
+    val second = new GameController()
+    first.initializeGame(3, new Random(6))
+    second.initializeGame(3, new Random(6))
+    assertEquals(first.units.map(_.name), second.units.map(_.name))
+    assertEquals(first.units.map(_.maxHealth), second.units.map(_.maxHealth))
+    assertEquals(first.units.map(_.attackDamage), second.units.map(_.attackDamage))
+
+  test("initializeGame creates different games with different seeds"):
+    val first = new GameController()
+    val second = new GameController()
+    first.initializeGame(5, new Random(7))
+    second.initializeGame(5, new Random(8))
+    assertEquals(first.units.map(_.maxHealth) == second.units.map(_.maxHealth), false)
+
+  // Edge case tests
+  test("initializeGame can create players with a single character"):
+    val gameController = new GameController()
+    gameController.initializeGame(1, new Random(9))
+    assertEquals(gameController.players.map(_.units.size), List(1, 1))
+
+  test("addPlayer saves the players of the game in order"):
+    val first = new Player(List(knight.get))
+    val second = new Player(List(enemy.get))
+    controller.get.addPlayer(first)
+    controller.get.addPlayer(second)
+    assertEquals(controller.get.players, List(first, second))
