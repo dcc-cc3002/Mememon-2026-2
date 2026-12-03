@@ -6,7 +6,7 @@ import model.units.{BlackWizard, Enemy, Knight, WhiteWizard}
 import model.usable.Sword
 import model.observers.CountingObserver
 import model.players.{Player, PlayerContract}
-import model.factories.{BowFactory, HealingPotionFactory, ManaPotionFactory, StaffFactory, SwordFactory}
+import model.factories.{BowFactory, HealingPotionFactory, ManaPotionFactory, StaffFactory, SwordFactory, KnightFactory, WhiteWizardFactory}
 
 
 class GameControllerTest extends munit.FunSuite:
@@ -213,3 +213,50 @@ class GameControllerTest extends munit.FunSuite:
     val owner = new Knight("Diego", 100, 10, 50, None, List(sword))
     assertEquals(owner.equip(sword), true)
     assertEquals(sword.owner, Some(owner))
+
+
+  // Tests for the controller as the client of the character factories
+  test("createCharacter creates a character with the values of the factory"):
+    val character = controller.get.createCharacter(new KnightFactory())
+    assertEquals(character.name, "Knight")
+    assertEquals(character.maxHealth, 120)
+    assertEquals(character.defense, 20)
+    assertEquals(character.weight, 40)
+    assertEquals(character.weapon, None)
+
+  test("createCharacter creates the class of character of the factory"):
+    val wizard = controller.get.createCharacter(new WhiteWizardFactory())
+    assertEquals(wizard.canEquipStaff, true)
+    assertEquals(wizard.canEquipSword, false)
+    assertEquals(wizard.actions.map(_.name).contains("Heal"), true)
+
+  test("createCharacter uses the current values of the factory"):
+    val factory = new KnightFactory()
+    val sword = controller.get.createWeapon(new SwordFactory())
+    factory.name = "Arturo el rey"
+    factory.health = 200
+    factory.utilities = List(sword)
+    val character = controller.get.createCharacter(factory)
+    assertEquals(character.name, "Arturo el rey")
+    assertEquals(character.maxHealth, 200)
+    assertEquals(character.utilities, List(sword))
+
+  // Edge case tests
+  test("createCharacter creates a new character every time"):
+    val factory = new KnightFactory()
+    val first = controller.get.createCharacter(factory)
+    val second = controller.get.createCharacter(factory)
+    assertEquals(first eq second, false)
+
+  test("A character created by the controller can equip a weapon created by the controller"):
+    val factory = new KnightFactory()
+    val sword = controller.get.createWeapon(new SwordFactory())
+    factory.utilities = List(sword)
+    val character = controller.get.createCharacter(factory)
+    assertEquals(character.equip(sword), true)
+    assertEquals(sword.owner, Some(character))
+  test("A character created by the controller can be added to the combat"):
+    val gameController = new GameController()
+    val character = gameController.createCharacter(new KnightFactory())
+    gameController.addUnit(character)
+    assertEquals(gameController.units, List(character))
