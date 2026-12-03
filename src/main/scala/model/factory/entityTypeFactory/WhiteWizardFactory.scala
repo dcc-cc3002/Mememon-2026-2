@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package model.factory.EntityTypeFactory
+package model.factory.entityTypeFactory
 
 import model.factory.EntityFactory
 

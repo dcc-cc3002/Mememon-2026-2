@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package model.factory.WeaponFactory
+package model.factory.weaponFactory
 
 import model.factory.ItemFactory
 

@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package model.factory.PotionFactory
+package model.factory.potionFactory
 
 import model.factory.ItemFactory
 

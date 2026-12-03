@@ -6,9 +6,9 @@ import cl.uchile.dcc.model.actions.Action
 import cl.uchile.dcc.model.entities.Entity
 import cl.uchile.dcc.model.exceptions.{DeadUnitException, InvalidInput}
 import cl.uchile.dcc.model.factory.{EntityFactory, ItemFactory}
-import cl.uchile.dcc.model.factory.EntityTypeFactory.{ArcherFactory, BlackWizardFactory, EnemyFactory, KnightFactory, ThiefFactory, WhiteWizardFactory}
-import cl.uchile.dcc.model.factory.PotionFactory.{HealingFactory, MagicStrengthFactory, RestoreManaFactory, StrengthFactory}
-import cl.uchile.dcc.model.factory.WeaponFactory.{BowFactory, DaggerFactory, StaffFactory, SwordFactory, WandFactory}
+import cl.uchile.dcc.model.factory.entityTypeFactory.{ArcherFactory, BlackWizardFactory, EnemyFactory, KnightFactory, ThiefFactory, WhiteWizardFactory}
+import cl.uchile.dcc.model.factory.potionFactory.{HealingFactory, MagicStrengthFactory, RestoreManaFactory, StrengthFactory}
+import cl.uchile.dcc.model.factory.weaponFactory.{BowFactory, DaggerFactory, StaffFactory, SwordFactory, WandFactory}
 import cl.uchile.dcc.model.interactions.{Source, Target}
 import cl.uchile.dcc.model.items.weapons.weaponType.Dagger
 import cl.uchile.dcc.model.map.PanelMap
