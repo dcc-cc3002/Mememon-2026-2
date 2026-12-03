@@ -43,10 +43,4 @@ class ConsumePotionTest extends FunSuite:
     MyWWCharacter.doAction(MyConsumePotion,MyManaPotion)
     assertEquals(MyWWCharacter.Mana,100)
   }
-  test("MagicStrength Potion works") {
-
-  }
-  test("Strength Potion works"){
-
-  }
 
