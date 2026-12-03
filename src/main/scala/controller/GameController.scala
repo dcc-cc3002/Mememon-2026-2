@@ -7,8 +7,9 @@ import model.units.UnitsCommon
 import model.exceptions.InvalidActionException
 import model.observers.{Observer, Subject}
 import model.players.PlayerContract
-import model.factories.{PotionFactory, WeaponFactory}
+import model.factories.{PotionFactory, WeaponFactory, CharacterFactory}
 import model.usable.{Potion, Weapon}
+import model.units.Character
 
 /** Main controller of the game.
  *
@@ -16,8 +17,8 @@ import model.usable.{Potion, Weapon}
  * each turn, and executes the actions of that unit.
  * It observes the players of the game, so it is notified when all the units of one of
  * them are defeated. At that moment the game is over, and no unit gets the turn again.
- * It is the client of the weapon and potion factories: it creates weapons and potions
- * only through them, without depending on the concrete classes.
+ * It is the client of the weapon, potion and character factories: it creates weapons,
+ * potions and characters only through them, without depending on the concrete classes.
  *
  */
 class GameController extends Observer[PlayerContract] {
@@ -173,4 +174,11 @@ class GameController extends Observer[PlayerContract] {
   def createPotion(factory: PotionFactory): Potion =
     factory.make()
 
+  /** Creates a new character using a factory.
+   *
+   * @param factory The factory that creates the character.
+   * @return The new character, without an equipped weapon.
+   */
+  def createCharacter(factory: CharacterFactory): Character =
+    factory.make()
 }
