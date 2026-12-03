@@ -13,7 +13,7 @@ import scala.collection.mutable.ListBuffer
 
 class OtherComponentsTest extends FunSuite:
   test("A new player is not defeated and has no entities"){
-    val MyPlayer = new Player
+    val MyPlayer = new Player("Juan")
     assert(!MyPlayer.IsDefeated)
     assert(MyPlayer.ShowEntitiesList.isEmpty)
   }

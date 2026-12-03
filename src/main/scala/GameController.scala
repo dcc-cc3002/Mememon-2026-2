@@ -6,10 +6,11 @@ import cl.uchile.dcc.model.actions.Action
 import cl.uchile.dcc.model.entities.Entity
 import cl.uchile.dcc.model.exceptions.{DeadUnitException, InvalidInput}
 import cl.uchile.dcc.model.interactions.{Source, Target}
+import cl.uchile.dcc.model.patronObserver.{Observer, Subject}
 
 import scala.collection.mutable.ListBuffer
 
-class GameController:
+class GameController extends Observer[String]:
   private var scheduler: TurnScheduler = new TurnScheduler
 
   private var currentEntity: Option[Entity] = None
@@ -40,3 +41,6 @@ class GameController:
     scheduler = new TurnScheduler
     currentEntity = None
     nextEntity = None
+
+  override def update(subject: Subject[String], response: String): Unit =
+    println(response)
