@@ -4,8 +4,11 @@ package model.map
 import model.entities.Entity
 import model.entities.characters.characterTypes.*
 import model.entities.enemy.Enemy
-import model.exceptions.{InvalidInput, InvalidPanelToMove}
+import model.exceptions.{InvalidInput, InvalidPanelToMove, InvalidWeaponToSpell, NotEnoughMana, WeaponUnequipped}
 import model.interactions.Target
+
+import cl.uchile.dcc.model.actions.actionTypes.UnequipWeapon
+import cl.uchile.dcc.model.items.weapons.MagicWeapon
 
 import scala.collection.mutable.ListBuffer
 
@@ -45,7 +48,18 @@ class Panel(val x: Int, val y: Int) extends Target:
 
   def receiveHeal(source: WhiteWizard): Unit = throw new InvalidInput(s"${source.Name} cannot be healed with a Panel")
   def receivePurification(source: WhiteWizard): Unit = throw new InvalidInput(s"${source.Name} cannot be purified with a Panel")
-  def receiveMeteorite(source: BlackWizard): Unit = throw new InvalidInput(s"${source.Name} cannot receive Meteorite with a Panel")
+  def receiveMeteorite(source: BlackWizard): Unit = {
+    if source.Mana < 50 then throw new NotEnoughMana(s"${source.Name} doesn't have enough Mana ")
+    source.WeaponSlot match{
+      case Some(w:MagicWeapon) =>
+        for entity <- EntityList do entity.receiveDamageFromMeteorite(w.MagicDamage)
+        source.discountMana(50)
+      case Some(w) =>
+        throw new InvalidWeaponToSpell(s"Cannot cast Meteorite with ${w.Name}")
+      case _ =>
+        throw new WeaponUnequipped("Cannot cast Meteorite without a MagicWeapon")
+    }
+  }
   def receiveThunder(source: BlackWizard): Unit = throw new InvalidInput(s"${source.Name} cannot receive Thunder whit a Panel")
 
   def executeMovement(source: BlackWizard): Unit = this.move(source)

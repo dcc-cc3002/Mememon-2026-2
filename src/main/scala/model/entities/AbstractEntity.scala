@@ -119,5 +119,7 @@ abstract class AbstractEntity(val Name:String,protected var _HP:Int,protected va
   def executeMovement(source: Enemy): Unit = throw new InvalidPanelToMove(s"${this.Name} cannot be a new Position")
 
   def unequipWeapon(): Unit = throw new InvalidInput(s"${this.Name} doesn't have a weapon")
-  
-  val AvailableActions : ListBuffer[String] = ListBuffer("Move","Attack") 
+
+  val AvailableActions : ListBuffer[String] = ListBuffer("Move","Attack")
+
+  override def receiveDamageFromMeteorite(value: Int): Unit = _HP = math.max(0,_HP - value)

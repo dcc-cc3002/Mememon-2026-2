@@ -22,3 +22,4 @@ trait Entity extends Source with Target:
   
   def AddBar(value:Int): Unit
   def ResetBar() : Unit
+  def receiveDamageFromMeteorite(value:Int): Unit
