@@ -6,6 +6,11 @@ import model.factory.EntityFactory
 import cl.uchile.dcc.model.entities.Entity
 import cl.uchile.dcc.model.entities.characters.characterTypes.BlackWizard
 
-class BlackWizardFactory extends EntityFactory:
+/** Concrete factory responsible for creating [[BlackWizard]] instances.
+ *
+ * @constructor Creates a factory configured with default stats for new BlackWizard units.
+ */
+class BlackWizardFactory(initialHp: Int = 50, initialDefense: Int = 50, initialWeight: Int = 50, initialMana: Int = 50) extends EntityFactory:
 
-  override def make(): Entity = new BlackWizard(50, 50, 50, 50)
+  /** @inheritdoc */
+  override def make(): Entity = new BlackWizard(initialHp, initialDefense, initialWeight, initialMana)

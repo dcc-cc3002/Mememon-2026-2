@@ -6,5 +6,11 @@ import model.factory.ItemFactory
 import cl.uchile.dcc.model.items.Item
 import cl.uchile.dcc.model.items.weapons.weaponType.Dagger
 
-class DaggerFactory extends ItemFactory:
-  override def make(): Item = new Dagger(10,10,None)
+/** Concrete factory responsible for creating [[Dagger]] weapons.
+ *
+ * @constructor Creates a factory configured with default attributes for Dagger instances.
+ */
+class DaggerFactory(attackPoints: Int = 10, weaponWeight: Int = 10) extends ItemFactory:
+
+  /** @inheritdoc */
+  override def make(): Item = new Dagger(attackPoints, weaponWeight, None)
