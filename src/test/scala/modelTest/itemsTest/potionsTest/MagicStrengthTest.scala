@@ -7,5 +7,5 @@ import munit.FunSuite
 class MagicStrengthTest extends FunSuite:
   test("MagicStrength innit works"){
     val MyAction : MagicStrength = new MagicStrength
-    assertEquals(MyAction.Name, "MagicStrength" )
+    assertEquals(MyAction.name, "MagicStrength" )
   }

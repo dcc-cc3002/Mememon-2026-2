@@ -7,5 +7,5 @@ import munit.FunSuite
 class RestoreManaTest extends FunSuite:
   test("RestoreMana innit works"){
     val MyAction : RestoreMana = new RestoreMana
-    assertEquals(MyAction.Name, "RestoreMana" )
+    assertEquals(MyAction.name, "RestoreMana" )
   }
