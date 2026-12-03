@@ -11,7 +11,7 @@ import model.units.Character
  * @param name The name of the weapon.
  * @param attack The attack points of the weapon.
  * @param weight The weight of the weapon.
- * @param owner The character that owns the weapon, if any.
+ * @param initialOwner The character that owns the weapon, if any.
  */
 abstract class AbstractWeapon(val name: String, val attack: Int, val weight: Int, initialOwner: Option[Character]) extends Weapon with DefaultTarget {
   private var currentOwner: Option[Character] = initialOwner
