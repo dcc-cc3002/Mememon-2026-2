@@ -7,9 +7,14 @@ import model.units.UnitsCommon
 import model.exceptions.InvalidActionException
 import model.observers.{Observer, Subject}
 import model.players.PlayerContract
-import model.factories.{PotionFactory, WeaponFactory, CharacterFactory}
 import model.usable.{Potion, Weapon}
 import model.units.Character
+import model.players.Player
+import model.factories.{ArcherFactory, BlackWizardFactory, BowFactory, CharacterFactory, DaggerFactory,  FortitudePotionFactory, HealingPotionFactory, KnightFactory, MagicCharacterFactory, MagicStrengthPotionFactory,
+  ManaPotionFactory, PotionFactory, StaffFactory, SwordFactory, ThiefFactory, WandFactory, WeaponFactory,
+  WhiteWizardFactory}
+
+import scala.util.Random
 
 /** Main controller of the game.
  *
@@ -31,6 +36,31 @@ class GameController extends Observer[PlayerContract] {
   private var errorMessage: Option[String] = None
   private var endMessage: Option[String] = None
 
+  private var gamePlayers: List[PlayerContract] = Nil
+
+  private val commonCharacterFactories: List[CharacterFactory] =
+    List(new KnightFactory(), new ArcherFactory(), new ThiefFactory())
+  private val magicCharacterFactories: List[MagicCharacterFactory] =
+    List(new BlackWizardFactory(), new WhiteWizardFactory())
+  private val characterFactories: List[CharacterFactory] = commonCharacterFactories ++ magicCharacterFactories
+  private val weaponFactories: List[WeaponFactory] =
+    List(new SwordFactory(), new DaggerFactory(), new BowFactory(), new WandFactory(), new StaffFactory())
+  private val potionFactories: List[PotionFactory] =
+    List(new HealingPotionFactory(), new FortitudePotionFactory(), new ManaPotionFactory(), new MagicStrengthPotionFactory())
+
+  /** The range of the random maximum health of the characters created by initializeGame. */
+  private val minHealth: Int = 80
+  private val maxHealth: Int = 120
+  /** The range of the random defense of the characters created by initializeGame. */
+  private val minDefense: Int = 5
+  private val maxDefense: Int = 20
+  /** The range of the random maximum mana of the magic characters created by initializeGame. */
+  private val minMana: Int = 50
+  private val maxMana: Int = 100
+  /** The maximum number of random potions of each character created by initializeGame. */
+  private val maxPotions: Int = 2
+
+
   /** Adds a unit to the combat, with its action bar in 0. Does nothing if it is already there.
    *
    * @param unit The unit to add.
@@ -46,6 +76,7 @@ class GameController extends Observer[PlayerContract] {
    * @param player The player to add.
    */
   def addPlayer(player: PlayerContract): Unit = {
+    gamePlayers = gamePlayers ++ List(player)
     player.attach(this)
     for (unit <- player.units) {
       unit.attach(player)
@@ -181,4 +212,55 @@ class GameController extends Observer[PlayerContract] {
    */
   def createCharacter(factory: CharacterFactory): Character =
     factory.make()
+
+  /** Initializes a game with two players, whose characters and resources are created at random
+   * through the factories.
+   *
+   * Each character has a random class, a random maximum health, defense and mana (if it uses magic),
+   * a new weapon of each type in its inventory, between 0 and 2 random potions, and one random
+   * weapon of its inventory equipped among the ones its class can use.
+   * The players are added to the game with addPlayer, so the controller is notified when one of them is defeated.
+   *
+   * @param charactersPerPlayer The number of characters of each player.
+   * @param random              The source of the random values. A Random with a fixed seed always creates the same game.
+   */
+  def initializeGame(charactersPerPlayer: Int, random: Random = new Random()): Unit = {
+    for (_ <- 1 to 2) {
+      val characters = (1 to charactersPerPlayer).map(_ => createRandomCharacter(random)).toList
+      addPlayer(new Player(characters))
+    }
+  }
+
+  /** Creates a character of a random class, with random resources, using the factories.
+   *
+   * @param random The source of the random values.
+   * @return The new character, with one of its weapons equipped.
+   */
+  private def createRandomCharacter(random: Random): Character = {
+    val weapons = weaponFactories.map(factory => createWeapon(factory))
+    val potions = (1 to random.nextInt(maxPotions + 1)).map(_ => createPotion(randomElement(potionFactories, random))).toList
+    for (factory <- magicCharacterFactories) {
+      factory.mana = randomBetween(minMana, maxMana, random)
+    }
+    val factory = randomElement(characterFactories, random)
+    factory.health = randomBetween(minHealth, maxHealth, random)
+    factory.defense = randomBetween(minDefense, maxDefense, random)
+    factory.utilities = weapons ++ potions
+    val character = createCharacter(factory)
+    val usableWeapons = weapons.filter(weapon => weapon.isEquippableBy(character))
+    character.equip(randomElement(usableWeapons, random))
+    character
+  }
+
+  /** Returns a random number between min and max, both included. */
+  private def randomBetween(min: Int, max: Int, random: Random): Int =
+    min + random.nextInt(max - min + 1)
+
+  /** Returns a random element of a list that is not empty. */
+  private def randomElement[T](elements: List[T], random: Random): T =
+    elements(random.nextInt(elements.size))
+  /** Returns the players of the game, in the order they were added. */
+  def players: List[PlayerContract] =
+    gamePlayers
+
 }
