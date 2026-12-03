@@ -51,11 +51,11 @@ class ActionRulesTest extends FunSuite:
 
   test("Every character can attack an enemy with its weapon"){
     val MyEquip = new EquipWeapon
-    MyKnight.doAction(MyEquip, new Sword(25, 5, MyKnight))
-    MyThief.doAction(MyEquip, new Sword(25, 5, MyThief))
-    MyArcher.doAction(MyEquip, new Bow(25, 5, MyArcher))
-    MyWW.doAction(MyEquip, new Wand(25, 5, MyWW, 10))
-    MyBW.doAction(MyEquip, new Wand(25, 5, MyBW, 10))
+    MyKnight.doAction(MyEquip, new Sword(25, 5, Some(MyKnight)))
+    MyThief.doAction(MyEquip, new Sword(25, 5, Some(MyThief)))
+    MyArcher.doAction(MyEquip, new Bow(25, 5, Some(MyArcher)))
+    MyWW.doAction(MyEquip, new Wand(25, 5, Some(MyWW), 10))
+    MyBW.doAction(MyEquip, new Wand(25, 5, Some(MyBW), 10))
     var ExpectedHP = 200
     for source <- List(MyKnight, MyThief, MyArcher, MyWW, MyBW) do {
       source.doAction(new Attack, MyEnemy)
@@ -88,11 +88,11 @@ class ActionRulesTest extends FunSuite:
   }
 
   test("A character can unequip its own weapon"){
-    MyKnight.doAction(new EquipWeapon, new Sword(25, 5, MyKnight))
-    MyThief.doAction(new EquipWeapon, new Sword(25, 5, MyThief))
-    MyArcher.doAction(new EquipWeapon, new Bow(25, 5, MyArcher))
-    MyWW.doAction(new EquipWeapon, new Wand(25, 5, MyWW, 10))
-    MyBW.doAction(new EquipWeapon, new Wand(25, 5, MyBW, 10))
+    MyKnight.doAction(new EquipWeapon, new Sword(25, 5,Some(MyKnight)))
+    MyThief.doAction(new EquipWeapon, new Sword(25, 5, Some(MyThief)))
+    MyArcher.doAction(new EquipWeapon, new Bow(25, 5, Some(MyArcher)))
+    MyWW.doAction(new EquipWeapon, new Wand(25, 5, Some(MyWW), 10))
+    MyBW.doAction(new EquipWeapon, new Wand(25, 5, Some(MyBW), 10))
     MyKnight.doAction(new UnequipWeapon, MyKnight)
     MyThief.doAction(new UnequipWeapon, MyThief)
     MyArcher.doAction(new UnequipWeapon, MyArcher)
@@ -104,11 +104,11 @@ class ActionRulesTest extends FunSuite:
   }
 
   test("An enemy cannot use item actions"){
-    intercept[InvalidInput] { MyEnemy.doAction(new EquipWeapon, new Sword(25, 5, MyKnight)) }
+    intercept[InvalidInput] { MyEnemy.doAction(new EquipWeapon, new Sword(25, 5, Some(MyKnight))) }
     intercept[InvalidInput] { MyEnemy.doAction(new UnequipWeapon, MyEnemy) }
   }
 
   test("Unequipping something that is not a character fails"){
     intercept[InvalidInput] { MyKnight.doAction(new UnequipWeapon, MyEnemy) }
-    intercept[InvalidInput] { MyKnight.doAction(new UnequipWeapon, new Sword(25, 5, MyKnight)) }
+    intercept[InvalidInput] { MyKnight.doAction(new UnequipWeapon, new Sword(25, 5, Some(MyKnight))) }
   }

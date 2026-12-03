@@ -37,50 +37,50 @@ class WeaponEquipTest extends FunSuite:
   }
 
   test("A sword can be equipped by archers, knights and thieves only"){
-    AssertEquips(MyArcher, new Sword(20, 5, MyArcher))
-    AssertEquips(MyKnight, new Sword(20, 5, MyKnight))
-    AssertEquips(MyThief, new Sword(20, 5, MyThief))
-    AssertRejects(MyWW, new Sword(20, 5, MyWW))
-    AssertRejects(MyBW, new Sword(20, 5, MyBW))
+    AssertEquips(MyArcher, new Sword(20, 5, Some(MyArcher)))
+    AssertEquips(MyKnight, new Sword(20, 5, Some(MyKnight)))
+    AssertEquips(MyThief, new Sword(20, 5, Some(MyThief)))
+    AssertRejects(MyWW, new Sword(20, 5, Some(MyWW)))
+    AssertRejects(MyBW, new Sword(20, 5, Some(MyBW)))
   }
 
   test("A bow can be equipped by archers, knights and white wizards only"){
-    AssertEquips(MyArcher, new Bow(20, 5, MyArcher))
-    AssertEquips(MyKnight, new Bow(20, 5, MyKnight))
-    AssertEquips(MyWW, new Bow(20, 5, MyWW))
-    AssertRejects(MyThief, new Bow(20, 5, MyThief))
-    AssertRejects(MyBW, new Bow(20, 5, MyBW))
+    AssertEquips(MyArcher, new Bow(20, 5, Some(MyArcher)))
+    AssertEquips(MyKnight, new Bow(20, 5, Some(MyKnight)))
+    AssertEquips(MyWW, new Bow(20, 5, Some(MyWW)))
+    AssertRejects(MyThief, new Bow(20, 5, Some(MyThief)))
+    AssertRejects(MyBW, new Bow(20, 5, Some(MyBW)))
   }
 
   test("A dagger can be equipped by knights, thieves and black wizards only"){
-    AssertEquips(MyKnight, new Dagger(20, 5, MyKnight))
-    AssertEquips(MyThief, new Dagger(20, 5, MyThief))
-    AssertEquips(MyBW, new Dagger(20, 5, MyBW))
-    AssertRejects(MyArcher, new Dagger(20, 5, MyArcher))
-    AssertRejects(MyWW, new Dagger(20, 5, MyWW))
+    AssertEquips(MyKnight, new Dagger(20, 5, Some(MyKnight)))
+    AssertEquips(MyThief, new Dagger(20, 5, Some(MyThief)))
+    AssertEquips(MyBW, new Dagger(20, 5, Some(MyBW)))
+    AssertRejects(MyArcher, new Dagger(20, 5, Some(MyArcher)))
+    AssertRejects(MyWW, new Dagger(20, 5, Some(MyWW)))
   }
 
   test("A staff can be equipped by wizards only"){
-    AssertEquips(MyWW, new Staff(20, 5, MyWW, 30))
-    AssertEquips(MyBW, new Staff(20, 5, MyBW, 30))
-    AssertRejects(MyArcher, new Staff(20, 5, MyArcher, 30))
-    AssertRejects(MyKnight, new Staff(20, 5, MyKnight, 30))
-    AssertRejects(MyThief, new Staff(20, 5, MyThief, 30))
+    AssertEquips(MyWW, new Staff(20, 5, Some(MyWW), 30))
+    AssertEquips(MyBW, new Staff(20, 5, Some(MyBW), 30))
+    AssertRejects(MyArcher, new Staff(20, 5, Some(MyArcher), 30))
+    AssertRejects(MyKnight, new Staff(20, 5, Some(MyKnight), 30))
+    AssertRejects(MyThief, new Staff(20, 5, Some(MyThief), 30))
   }
 
   test("A wand can be equipped by archers and wizards only"){
-    AssertEquips(MyArcher, new Wand(20, 5, MyArcher, 30))
-    AssertEquips(MyWW, new Wand(20, 5, MyWW, 30))
-    AssertEquips(MyBW, new Wand(20, 5, MyBW, 30))
-    AssertRejects(MyKnight, new Wand(20, 5, MyKnight, 30))
-    AssertRejects(MyThief, new Wand(20, 5, MyThief, 30))
+    AssertEquips(MyArcher, new Wand(20, 5, Some(MyArcher), 30))
+    AssertEquips(MyWW, new Wand(20, 5, Some(MyWW), 30))
+    AssertEquips(MyBW, new Wand(20, 5, Some(MyBW), 30))
+    AssertRejects(MyKnight, new Wand(20, 5, Some(MyKnight), 30))
+    AssertRejects(MyThief, new Wand(20, 5, Some(MyThief), 30))
   }
 
   test("Weapons keep their names and attack points"){
-    val MyStaff = new Staff(20, 5, MyWW, 30)
+    val MyStaff = new Staff(20, 5, Some(MyWW), 30)
     assertEquals(MyStaff.Name, "Staff")
     assertEquals(MyStaff.Damage, 20)
     assertEquals(MyStaff.MagicDamage, 30)
-    assertEquals(new Sword(20, 5, MyKnight).Name, "Sword")
-    assertEquals(new Dagger(20, 5, MyKnight).Name, "Dagger")
+    assertEquals(new Sword(20, 5, Some(MyKnight)).Name, "Sword")
+    assertEquals(new Dagger(20, 5, Some(MyKnight)).Name, "Dagger")
   }

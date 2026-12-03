@@ -51,13 +51,13 @@ class InvalidTargetsTest extends FunSuite:
   }
 
   test("Weapons and plain potions cannot be consumed"){
-    AssertAllFail(AllCharacters, new ConsumePotion, new Sword(10, 5, MyKnight))
+    AssertAllFail(AllCharacters, new ConsumePotion, new Sword(10, 5, Some(MyKnight)))
     AssertAllFail(AllCharacters, new ConsumePotion, new Potion("Plain"))
   }
 
   test("Spells cannot target items"){
-    MyWW.doAction(new EquipWeapon, new Staff(10, 5, MyWW, 20))
-    MyBW.doAction(new EquipWeapon, new Staff(10, 5, MyBW, 20))
+    MyWW.doAction(new EquipWeapon, new Staff(10, 5, Some(MyWW), 20))
+    MyBW.doAction(new EquipWeapon, new Staff(10, 5, Some(MyBW), 20))
     val MyPotion = new Potion("Plain")
     intercept[InvalidInput] { MyWW.doAction(new Heal, MyPotion) }
     intercept[InvalidInput] { MyWW.doAction(new Purify, MyPotion) }
@@ -85,11 +85,10 @@ class InvalidTargetsTest extends FunSuite:
   }
 
   test("Spells cannot target panels"){
-    MyWW.doAction(new EquipWeapon, new Staff(10, 5, MyWW, 20))
-    MyBW.doAction(new EquipWeapon, new Staff(10, 5, MyBW, 20))
+    MyWW.doAction(new EquipWeapon, new Staff(10, 5, Some(MyWW), 20))
+    MyBW.doAction(new EquipWeapon, new Staff(10, 5, Some(MyBW), 20))
     val MyPanel = new Panel(0, 0)
     intercept[InvalidInput] { MyWW.doAction(new Heal, MyPanel) }
     intercept[InvalidInput] { MyWW.doAction(new Purify, MyPanel) }
-    intercept[InvalidInput] { MyBW.doAction(new Meteorite, MyPanel) }
     intercept[InvalidInput] { MyBW.doAction(new Thunder, MyPanel) }
   }

@@ -39,7 +39,7 @@ class ControllerTest extends FunSuite {
     controller.executeAction(attack, attacker, target)
 
 
-    attacker.doAction(new EquipWeapon,new Sword(30, 5, attacker))
+    attacker.doAction(new EquipWeapon,new Sword(30, 5, Some(attacker)))
     controller.executeAction(attack, attacker, target)
     assert(target.HP < 100)
   }
