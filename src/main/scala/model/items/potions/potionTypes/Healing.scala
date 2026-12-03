@@ -1,18 +1,33 @@
 package cl.uchile.dcc
 package model.items.potions.potionTypes
 
-import model.items.potions.Potion
+import model.items.potions.{AbstractPotion, Potion}
 
 import cl.uchile.dcc.model.entities.characters.characterTypes.{Archer, BlackWizard, Knight, Thief, WhiteWizard}
 import cl.uchile.dcc.model.exceptions.InvalidInput
 
-class Healing extends Potion("Healing"):
-  override def usePotionOnArcher(source: Archer): Unit = source.HealedByPotion()
+/** Common potion that restores 20% of the consuming character's maximum health points.
+ *
+ * @constructor Creates a new Healing potion instance.
+ */
+class Healing extends AbstractPotion("Healing"):
 
-  override def usePotionOnThief(source: Thief): Unit = source.HealedByPotion()
+  /** @inheritdoc */
+  override def usePotionOnArcher(source: Archer): Unit =
+    applyAndConsume(source)(source.healedByPotion())
 
-  override def usePotionOnKnight(source: Knight): Unit = source.HealedByPotion()
+  /** @inheritdoc */
+  override def usePotionOnThief(source: Thief): Unit =
+    applyAndConsume(source)(source.healedByPotion())
 
-  override def usePotionOnWW(source: WhiteWizard): Unit = source.HealedByPotion()
+  /** @inheritdoc */
+  override def usePotionOnKnight(source: Knight): Unit =
+    applyAndConsume(source)(source.healedByPotion())
 
-  override def usePotionOnBW(source: BlackWizard): Unit = source.HealedByPotion()
+  /** @inheritdoc */
+  override def usePotionOnWhiteWizard(source: WhiteWizard): Unit =
+    applyAndConsume(source)(source.healedByPotion())
+
+  /** @inheritdoc */
+  override def usePotionOnBlackWizard(source: BlackWizard): Unit =
+    applyAndConsume(source)(source.healedByPotion())

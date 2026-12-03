@@ -1,11 +1,20 @@
 package cl.uchile.dcc
 package model.items.potions.potionTypes
 
-import model.items.potions.Potion
+import model.items.potions.{AbstractPotion, Potion}
 
 import cl.uchile.dcc.model.entities.characters.characterTypes.{BlackWizard, WhiteWizard}
 
-class MagicStrength extends Potion("MagicStrength"):
-  override def usePotionOnWW(source: WhiteWizard): Unit = source.EmpoweredSpell=true
+/** Magic potion that empowers the consuming wizard's next spell by 50%.
+ *
+ * @constructor Creates a new MagicStrength potion instance.
+ */
+class MagicStrength extends AbstractPotion("MagicStrength"):
 
-  override def usePotionOnBW(source: BlackWizard): Unit = source.EmpoweredSpell=true
+  /** @inheritdoc */
+  override def usePotionOnWhiteWizard(source: WhiteWizard): Unit =
+    applyAndConsume(source)(source.activateEmpowerment())
+
+  /** @inheritdoc */
+  override def usePotionOnBlackWizard(source: BlackWizard): Unit =
+    applyAndConsume(source)(source.activateEmpowerment())

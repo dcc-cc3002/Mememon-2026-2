@@ -6,57 +6,120 @@ import model.entities.characters.characterTypes.{Archer, BlackWizard, Knight, Th
 import cl.uchile.dcc.model.entities.enemy.Enemy
 import cl.uchile.dcc.model.exceptions.InvalidInput
 
-abstract class AbstractItem(Name:String) extends Item(Name):
-  def receiveDamageFromKnight(source: Knight): Unit = throw new InvalidInput(s"${this.Name} cannot receive Damage")
+/** Base abstract class for all items providing default rejection for unsupported target actions.
+ *
+ * @constructor Creates an item with the specified name.
+ * @param itemName The name of the item.
+ */
+abstract class AbstractItem(itemName: String) extends Item:
 
-  def receiveDamageFromThief(source: Thief): Unit = throw new InvalidInput(s"${this.Name} cannot receive Damage")
+  /** @inheritdoc */
+  override def name: String = itemName
 
-  def receiveDamageFromArcher(source: Archer): Unit = throw new InvalidInput(s"${this.Name} cannot receive Damage")
+  /** @inheritdoc */
+  override def receiveDamageFromKnight(source: Knight): Unit =
+    throw new InvalidInput(s"$name cannot receive damage")
 
-  def receiveDamageFromWW(source: WhiteWizard): Unit = throw new InvalidInput(s"${this.Name} cannot receive Damage")
+  /** @inheritdoc */
+  override def receiveDamageFromThief(source: Thief): Unit =
+    throw new InvalidInput(s"$name cannot receive damage")
 
-  def receiveDamageFromBW(source: BlackWizard): Unit = throw new InvalidInput(s"${this.Name} cannot receive Damage")
+  /** @inheritdoc */
+  override def receiveDamageFromArcher(source: Archer): Unit =
+    throw new InvalidInput(s"$name cannot receive damage")
 
-  def receiveDamageFromEnemy(source: Enemy): Unit = throw new InvalidInput(s"${this.Name} cannot receive Damage")
+  /** @inheritdoc */
+  override def receiveDamageFromWhiteWizard(source: WhiteWizard): Unit =
+    throw new InvalidInput(s"$name cannot receive damage")
 
-  def equipWeaponToArcher(source: Archer): Unit = throw new InvalidInput(s"${source.Name} cannot be equipped with ${this.Name}")
+  /** @inheritdoc */
+  override def receiveDamageFromBlackWizard(source: BlackWizard): Unit =
+    throw new InvalidInput(s"$name cannot receive damage")
 
-  def equipWeaponToKnight(source: Knight): Unit = throw new InvalidInput(s"${source.Name} cannot be equipped with ${this.Name}")
+  /** @inheritdoc */
+  override def receiveDamageFromEnemy(source: Enemy): Unit =
+    throw new InvalidInput(s"$name cannot receive damage")
 
-  def equipWeaponToThief(source: Thief): Unit = throw new InvalidInput(s"${source.Name} cannot be equipped with ${this.Name}")
+  /** @inheritdoc */
+  override def equipWeaponToArcher(source: Archer): Unit =
+    throw new InvalidInput(s"${source.name} cannot equip $name")
 
-  def equipWeaponToWW(source: WhiteWizard): Unit = throw new InvalidInput(s"${source.Name} cannot be equipped with ${this.Name}")
+  /** @inheritdoc */
+  override def equipWeaponToKnight(source: Knight): Unit =
+    throw new InvalidInput(s"${source.name} cannot equip $name")
 
-  def equipWeaponToBW(source: BlackWizard): Unit = throw new InvalidInput(s"${source.Name} cannot be equipped with ${this.Name}")
+  /** @inheritdoc */
+  override def equipWeaponToThief(source: Thief): Unit =
+    throw new InvalidInput(s"${source.name} cannot equip $name")
 
-  def usePotionOnArcher(source: Archer): Unit = throw new InvalidInput(s"${source.Name} cannot use ${this.Name}")
+  /** @inheritdoc */
+  override def equipWeaponToWhiteWizard(source: WhiteWizard): Unit =
+    throw new InvalidInput(s"${source.name} cannot equip $name")
 
-  def usePotionOnThief(source: Thief): Unit = throw new InvalidInput(s"${source.Name} cannot use ${this.Name}")
+  /** @inheritdoc */
+  override def equipWeaponToBlackWizard(source: BlackWizard): Unit =
+    throw new InvalidInput(s"${source.name} cannot equip $name")
 
-  def usePotionOnKnight(source: Knight): Unit = throw new InvalidInput(s"${source.Name} cannot use ${this.Name}")
+  /** @inheritdoc */
+  override def usePotionOnArcher(source: Archer): Unit =
+    throw new InvalidInput(s"${source.name} cannot consume $name")
 
-  def usePotionOnWW(source: WhiteWizard): Unit = throw new InvalidInput(s"${source.Name} cannot use ${this.Name}")
+  /** @inheritdoc */
+  override def usePotionOnThief(source: Thief): Unit =
+    throw new InvalidInput(s"${source.name} cannot consume $name")
 
-  def usePotionOnBW(source: BlackWizard): Unit = throw new InvalidInput(s"${source.Name} cannot use ${this.Name}")
+  /** @inheritdoc */
+  override def usePotionOnKnight(source: Knight): Unit =
+    throw new InvalidInput(s"${source.name} cannot consume $name")
 
-  def receiveHeal(source: WhiteWizard): Unit = throw new InvalidInput(s"${source.Name} cannot be healed")
+  /** @inheritdoc */
+  override def usePotionOnWhiteWizard(source: WhiteWizard): Unit =
+    throw new InvalidInput(s"${source.name} cannot consume $name")
 
-  def receivePurification(source: WhiteWizard): Unit = throw new InvalidInput(s"${source.Name} cannot be purified")
+  /** @inheritdoc */
+  override def usePotionOnBlackWizard(source: BlackWizard): Unit =
+    throw new InvalidInput(s"${source.name} cannot consume $name")
 
-  def receiveMeteorite(source: BlackWizard): Unit = throw new InvalidInput(s"${source.Name} cannot receive Meteorite")
+  /** @inheritdoc */
+  override def receiveHeal(source: WhiteWizard): Unit =
+    throw new InvalidInput(s"$name cannot be healed")
 
-  def receiveThunder(source: BlackWizard): Unit = throw new InvalidInput(s"${source.Name} cannot receive Thunder")
+  /** @inheritdoc */
+  override def receivePurification(source: WhiteWizard): Unit =
+    throw new InvalidInput(s"$name cannot be purified")
 
-  def executeMovement(source: BlackWizard): Unit = throw new InvalidInput(s"${source.Name} cannot be moved into ${this.Name}")
+  /** @inheritdoc */
+  override def receiveMeteorite(source: BlackWizard): Unit =
+    throw new InvalidInput(s"$name cannot be targeted by Meteorite")
 
-  def executeMovement(source: WhiteWizard): Unit = throw new InvalidInput(s"${source.Name} cannot be moved into ${this.Name}")
+  /** @inheritdoc */
+  override def receiveThunder(source: BlackWizard): Unit =
+    throw new InvalidInput(s"$name cannot be targeted by Thunder")
 
-  def executeMovement(source: Archer): Unit = throw new InvalidInput(s"${source.Name} cannot be moved into ${this.Name}")
+  /** @inheritdoc */
+  override def executeMovement(source: BlackWizard): Unit =
+    throw new InvalidInput(s"${source.name} cannot move onto $name")
 
-  def executeMovement(source: Thief): Unit = throw new InvalidInput(s"${source.Name} cannot be moved into ${this.Name}")
+  /** @inheritdoc */
+  override def executeMovement(source: WhiteWizard): Unit =
+    throw new InvalidInput(s"${source.name} cannot move onto $name")
 
-  def executeMovement(source: Knight): Unit = throw new InvalidInput(s"${source.Name} cannot be moved into ${this.Name}")
+  /** @inheritdoc */
+  override def executeMovement(source: Archer): Unit =
+    throw new InvalidInput(s"${source.name} cannot move onto $name")
 
-  def executeMovement(source: Enemy): Unit = throw new InvalidInput(s"${source.Name} cannot be moved into ${this.Name}")
+  /** @inheritdoc */
+  override def executeMovement(source: Thief): Unit =
+    throw new InvalidInput(s"${source.name} cannot move onto $name")
 
-  def unequipWeapon(): Unit = throw new InvalidInput(s"${this.Name} doesn't have a weapon")
+  /** @inheritdoc */
+  override def executeMovement(source: Knight): Unit =
+    throw new InvalidInput(s"${source.name} cannot move onto $name")
+
+  /** @inheritdoc */
+  override def executeMovement(source: Enemy): Unit =
+    throw new InvalidInput(s"${source.name} cannot move onto $name")
+
+  /** @inheritdoc */
+  override def unequipWeapon(): Unit =
+    throw new InvalidInput(s"$name is not a character with an equipped weapon")

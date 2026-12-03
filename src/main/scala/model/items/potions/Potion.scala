@@ -3,4 +3,5 @@ package model.items.potions
 
 import model.items.{AbstractItem, Item}
 
-class Potion(ReceivedName: String) extends AbstractItem(ReceivedName)
+/** Marker trait representing consumable potions that apply beneficial effects to characters. */
+trait Potion extends Item

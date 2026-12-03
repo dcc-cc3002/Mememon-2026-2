@@ -1,28 +1,34 @@
 package cl.uchile.dcc
 package model.items.weapons.weaponType
 
-import model.entities.characters.DefaultCharacter
+import model.entities.characters.Character
 import model.entities.characters.characterTypes.*
 import model.exceptions.InvalidWeapon
-import model.items.weapons.Weapon
+import model.items.weapons.{AbstractWeapon, Weapon}
 
-class Bow(ReceivedATKPoints: Int, ReceivedWeight: Int, ReceivedOwner : Option[DefaultCharacter]) extends Weapon("Bow", ReceivedATKPoints, ReceivedWeight, ReceivedOwner):
+/** Ranged physical weapon equippable by archers, knights, and white wizards.
+ *
+ * @constructor Creates a new Bow with the specified physical attack points, weight, and owner.
+ * @param attackPoints The physical attack points of the bow.
+ * @param weaponWeight The weight of the bow.
+ * @param initialOwner The optional initial owner of the bow.
+ */
+class Bow(attackPoints: Int, weaponWeight: Int, initialOwner: Option[Character])
+  extends AbstractWeapon("Bow", attackPoints, weaponWeight, initialOwner):
 
-  override def equipWeaponToArcher(source: Archer): Unit = {
-    source.WeaponSlot = Some(this)
-    this._Owner = Some(source)
-  }
+  /** @inheritdoc */
+  override def equipWeaponToArcher(source: Archer): Unit = assignTo(source)
 
-  override def equipWeaponToKnight(source: Knight): Unit = {
-    source.WeaponSlot = Some(this)
-    this._Owner = Some(source)
-  }
+  /** @inheritdoc */
+  override def equipWeaponToKnight(source: Knight): Unit = assignTo(source)
 
-  override def equipWeaponToThief(source: Thief): Unit = throw new InvalidWeapon(s"${source.Name} cannot be equipped with ${this.Name}")
+  /** @inheritdoc */
+  override def equipWeaponToThief(source: Thief): Unit =
+    throw new InvalidWeapon(s"${source.name} cannot equip $name")
 
-  override def equipWeaponToWW(source: WhiteWizard): Unit = {
-    source.WeaponSlot = Some(this)
-    this._Owner = Some(source)
-  }
+  /** @inheritdoc */
+  override def equipWeaponToWhiteWizard(source: WhiteWizard): Unit = assignTo(source)
 
-  override def equipWeaponToBW(source: BlackWizard): Unit = throw new InvalidWeapon(s"${source.Name} cannot be equipped with ${this.Name}")
+  /** @inheritdoc */
+  override def equipWeaponToBlackWizard(source: BlackWizard): Unit =
+    throw new InvalidWeapon(s"${source.name} cannot equip $name")

@@ -1,9 +1,12 @@
 package cl.uchile.dcc
 package model.items.weapons
 
-import model.entities.characters.DefaultCharacter
 
-class MagicWeapon(ReceivedName:String, ReceivedATKPoints: Int, ReceivedWeight : Int, ReceivedOwner : Option[DefaultCharacter], protected val _MagicATKPoints : Int) 
-extends Weapon(ReceivedName, ReceivedATKPoints, ReceivedWeight, ReceivedOwner):
-  def MagicDamage : Int = _MagicATKPoints
+/** Represents a magical weapon capable of channeling spells with magical attack points. */
+trait MagicWeapon extends Weapon:
 
+  /** Returns the magical attack points used to calculate spell potency.
+   *
+   * @return The magical attack points.
+   */
+  def magicDamage: Int
