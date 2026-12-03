@@ -106,8 +106,8 @@ class GameController extends Observer[String]:
    */
   def getNextTurn(gameVelocity: Int): Unit =
     if !gameOver && gameVelocity > 0 then
-      currentUnit.foreach(_.resetBar())
       currentUnit = nextUnit
+      currentUnit.foreach(_.resetBar())
       val livingEntities = scheduler.entityList.filter(_.hp > 0)
       if livingEntities.nonEmpty then
         while scheduler.completedEntities().isEmpty do
@@ -155,6 +155,7 @@ class GameController extends Observer[String]:
 
   /** Resets the controller to a clean initial state, clearing entities, players, map, and flags. */
   def resetGame(): Unit =
+    scheduler.entityList.foreach(_.resetBar())
     scheduler = new TurnScheduler
     currentUnit = None
     nextUnit = None

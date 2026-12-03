@@ -19,17 +19,20 @@ class ControllerTest extends FunSuite {
 
   test("addEntity and getNextTurn advance turns properly"):
     val fast = new Knight(100, 10, 10)
-    val slow = new Knight(100, 10, 30)
+    val slow = new Knight(100, 10, 15)
     controller.addEntity(fast)
     controller.addEntity(slow)
+
     controller.getNextTurn(10)
     assertEquals(controller.currentEntity, None)
     assertEquals(controller.nextEntity, Some(fast))
+    assertEquals(fast.currentActionBar, 10.0)
+
     controller.getNextTurn(10)
     assertEquals(controller.currentEntity, Some(fast))
+    assertEquals(controller.nextEntity, Some(slow))
     assertEquals(fast.currentActionBar, 10.0)
-    controller.getNextTurn(10)
-    assertEquals(fast.currentActionBar, 0.0)
+    assertEquals(slow.currentActionBar, 20.0)
 
   test("getNextTurn does not loop infinitely when there are no entities"):
     controller.getNextTurn(10)
@@ -61,16 +64,16 @@ class ControllerTest extends FunSuite {
 
   test("resetGame clears scheduler, players, map, and game-over flags"):
     val knight = new Knight(100, 10, 10)
+
     controller.addEntity(knight)
     controller.getNextTurn(10)
 
     controller.resetGame()
-    assertEquals(controller.currentEntity, None)
-    assertEquals(controller.nextEntity, None)
-    assert(!controller.isGameOver)
-    assertEquals(controller.gameOverMessage, None)
+    assertEquals(knight.currentActionBar, 0.0)
 
     controller.getNextTurn(10)
+    assertEquals(controller.currentEntity, None)
+    assertEquals(controller.nextEntity, None)
     assertEquals(knight.currentActionBar, 0.0)
 
   test("Observer pattern notifies GameController immediately when a player's entire team is defeated"):

@@ -1,48 +1,55 @@
 package cl.uchile.dcc
 package modelTest
 
-import model.entities.characters.characterTypes.Knight
+import model.entities.characters.characterTypes.{BlackWizard, Knight, WhiteWizard}
 import model.exceptions.DeadUnitException
 import model.player.Player
 import model.turnScheduler.TurnScheduler
 
 import cl.uchile.dcc.model.entities.Entity
+import cl.uchile.dcc.model.entities.enemy.Enemy
 import munit.FunSuite
 
 import scala.collection.mutable.ListBuffer
 
 class OtherComponentsTest extends FunSuite:
-  test("A new player is not defeated and has no entities"){
-    val MyPlayer = new Player("Juan")
-    assert(!MyPlayer.IsDefeated)
-    assert(MyPlayer.ShowEntitiesList.isEmpty)
-  }
+  test("A new player is not defeated and has no entities or items"):
+    val player = new Player("Juan")
+    assert(!player.isDefeated)
+    assert(player.entitiesList.isEmpty)
+    assert(player.itemsList.isEmpty)
 
-  test("The action bar ignores non positive values"){
-    val MyKnight = new Knight(100, 10, 10)
-    MyKnight.AddBar(5)
-    MyKnight.AddBar(0)
-    MyKnight.AddBar(-3)
-    assertEquals(MyKnight.ShowActionBar, 5)
-  }
+  test("The action bar ignores non-positive values"):
+    val knight = new Knight(100, 10, 10)
+    knight.addBar(5)
+    knight.addBar(0)
+    knight.addBar(-3)
+    assertEquals(knight.currentActionBar, 5.0)
 
-  test("Only entities with a full action bar are completed"){
-    val MyScheduler = new TurnScheduler
-    val Fast = new Knight(100, 10, 5)
-    val Slow = new Knight(100, 10, 50)
-    MyScheduler.AddEntity(Fast)
-    MyScheduler.AddEntity(Slow)
-    MyScheduler.AddAllBars(10)
-    assertEquals(MyScheduler.CompletedEntities().toList, List(Fast))
-    assertEquals(MyScheduler.CurrentTurn, Fast)
-  }
+  test("Only entities with a full action bar are completed"):
+    val scheduler = new TurnScheduler
+    val fast = new Knight(100, 10, 5)
+    val slow = new Knight(100, 10, 50)
+    scheduler.addEntity(fast)
+    scheduler.addEntity(slow)
+    scheduler.addAllBars(10)
+    assertEquals(scheduler.completedEntities(), List(fast))
+    assertEquals(scheduler.currentTurn, fast)
 
-  test("A dead unit exception keeps its message"){
-    val MyException = new DeadUnitException("The unit is dead")
-    assertEquals(MyException.getMessage, "The unit is dead")
-  }
+  test("A dead unit exception keeps its message"):
+    val ex = new DeadUnitException("The unit is dead")
+    assertEquals(ex.getMessage, "The unit is dead")
 
-  test("The game controller can be created"){
-    val MyController = new GameController
-    assert(MyController != null)
-  }
+  test("Wizards initialize with their respective spell actions in availableActions"):
+    val ww = new WhiteWizard(100, 10, 10, 100)
+    val bw = new BlackWizard(100, 10, 10, 100)
+    assert(ww.availableActions.contains("Heal"))
+    assert(ww.availableActions.contains("Purify"))
+    assert(!ww.availableActions.contains("Thunder"))
+    assert(bw.availableActions.contains("Thunder"))
+    assert(bw.availableActions.contains("Meteorite"))
+    assert(!bw.availableActions.contains("Heal"))
+
+  test("Enemy does not have character item actions in availableActions"):
+    val enemy = new Enemy(20, 100, 10, 10)
+    assertEquals(enemy.availableActions, List("Move", "Attack"))
