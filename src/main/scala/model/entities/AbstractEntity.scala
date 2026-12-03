@@ -1,17 +1,18 @@
 package cl.uchile.dcc
 package model.entities
 
+import model.actions.Action
 import model.entities.characters.characterTypes.*
 import model.entities.enemy.Enemy
 import model.exceptions.*
+import model.interactions.Target
 import model.items.weapons.MagicWeapon
 import model.map.Panel
-
-import cl.uchile.dcc.model.actions.Action
-import cl.uchile.dcc.model.interactions.Target
-import cl.uchile.dcc.model.patronObserver.BaseSubject
+import model.patronObserver.BaseSubject
+import model.entities.characters.Character
 
 import scala.collection.mutable.ListBuffer
+
 
 /** Base abstract implementation for all combatant entities in the game.
  *

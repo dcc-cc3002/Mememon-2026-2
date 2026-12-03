@@ -1,7 +1,8 @@
 package cl.uchile.dcc
 package model.items.weapons
 
-import model.items.{AbstractItem, Item}
+import model.entities.characters.Character
+import model.items.Item
 
 
 /** Represents an equippable weapon that provides physical attack points and weight. */

@@ -1,12 +1,11 @@
 package cl.uchile.dcc
 package model.entities.characters
 
+import model.entities.characters.characterTypes.WhiteWizard
 import model.entities.{AbstractEntity, Entity}
+import model.exceptions.{InvalidWeaponToSpell, NotEnoughMana, WeaponUnequipped}
 import model.items.Item
 import model.items.weapons.{MagicWeapon, Weapon}
-
-import cl.uchile.dcc.model.entities.characters.characterTypes.WhiteWizard
-import cl.uchile.dcc.model.exceptions.{InvalidWeaponToSpell, NotEnoughMana, WeaponUnequipped}
 
 import scala.collection.mutable
 

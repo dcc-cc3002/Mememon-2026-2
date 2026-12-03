@@ -23,10 +23,10 @@ class Attack extends AbstractAction("Attack") {
   override def executeFromThief(source: Thief, target: Target): Unit = target.receiveDamageFromThief(source)
 
   /** @inheritdoc  */
-  override def executeFromWhiteWizard(source: WhiteWizard, target: Target): Unit = target.receiveDamageFromWW(source)
+  override def executeFromWhiteWizard(source: WhiteWizard, target: Target): Unit = target.receiveDamageFromWhiteWizard(source)
 
   /** @inheritdoc  */
-  override def executeFromBlackWizard(source: BlackWizard, target: Target): Unit = target.receiveDamageFromBW(source)
+  override def executeFromBlackWizard(source: BlackWizard, target: Target): Unit = target.receiveDamageFromBlackWizard(source)
 
   /** @inheritdoc  */
   override def executeFromEnemy(source: Enemy, target: Target): Unit = target.receiveDamageFromEnemy(source)

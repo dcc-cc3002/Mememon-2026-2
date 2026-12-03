@@ -21,10 +21,10 @@ class ConsumePotion extends AbstractItemAction("ConsumePotion"):
   override def executeFromArcher(source: Archer, target: Target): Unit = target.usePotionOnArcher(source)
 
   /** @inheritdoc  */
-  override def executeFromBlackWizard(source: BlackWizard, target: Target): Unit = target.usePotionOnBW(source)
+  override def executeFromBlackWizard(source: BlackWizard, target: Target): Unit = target.usePotionOnBlackWizard(source)
 
   /** @inheritdoc  */
-  override def executeFromWhiteWizard(source: WhiteWizard, target: Target): Unit = target.usePotionOnWW(source) 
+  override def executeFromWhiteWizard(source: WhiteWizard, target: Target): Unit = target.usePotionOnWhiteWizard(source) 
  
 
 

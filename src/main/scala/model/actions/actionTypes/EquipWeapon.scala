@@ -21,8 +21,8 @@ class EquipWeapon extends AbstractItemAction("EquipWeapon"):
   override def executeFromArcher(source: Archer, target: Target): Unit = target.equipWeaponToArcher(source)
 
   /** @inheritdoc  */
-  override def executeFromBlackWizard(source: BlackWizard, target: Target): Unit = target.equipWeaponToBW(source)
+  override def executeFromBlackWizard(source: BlackWizard, target: Target): Unit = target.equipWeaponToBlackWizard(source)
 
   /** @inheritdoc  */
-  override def executeFromWhiteWizard(source: WhiteWizard, target: Target): Unit = target.equipWeaponToWW(source)
+  override def executeFromWhiteWizard(source: WhiteWizard, target: Target): Unit = target.equipWeaponToWhiteWizard(source)
 
