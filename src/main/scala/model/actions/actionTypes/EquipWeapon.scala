@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package model.actions.actionTypes
 
-import model.actions.ItemAction
+import model.actions.{AbstractItemAction, ItemAction}
 import model.entities.characters.characterTypes.*
 import model.interactions.Target
 
@@ -9,7 +9,8 @@ import model.interactions.Target
  *
  * @constructor Creates a new EquipWeapon action instance.
  */
-class EquipWeapon extends ItemAction("EquipWeapon"):
+class EquipWeapon extends AbstractItemAction("EquipWeapon"):
+
   /** @inheritdoc  */
   override def executeFromKnight(source: Knight, target: Target): Unit = target.equipWeaponToKnight(source)
 

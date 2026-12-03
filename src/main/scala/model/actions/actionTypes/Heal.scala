@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package model.actions.actionTypes
 
-import model.actions.MagicAction
+import model.actions.{AbstractMagicAction, MagicAction}
 
 import cl.uchile.dcc.model.entities.characters.characterTypes.WhiteWizard
 import cl.uchile.dcc.model.interactions.Target
@@ -10,7 +10,8 @@ import cl.uchile.dcc.model.interactions.Target
  *
  * @constructor Creates a new Heal spell action instance.
  */
-class Heal extends MagicAction("Heal"):
+class Heal extends AbstractMagicAction("Heal"):
+
   /** @inheritdoc  */
   override def executeFromWhiteWizard(source: WhiteWizard, target: Target): Unit = target.receiveHeal(source)
 

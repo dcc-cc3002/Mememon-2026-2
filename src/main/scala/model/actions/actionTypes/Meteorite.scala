@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package model.actions.actionTypes
 
-import model.actions.MagicAction
+import model.actions.{AbstractMagicAction, MagicAction}
 import model.entities.characters.characterTypes.BlackWizard
 import model.interactions.Target
 
@@ -9,7 +9,8 @@ import model.interactions.Target
  *
  * @constructor Creates a new Meteorite spell action instance.
  */
-class Meteorite extends MagicAction("Meteorite"):
+class Meteorite extends AbstractMagicAction("Meteorite"):
+
   /** @inheritdoc  */
   override def executeFromBlackWizard(source: BlackWizard, target: Target): Unit = target.receiveMeteorite(source)
 
