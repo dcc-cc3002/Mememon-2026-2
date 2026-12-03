@@ -6,18 +6,15 @@ import model.map.{Panel, PanelMap}
 import munit.FunSuite
 
 class PanelMapTest extends FunSuite:
-  test("PanelMap innit works"){
-    val MyMap : PanelMap = new PanelMap(2,2)
-    assertEquals(MyMap.MaxX,2)
-    assertEquals(MyMap.MaxY,2)
+  test("PanelMap init wires neighbors properly"):
+    val map = new PanelMap(2, 2)
+    assertEquals(map.maxX, 2)
+    assertEquals(map.maxY, 2)
 
-    //assert of similar Panels
-    val TestingPanel : Panel = new Panel(1,1)
-    assertEquals(MyMap.ShowPanel(1,1).x,TestingPanel.x)
-    assertEquals(MyMap.ShowPanel(1,1).y,TestingPanel.y)
-    //assert of neighbors for panel(1,1)
-    assertEquals(MyMap.ShowPanel(1,1).North,None)
-    assertEquals(MyMap.ShowPanel(1,1).East,None)
-    assertNotEquals(MyMap.ShowPanel(1,1).West,None)
-    assertNotEquals(MyMap.ShowPanel(1,1).South,None)
-  }
+    val topRight = map.panelAt(1, 1)
+    assertEquals(topRight.x, 1)
+    assertEquals(topRight.y, 1)
+    assertEquals(topRight.north, None)
+    assertEquals(topRight.east, None)
+    assertNotEquals(topRight.west, None)
+    assertNotEquals(topRight.south, None)

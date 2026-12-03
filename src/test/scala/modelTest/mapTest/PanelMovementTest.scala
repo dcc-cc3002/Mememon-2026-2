@@ -11,68 +11,68 @@ import model.map.{Panel, PanelMap}
 import munit.FunSuite
 
 class PanelMovementTest extends FunSuite:
-  val MyMove: Move = new Move
-  var MyMap: PanelMap = null
-  var Center: Panel = null
-  var MyKnight: Knight = null
+  val moveAction = new Move
+  var map: PanelMap = null
+  var center: Panel = null
+  var knight: Knight = null
 
-  override def beforeEach(context: BeforeEach): Unit = {
-    MyMap = new PanelMap(3, 3)
-    Center = MyMap.ShowPanel(1, 1)
-    MyKnight = new Knight(100, 10, 10)
-    Place(MyKnight, Center)
-  }
+  override def beforeEach(context: BeforeEach): Unit =
+    map = new PanelMap(3, 3)
+    center = map.panelAt(1, 1)
+    knight = new Knight(100, 10, 10)
+    map.placeEntity(knight, 1, 1)
 
-  def Place(entity: Entity, panel: Panel): Unit = {
-    panel.addEntity(entity)
-    entity.CurrentPosition = Some(panel)
-  }
+  test("A panel keeps the entities added to it"):
+    val panel = new Panel(5, 5)
+    val enemy = new Enemy(10, 100, 0, 10)
+    panel.addEntity(enemy)
+    assertEquals(panel.entities, List(enemy))
+    panel.removeEntity(enemy)
+    assertEquals(panel.entities, List())
 
-  test("A panel keeps the entities added to it"){
-    val MyPanel = new Panel(5, 5)
-    val MyEnemy = new Enemy(10, 100, 0, 10)
-    MyPanel.addEntity(MyEnemy)
-    assertEquals(MyPanel.ShowEntities, List(MyEnemy))
-    MyPanel.removeEntity(MyEnemy)
-    assertEquals(MyPanel.ShowEntities, List())
-  }
+  test("A unit can move to every orthogonal neighbor panel"):
+    val north = map.panelAt(1, 2)
+    val east = map.panelAt(2, 1)
+    val south = map.panelAt(1, 0)
+    val west = map.panelAt(0, 1)
 
-  test("A unit can move to every neighbor panel"){
-    val North = MyMap.ShowPanel(1, 2)
-    val East = MyMap.ShowPanel(2, 1)
-    MyKnight.doAction(MyMove, North)
-    assertEquals(MyKnight.CurrentPosition, Some(North))
-    assertEquals(North.ShowEntities, List(MyKnight))
-    assertEquals(Center.ShowEntities, List())
-    MyKnight.doAction(MyMove, Center)
-    assertEquals(MyKnight.CurrentPosition, Some(Center))
-    MyKnight.doAction(MyMove, East)
-    assertEquals(MyKnight.CurrentPosition, Some(East))
-    MyKnight.doAction(MyMove, Center)
-    assertEquals(MyKnight.CurrentPosition, Some(Center))
-  }
+    knight.doAction(moveAction, north)
+    assertEquals(knight.currentPosition, Some(north))
+    assertEquals(north.entities, List(knight))
+    assertEquals(center.entities, List())
 
-  test("A unit cannot move to a panel that is not a neighbor"){
-    intercept[InvalidPanelToMove] { MyKnight.doAction(MyMove, MyMap.ShowPanel(0, 0)) }
-    intercept[InvalidPanelToMove] { MyKnight.doAction(MyMove, Center) }
-    assertEquals(MyKnight.CurrentPosition, Some(Center))
-  }
+    knight.doAction(moveAction, center)
+    knight.doAction(moveAction, east)
+    assertEquals(knight.currentPosition, Some(east))
 
-  test("A unit without a position cannot move"){
-    val LostKnight = new Knight(100, 10, 10)
-    intercept[InvalidPanelToMove] { LostKnight.doAction(MyMove, Center) }
-  }
+    knight.doAction(moveAction, center)
+    knight.doAction(moveAction, south)
+    assertEquals(knight.currentPosition, Some(south))
 
-  test("Every kind of unit can move"){
-    val Units: List[Entity] = List(
-      new Thief(100, 10, 10), new Archer(100, 10, 10), new WhiteWizard(100, 10, 10, 100),
-      new BlackWizard(100, 10, 10, 100), new Enemy(10, 100, 10, 10)
+    knight.doAction(moveAction, center)
+    knight.doAction(moveAction, west)
+    assertEquals(knight.currentPosition, Some(west))
+
+  test("A unit cannot move to a diagonal, same, or distant panel"):
+    intercept[InvalidPanelToMove] { knight.doAction(moveAction, map.panelAt(0, 0)) }
+    intercept[InvalidPanelToMove] { knight.doAction(moveAction, center) }
+    assertEquals(knight.currentPosition, Some(center))
+
+  test("A unit without a position cannot move"):
+    val unplaced = new Knight(100, 10, 10)
+    intercept[InvalidPanelToMove] { unplaced.doAction(moveAction, center) }
+
+  test("Every kind of unit can move"):
+    val units: List[Entity] = List(
+      new Thief(100, 10, 10),
+      new Archer(100, 10, 10),
+      new WhiteWizard(100, 10, 10, 100),
+      new BlackWizard(100, 10, 10, 100),
+      new Enemy(10, 100, 10, 10)
     )
-    val West = MyMap.ShowPanel(0, 1)
-    for unit <- Units do {
-      Place(unit, Center)
-      unit.doAction(MyMove, West)
-      assertEquals(unit.CurrentPosition, Some(West))
-    }
-    assertEquals(West.ShowEntities, Units)
-  }
+    val west = map.panelAt(0, 1)
+    for unit <- units do
+      map.placeEntity(unit, 1, 1)
+      unit.doAction(moveAction, west)
+      assertEquals(unit.currentPosition, Some(west))
+    assertEquals(west.entities, units)
