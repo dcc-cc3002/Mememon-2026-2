@@ -1,4 +1,5 @@
 package cl.uchile.dcc
 package model.actions
 
-abstract class MagicAction(Name:String) extends AbstractAction(Name)
+/** Marker trait representing magical spell actions cast by magic characters. */
+trait MagicAction extends Action
