@@ -7,109 +7,111 @@ import model.entities.enemy.Enemy
 import model.exceptions.{InvalidSpell, InvalidWeaponToSpell, NotEnoughMana, WeaponUnequipped}
 import model.items.potions.potionTypes.MagicStrength
 import model.items.weapons.weaponType.{Bow, Dagger, Staff, Wand}
+import model.map.Panel
 
 import munit.FunSuite
 
 class SpellRulesTest extends FunSuite:
-  var MyKnight: Knight = null
-  var MyWW: WhiteWizard = null
-  var MyBW: BlackWizard = null
-  var MyEnemy: Enemy = null
+  var myKnight: Knight = null
+  var myWW: WhiteWizard = null
+  var myBW: BlackWizard = null
+  var myEnemy: Enemy = null
 
-  override def beforeEach(context: BeforeEach): Unit = {
-    MyKnight = new Knight(100, 0, 10)
-    MyWW = new WhiteWizard(100, 0, 10, 100)
-    MyBW = new BlackWizard(100, 0, 10, 100)
-    MyEnemy = new Enemy(50, 200, 5, 10)
-  }
+  override def beforeEach(context: BeforeEach): Unit =
+    myKnight = new Knight(100, 0, 10)
+    myWW = new WhiteWizard(100, 0, 10, 100)
+    myBW = new BlackWizard(100, 0, 10, 100)
+    myEnemy = new Enemy(50, 200, 5, 10)
 
-  test("Thunder deals the magic damage of the weapon and costs 20 mana"){
-    MyBW.doAction(new EquipWeapon, new Wand(10, 5, Some(MyBW), 30))
-    MyBW.doAction(new Thunder, MyEnemy)
-    assertEquals(MyEnemy.HP, 170)
-    assertEquals(MyBW.Mana, 80)
-  }
+  test("Thunder deals the magic damage of the weapon and costs 20 mana"):
+    myBW.doAction(new EquipWeapon, new Wand(10, 5, Some(myBW), 30))
+    myBW.doAction(new Thunder, myEnemy)
+    assertEquals(myEnemy.hp, 170)
+    assertEquals(myBW.mana, 80)
 
-  test("An empowered Thunder deals 50% more damage only once"){
-    MyBW.doAction(new EquipWeapon, new Staff(10, 5, Some(MyBW), 30))
-    MyBW.doAction(new ConsumePotion, new MagicStrength)
-    assert(MyBW.EmpoweredSpell)
-    MyBW.doAction(new Thunder, MyEnemy)
-    assertEquals(MyEnemy.HP, 155)
-    assert(!MyBW.EmpoweredSpell)
-    MyBW.doAction(new Thunder, MyEnemy)
-    assertEquals(MyEnemy.HP, 125)
-  }
+  test("An empowered Thunder deals 50% more damage only once"):
+    myBW.doAction(new EquipWeapon, new Staff(10, 5, Some(myBW), 30))
+    myBW.doAction(new ConsumePotion, new MagicStrength)
+    assert(myBW.empoweredSpell)
+    myBW.doAction(new Thunder, myEnemy)
+    assertEquals(myEnemy.hp, 155)
+    assert(!myBW.empoweredSpell)
+    myBW.doAction(new Thunder, myEnemy)
+    assertEquals(myEnemy.hp, 125)
 
-  test("Thunder fails without mana, without a magic weapon or without a weapon"){
-    intercept[WeaponUnequipped] { MyBW.doAction(new Thunder, MyEnemy) }
-    MyBW.doAction(new EquipWeapon, new Dagger(10, 5, Some(MyBW)))
-    intercept[InvalidWeaponToSpell] { MyBW.doAction(new Thunder, MyEnemy) }
-    val TiredBW = new BlackWizard(100, 0, 10, 10)
-    TiredBW.doAction(new EquipWeapon, new Wand(10, 5, Some(TiredBW), 30))
-    intercept[NotEnoughMana] { TiredBW.doAction(new Thunder, MyEnemy) }
-    assertEquals(MyEnemy.HP, 200)
-  }
+  test("Thunder fails without mana, without a magic weapon, or without a weapon"):
+    intercept[WeaponUnequipped] { myBW.doAction(new Thunder, myEnemy) }
+    myBW.doAction(new EquipWeapon, new Dagger(10, 5, Some(myBW)))
+    intercept[InvalidWeaponToSpell] { myBW.doAction(new Thunder, myEnemy) }
+    val tiredBW = new BlackWizard(100, 0, 10, 10)
+    tiredBW.doAction(new EquipWeapon, new Wand(10, 5, Some(tiredBW), 30))
+    intercept[NotEnoughMana] { tiredBW.doAction(new Thunder, myEnemy) }
+    assertEquals(myEnemy.hp, 200)
 
-  test("Heal restores HP to a character and costs 15 mana"){
-    MyEnemy.doAction(new Attack, MyKnight)
-    assertEquals(MyKnight.HP, 50)
-    MyWW.doAction(new EquipWeapon, new Staff(10, 5, Some(MyWW), 20))
-    MyWW.doAction(new Heal, MyKnight)
-    assertEquals(MyKnight.HP, 75)
-    assertEquals(MyWW.Mana, 85)
-  }
+  test("Meteorite damages all living units on a panel and respects MagicStrength empowerment"):
+    val panel = new Panel(1, 1)
+    panel.addEntity(myEnemy)
+    panel.addEntity(myKnight)
+    myBW.doAction(new EquipWeapon, new Staff(10, 5, Some(myBW), 20))
+    myBW.doAction(new ConsumePotion, new MagicStrength)
+    myBW.doAction(new Meteorite, panel)
+    assertEquals(myEnemy.hp, 170)
+    assertEquals(myKnight.hp, 70)
+    assertEquals(myBW.mana, 50)
+    assert(!myBW.empoweredSpell)
 
-  test("An empowered Heal restores 50% more and never exceeds the maximum HP"){
-    MyEnemy.doAction(new Attack, MyKnight)
-    MyWW.doAction(new EquipWeapon, new Wand(10, 5, Some(MyWW), 20))
-    MyWW.doAction(new ConsumePotion, new MagicStrength)
-    MyWW.doAction(new Heal, MyKnight)
-    assertEquals(MyKnight.HP, 87)
-    assert(!MyWW.EmpoweredSpell)
-    MyWW.doAction(new Heal, MyKnight)
-    assertEquals(MyKnight.HP, 100)
-  }
+  test("Heal restores HP to a character and costs 15 mana"):
+    myEnemy.doAction(new Attack, myKnight)
+    assertEquals(myKnight.hp, 50)
+    myWW.doAction(new EquipWeapon, new Staff(10, 5, Some(myWW), 20))
+    myWW.doAction(new Heal, myKnight)
+    assertEquals(myKnight.hp, 75)
+    assertEquals(myWW.mana, 85)
 
-  test("Heal fails without mana, without a magic weapon or without a weapon"){
-    intercept[WeaponUnequipped] { MyWW.doAction(new Heal, MyKnight) }
-    MyWW.doAction(new EquipWeapon, new Bow(10, 5, Some(MyWW)))
-    intercept[InvalidWeaponToSpell] { MyWW.doAction(new Heal, MyKnight) }
-    val TiredWW = new WhiteWizard(100, 0, 10, 10)
-    TiredWW.doAction(new EquipWeapon, new Staff(10, 5, Some(TiredWW), 20))
-    intercept[NotEnoughMana] { TiredWW.doAction(new Heal, MyKnight) }
-  }
+  test("An empowered Heal restores 50% more and never exceeds the maximum HP"):
+    myEnemy.doAction(new Attack, myKnight)
+    myWW.doAction(new EquipWeapon, new Wand(10, 5, Some(myWW), 20))
+    myWW.doAction(new ConsumePotion, new MagicStrength)
+    myWW.doAction(new Heal, myKnight)
+    assertEquals(myKnight.hp, 87)
+    assert(!myWW.empoweredSpell)
+    myWW.doAction(new Heal, myKnight)
+    assertEquals(myKnight.hp, 100)
 
-  test("Purify damages an enemy based on its HP and costs 25 mana"){
-    MyWW.doAction(new EquipWeapon, new Staff(10, 5, Some(MyWW), 20))
-    MyWW.doAction(new Purify, MyEnemy)
-    assertEquals(MyEnemy.HP, 160)
-    assertEquals(MyWW.Mana, 75)
-  }
+  test("Heal fails without mana, without a magic weapon, or without a weapon"):
+    intercept[WeaponUnequipped] { myWW.doAction(new Heal, myKnight) }
+    myWW.doAction(new EquipWeapon, new Bow(10, 5, Some(myWW)))
+    intercept[InvalidWeaponToSpell] { myWW.doAction(new Heal, myKnight) }
+    val tiredWW = new WhiteWizard(100, 0, 10, 10)
+    tiredWW.doAction(new EquipWeapon, new Staff(10, 5, Some(tiredWW), 20))
+    intercept[NotEnoughMana] { tiredWW.doAction(new Heal, myKnight) }
 
-  test("An empowered Purify deals 50% more damage"){
-    MyWW.doAction(new EquipWeapon, new Staff(10, 5, Some(MyWW), 20))
-    MyWW.doAction(new ConsumePotion, new MagicStrength)
-    MyWW.doAction(new Purify, MyEnemy)
-    assertEquals(MyEnemy.HP, 140)
-    assert(!MyWW.EmpoweredSpell)
-  }
+  test("Purify damages an enemy based on its HP and costs 25 mana"):
+    myWW.doAction(new EquipWeapon, new Staff(10, 5, Some(myWW), 20))
+    myWW.doAction(new Purify, myEnemy)
+    assertEquals(myEnemy.hp, 160)
+    assertEquals(myWW.mana, 75)
 
-  test("Purify fails without mana, without a magic weapon or without a weapon"){
-    intercept[WeaponUnequipped] { MyWW.doAction(new Purify, MyEnemy) }
-    MyWW.doAction(new EquipWeapon, new Bow(10, 5, Some(MyWW)))
-    intercept[InvalidWeaponToSpell] { MyWW.doAction(new Purify, MyEnemy) }
-    val TiredWW = new WhiteWizard(100, 0, 10, 20)
-    TiredWW.doAction(new EquipWeapon, new Staff(10, 5, Some(TiredWW), 20))
-    intercept[NotEnoughMana] { TiredWW.doAction(new Purify, MyEnemy) }
-    assertEquals(MyEnemy.HP, 200)
-  }
+  test("An empowered Purify deals 50% more damage"):
+    myWW.doAction(new EquipWeapon, new Staff(10, 5, Some(myWW), 20))
+    myWW.doAction(new ConsumePotion, new MagicStrength)
+    myWW.doAction(new Purify, myEnemy)
+    assertEquals(myEnemy.hp, 140)
+    assert(!myWW.empoweredSpell)
 
-  test("Spells only work on valid targets"){
-    MyWW.doAction(new EquipWeapon, new Staff(10, 5, Some(MyWW), 20))
-    MyBW.doAction(new EquipWeapon, new Staff(10, 5, Some(MyBW), 20))
-    intercept[InvalidSpell] { MyWW.doAction(new Heal, MyEnemy) }
-    intercept[InvalidSpell] { MyWW.doAction(new Purify, MyKnight) }
-    intercept[InvalidSpell] { MyBW.doAction(new Meteorite, MyEnemy) }
-    intercept[InvalidSpell] { MyBW.doAction(new Meteorite, MyKnight) }
-  }
+  test("Purify fails without mana, without a magic weapon, or without a weapon"):
+    intercept[WeaponUnequipped] { myWW.doAction(new Purify, myEnemy) }
+    myWW.doAction(new EquipWeapon, new Bow(10, 5, Some(myWW)))
+    intercept[InvalidWeaponToSpell] { myWW.doAction(new Purify, myEnemy) }
+    val tiredWW = new WhiteWizard(100, 0, 10, 20)
+    tiredWW.doAction(new EquipWeapon, new Staff(10, 5, Some(tiredWW), 20))
+    intercept[NotEnoughMana] { tiredWW.doAction(new Purify, myEnemy) }
+    assertEquals(myEnemy.hp, 200)
+
+  test("Spells only work on valid targets"):
+    myWW.doAction(new EquipWeapon, new Staff(10, 5, Some(myWW), 20))
+    myBW.doAction(new EquipWeapon, new Staff(10, 5, Some(myBW), 20))
+    intercept[InvalidSpell] { myWW.doAction(new Heal, myEnemy) }
+    intercept[InvalidSpell] { myWW.doAction(new Purify, myKnight) }
+    intercept[InvalidSpell] { myBW.doAction(new Meteorite, myEnemy) }
+    intercept[InvalidSpell] { myBW.doAction(new Meteorite, myKnight) }

@@ -8,5 +8,5 @@ import munit.FunSuite
 class EquipWeaponTest extends FunSuite:
   test("EquipWeapon innit works"){
     val MyEquipWeapon : EquipWeapon = new EquipWeapon
-    assertEquals(MyEquipWeapon.Name,"EquipWeapon")
+    assertEquals(MyEquipWeapon.name,"EquipWeapon")
   }

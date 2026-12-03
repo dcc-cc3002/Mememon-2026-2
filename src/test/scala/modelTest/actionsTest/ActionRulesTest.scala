@@ -32,21 +32,21 @@ class ActionRulesTest extends FunSuite:
 
   test("A generic action cannot be executed by any source"){
     val MyAction: AbstractAction = new AbstractAction("Generic")
-    assertEquals(MyAction.Name, "Generic")
+    assertEquals(MyAction.name, "Generic")
     for source <- AllSources do {
       intercept[InvalidInput] { source.doAction(MyAction, MyEnemy) }
     }
   }
 
   test("Actions keep their names"){
-    assertEquals(new Attack().Name, "Attack")
-    assertEquals(new Move().Name, "Move")
-    assertEquals(new Heal().Name, "Heal")
-    assertEquals(new Purify().Name, "Purify")
-    assertEquals(new Thunder().Name, "Thunder")
-    assertEquals(new Meteorite().Name, "Meteorite")
-    assertEquals(new EquipWeapon().Name, "EquipWeapon")
-    assertEquals(new UnequipWeapon().Name, "UnequipWeapon")
+    assertEquals(new Attack().name, "Attack")
+    assertEquals(new Move().name, "Move")
+    assertEquals(new Heal().name, "Heal")
+    assertEquals(new Purify().name, "Purify")
+    assertEquals(new Thunder().name, "Thunder")
+    assertEquals(new Meteorite().name, "Meteorite")
+    assertEquals(new EquipWeapon().name, "EquipWeapon")
+    assertEquals(new UnequipWeapon().name, "UnequipWeapon")
   }
 
   test("Every character can attack an enemy with its weapon"){
@@ -60,7 +60,7 @@ class ActionRulesTest extends FunSuite:
     for source <- List(MyKnight, MyThief, MyArcher, MyWW, MyBW) do {
       source.doAction(new Attack, MyEnemy)
       ExpectedHP -= 20
-      assertEquals(MyEnemy.HP, ExpectedHP)
+      assertEquals(MyEnemy.hp, ExpectedHP)
     }
   }
 
@@ -68,23 +68,23 @@ class ActionRulesTest extends FunSuite:
     for source <- List(MyKnight, MyThief, MyArcher, MyWW, MyBW) do {
       intercept[WeaponUnequipped] { source.doAction(new Attack, MyEnemy) }
     }
-    assertEquals(MyEnemy.HP, 200)
+    assertEquals(MyEnemy.hp, 200)
   }
 
   test("An enemy attack is reduced by defense and never heals"){
     MyEnemy.doAction(new Attack, MyKnight)
-    assertEquals(MyKnight.HP, 80)
+    assertEquals(MyKnight.hp, 80)
     val WeakEnemy = new Enemy(5, 100, 0, 10)
     WeakEnemy.doAction(new Attack, MyKnight)
-    assertEquals(MyKnight.HP, 80)
-    assertEquals(MyEnemy.AttackPoints, 30)
-    assertEquals(MyEnemy.Damage, 30)
+    assertEquals(MyKnight.hp, 80)
+    assertEquals(MyEnemy.attackPoints, 30)
+    assertEquals(MyEnemy.damage, 30)
   }
 
   test("Damage never leaves negative HP"){
     val StrongEnemy = new Enemy(1000, 100, 0, 10)
     StrongEnemy.doAction(new Attack, MyKnight)
-    assertEquals(MyKnight.HP, 0)
+    assertEquals(MyKnight.hp, 0)
   }
 
   test("A character can unequip its own weapon"){
@@ -99,7 +99,7 @@ class ActionRulesTest extends FunSuite:
     MyWW.doAction(new UnequipWeapon, MyWW)
     MyBW.doAction(new UnequipWeapon, MyBW)
     for character <- List(MyKnight, MyThief, MyArcher, MyWW, MyBW) do {
-      assertEquals(character.WeaponSlot, None)
+      assertEquals(character.weaponSlot, None)
     }
   }
 

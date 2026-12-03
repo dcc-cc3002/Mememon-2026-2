@@ -7,5 +7,5 @@ import munit.FunSuite
 class MoveTest extends FunSuite:
   test("Move innit works"){
     val MyMove : Move = new Move
-    assertEquals(MyMove.Name,"Move")
+    assertEquals(MyMove.name,"Move")
   }

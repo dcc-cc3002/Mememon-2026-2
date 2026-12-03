@@ -8,5 +8,5 @@ import munit.FunSuite
 class ThunderTest extends FunSuite:
   test("Thunder innit works"){
     val MyThunder : Thunder = new Thunder
-    assertEquals(MyThunder.Name,"Thunder")
+    assertEquals(MyThunder.name,"Thunder")
   }

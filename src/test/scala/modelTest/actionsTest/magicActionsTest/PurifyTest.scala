@@ -8,5 +8,5 @@ import munit.FunSuite
 class PurifyTest extends FunSuite:
   test("Purify innit works"){
     val MyPurify : Purify = new Purify
-    assertEquals(MyPurify.Name,"Purify")
+    assertEquals(MyPurify.name,"Purify")
   }
