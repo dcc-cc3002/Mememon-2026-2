@@ -1,6 +1,14 @@
 package cl.uchile.dcc
 package model.potions
 
-import model.Potion
+import model.{Potion, Source, Target}
 
-abstract class BasePotion(val name: String) extends Potion
+import cl.uchile.dcc.model.actions.Action
+
+abstract class BasePotion(val name: String) extends Potion with Target {
+  def applyEffect(character: Character): Unit
+
+  override def receiveAction(source: Source): Unit = {
+    source.consumePotion(this)
+  }
+}

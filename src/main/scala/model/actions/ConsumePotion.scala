@@ -3,8 +3,9 @@ package model.actions
 
 import model.{Source, Target}
 
-class ConsumePotion() extends Action {
+class ConsumePotion extends Action {
   override def id: String = "consumePotion"
-
-  override def doAction(source: Source, target: Target): Unit = ???
+  override def doAction(source: Source, target: Target): Unit = {
+    target.receivePotion(source)
+  }
 }

@@ -1,9 +1,8 @@
 package cl.uchile.dcc
 package model.weapons
 
-abstract class MagicWeapon(
-                          name: String,
+abstract class MagicWeapon(name: String,
                           attackPoints: Int,
                           weight: Int,
-                          val magicAttackPoints: Int
+                          override val magicAttackPoints: Int
                           ) extends BaseWeapon(name,attackPoints,weight)

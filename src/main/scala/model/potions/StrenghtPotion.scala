@@ -1,4 +1,8 @@
 package cl.uchile.dcc
 package model.potions
 
-class StrenghtPotion extends BasePotion("Strenght Potion")
+class StrenghtPotion(name: String) extends BasePotion(name) {
+  override def applyEffect(character: Character): Unit = {
+    character.increaseDefenseBonus(0.15)
+  }
+}

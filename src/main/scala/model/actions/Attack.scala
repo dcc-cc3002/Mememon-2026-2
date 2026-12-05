@@ -6,5 +6,7 @@ import model.{Source, Target}
 class Attack() extends Action {
   override def id: String = "attack"
 
-  override def doAction(source: Source, target: Target): Unit = ???
+  override def doAction(source: Source, target: Target): Unit = {
+    target.receiveAttack(source)
+  }
 }
