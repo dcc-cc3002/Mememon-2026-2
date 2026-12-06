@@ -8,13 +8,15 @@ class Enemy(name: String,
            val attackPoints: Int,
            defensePoints: Int,
            weight: Int
-           ) extends Unit(name, healthPoints, defensePoints, weight){
+           ) extends gameUnit(name, healthPoints, defensePoints, weight){
+  require(attackPoints >= 0)
+  
   override def actions: List[Action] = {
     List(new Attack)
   }
   override def physicalAttackPoints: Int = attackPoints
   
-  override def receivePurification (damage: Int): Unit = {
+  override def receivePurification(damage: Int): Unit = {
     receiveMagicDamage(damage)
   }
 }

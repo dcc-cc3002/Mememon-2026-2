@@ -2,23 +2,23 @@ package cl.uchile.dcc
 package model.units
 
 import cl.uchile.dcc.model.weapons.BaseWeapon
-import cl.uchile.dcc.model.units.Unit
+import cl.uchile.dcc.model.units.gameUnit
 import scala.collection.mutable.ListBuffer
 import model.Usable
 
-import cl.uchile.dcc.model.actions.{Action, Attack, ConsumePotion, EquipWeapon, Move}
+import cl.uchile.dcc.model.actions.{Action, Attack, ConsumePotion, EquipWeapon}
 import cl.uchile.dcc.model.potions.BasePotion
 
 
 abstract class Character(name: String,
-                        healthPoints: Int,
+                         initialHealth: Int,
                         defensePoints: Int,
                         weight: Int
-                        ) extends Unit(name, healthPoints, defensePoints, weight){
+                        ) extends gameUnit(name, initialHealth, defensePoints, weight){
   var equippedWeapon: Option[BaseWeapon] = None
-  private val inventory: ListBuffer[Usable] = ListBuffer()
-  val bonusMagicStrength: Double = 0.0
-  val defenseBonus: Double = 0.0
+  private val inventory: ListBuffer[Usable] = ListBuffer[Usable]()
+  protected var magicStrenghtBonus: Double = 0.0
+  private var defenseBonus: Double = 0.0
 
   def allowedWeapons: Set[String]
 
@@ -37,14 +37,15 @@ abstract class Character(name: String,
     (defensePoints*(defenseBonus+1)).toInt
   }
 
-  def addToInventory(item: Usable): scala.Unit = {
+  def addToInventory(item: Usable): Unit = {
     inventory += item
   }
+  def getInventory: List[Usable] = inventory.toList
   
   def canEquip(weapon: BaseWeapon): Boolean ={
     allowedWeapons.contains(weapon.weaponType)
   }
-  def equip(weapon: BaseWeapon): scala.Unit = {
+  private def equip(weapon: BaseWeapon): Unit = {
     if(!inventory.contains(weapon)) {
       throw new IllegalArgumentException("El arma no está en el inventario")
     }
@@ -61,22 +62,27 @@ abstract class Character(name: String,
     weapon.owner = Some(this)
   }
 
-  override def equipWeapon(weapon: BaseWeapon): scala.Unit = {
+  override def equipWeapon(weapon: BaseWeapon): Unit = {
     equip(weapon)
   }
-  def heal(amount: Int): scala.Unit = {
+  def heal(amount: Int): Unit = {
     healthPoints = math.min(maxHealthPoints, healthPoints+math.max(0,amount))
   }
+  
+  
   def increaseDefenseBonus(amount: Double): Unit = {
+    if(amount < 0){
+      throw new IllegalArgumentException("El bonus no puede ser negativo")
+    }
     defenseBonus += amount
   }
-  def increaseMagicStrengthBonus(amount: Double): Unit = {
+  def increaseMagicStrenghtBonus(amount: Double): Unit = {
     throw new IllegalArgumentException("Solo personajes mágicos pueden usar pociones de fuerza de magia")
   }
 
-  override def consumeMagicStrengthBonus(): Double = {
-    val bonus = magicStrengthBonus
-    magicStrengthBonus = 0.0
+  override def consumeMagicStrenghtBonus(): Double = {
+    val bonus = magicStrenghtBonus
+    magicStrenghtBonus = 0.0
     bonus
   }
 
@@ -88,12 +94,15 @@ abstract class Character(name: String,
     inventory -= potion
   }
   def maxManaPoints: Int = 0
-  def recoverMana(amount: Int): Unit = {
+  override def recoverMana(amount: Int): Unit = {
     throw new IllegalArgumentException("El personaje no puede recuperar maná")
   }
 
   override def receiveHeal(amount: Int): Unit = {
     heal(amount)
   }
-  
+
+  override def maxActionBar: Double = {
+    weight + equippedWeapon.map(_.weight*0.5).getOrElse(0.0)
+  }
 }

@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package model.units
 
-import model.spells.{HealSpell, Purification, Spell}
+import model.spells.{HealingSpell, Purification, Spell}
 
 class WhiteMagician(
                      name: String,
@@ -15,6 +15,6 @@ class WhiteMagician(
   }
 
   override def availableSpells: List[Spell] = {
-    List(new HealSpell, new Purification)
+    List(new HealingSpell, new Purification)
   }
 } 

@@ -5,30 +5,32 @@ import munit.FunSuite
 
 class WeaponTest extends FunSuite {
   test("La espada tiene los atributos correctos"){
-    val sword = new Sword
+    val sword = new Sword("Espada", 30, 5)
     assertEquals(sword.weaponType, "sword")
-    assert(sword.attackPoints > 0)
-    assert(sword.weight > 0)
+    assertEquals(sword.attackPoints, 30)
+    assertEquals(sword.weight, 5)
   }
   test ("La daga con sus atributos"){
-    val dagger = new Dagger()
+    val dagger = new Dagger("Daga", 20, 3)
     assertEquals(dagger.weaponType, "dagger")
-    assert(dagger.attackPoints > 0)
+    assertEquals(dagger.attackPoints, 20)
   }
   
   test("Arco y sus atributos"){
-    val bow = new Bow()
+    val bow = new Bow("Arco", 25, 6)
     assertEquals(bow.weaponType, "bow")
-    assert(bow.attackPoints > 0)
+    assertEquals(bow.attackPoints, 25)
   }
   test("Varita y su ataque mágico"){
-    val wand = new Wand()
+    val wand = new Wand("Varita", 10, 4, 30)
     assertEquals(wand.weaponType, "wand")
-    assert(wand.magicAttackPoints > 0)
+    assertEquals(wand.attackPoints, 10)
+    assertEquals(wand.magicAttackPoints, 30)
   }
   test("Bastón y su ataque mágico"){
-    val staff = new Staff()
+    val staff = new Staff("Staff", 15, 5, 40)
     assertEquals(staff.weaponType, "staff")
-    assert(staff.magicAttackPoints > 0)
+    assertEquals(staff.attackPoints, 15)
+    assertEquals(staff.magicAttackPoints, 40)
   }
 }

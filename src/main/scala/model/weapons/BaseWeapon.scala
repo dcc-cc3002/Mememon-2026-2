@@ -12,8 +12,11 @@ abstract class BaseWeapon(
                          val weight: Int,
                          var owner: Option[Character] = None
                          ) extends Weapon with Target {
+  require(attackPoints >= 0)
+  require(weight >= 0)
+  
   def weaponType: String
-  def magitAttackPoints: Int = 0
+  def magicAttackPoints: Int = 0
 
   override def receiveEquipWeapon(source: Source): Unit = {
     source.equipWeapon(this)

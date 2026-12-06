@@ -3,6 +3,9 @@ package model.actions
 
 import model.{Source, Target}
 
+/** attacks the target with the physical attack points of the source
+ * @constructor it creates an attack action */
+
 class Attack() extends Action {
   override def id: String = "attack"
 
